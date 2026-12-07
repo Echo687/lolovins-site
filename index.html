@@ -465,6 +465,8 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
 .wd label{display:block;margin:14px 0 4px;font-size:14px}.wd input,.wd textarea{width:100%;padding:12px;border:1px solid rgba(22,53,49,.25);border-radius:8px;font:inherit;background:#fff}.wd .btn{margin-top:18px}.wd .err{color:#a33;margin-top:8px}.wd .ok{background:#eef3ef;border-radius:10px;padding:18px;margin-top:10px}
 .co .privacy{margin-top:18px}
 .co label.agek.nl{margin:10px 0 16px}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.stack:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
 </style>
 </head>
 <body>
@@ -476,7 +478,7 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
     <a href="#home" class="logo" id="hLogo" aria-label="Lolo Vins — home"><img class="lg-g" src="img/Lolo_logo_groen.svg" alt="Lolo Vins"><img class="lg-w" src="img/Lolo_logo_wit.svg" alt=""></a>
     <div class="ptitle" id="ptitle"></div>
     <div class="right">
-      <button class="cartbtn" id="openCart" aria-label="Cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="cartN">0</span></button>
+      <button class="cartbtn" id="openCart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="vh">Winkelmandje, aantal artikelen: </span><span id="cartN">0</span></button>
     </div>
   </div>
   <div class="hrule"></div>
@@ -507,7 +509,7 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
     <div class="cowrap"><h1 class="coh" data-t="co_title"></h1><div id="coBody"></div></div>
   </div>
   <div class="view" data-view="home">
-    <div class="stack" id="stack"></div>
+    <div class="stack" id="stack" tabindex="0" role="region" aria-label="Uitgelicht"></div>
     <div class="homebar"><span data-t="tagline"></span><span id="dots" class="count"></span><span>swipe →</span></div>
     <div class="soonbar"><span class="uc">Under construction</span><a href="mailto:info@lolovins.nl">info@lolovins.nl</a></div>
   </div>
