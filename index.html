@@ -493,6 +493,11 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
 .stack picture{display:contents}
 @media(min-width:900px){.stack figure img{width:100%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.vp{position:absolute;right:8px;bottom:8px;z-index:2;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(22,53,49,.7);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.vp::before{content:'';box-sizing:border-box;width:11px;height:13px;border-left:3.5px solid #fff;border-right:3.5px solid #fff}
+.vp.pl::before{width:0;height:0;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #fff;margin-left:3px}
+.vp:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px var(--ink)}
+.tl-pics .ph{position:relative}.vw{position:relative;display:block}.mk-gal img{height:auto}
 </style>
 </head>
 <body>
@@ -561,11 +566,11 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
   </div>
 
   <div class="view green" data-view="subscribe">
-    <div class="wrap page narrow"><div class="su-ph"><img src="img/crates.webp" alt="" style="object-position:50% 50%" loading="lazy"></div><div id="subBox"></div></div>
+    <div class="wrap page narrow"><div class="su-ph"><img src="img/crates.webp" srcset="img/crates-800.webp 800w, img/crates.webp 1014w" sizes="(min-width:560px) 520px, calc(100vw - 40px)" alt="" style="object-position:50% 50%"></div><div id="subBox"></div></div>
   </div>
 
   <div class="view green" data-view="signup">
-    <div class="wrap page narrow"><div class="su-ph"><img src="img/nature_oldvines.webp" alt="Oude stokken in het ochtendlicht" style="object-position:50% 45%" loading="lazy"></div><div id="signupBox"></div></div>
+    <div class="wrap page narrow"><div class="su-ph"><img src="img/nature_oldvines.webp" srcset="img/nature_oldvines-800.webp 800w, img/nature_oldvines.webp 1200w" sizes="(min-width:560px) 520px, calc(100vw - 40px)" alt="Oude stokken in het ochtendlicht" style="object-position:50% 45%"></div><div id="signupBox"></div></div>
   </div>
 
   <div class="view" data-view="terms">
@@ -682,7 +687,7 @@ nl:{
 <p>In hun wijngaarden zag ik hoe levend de bodem wordt.</p>
 <p class="pull">Ze vertelden het me niet, ze lieten het zien.</p>
 <p>Sinds 2021 oogst ik elke zomer ergens anders, en elke keer kwam mijn auto wat zwaarder terug, tot de flessen een bedrijf werden.</p>
-<figure class="about-fig"><img src="img/nature_oldvines.webp" alt="Oude stokken in het ochtendlicht" loading="lazy"></figure>
+<figure class="about-fig"><img src="img/nature_oldvines.webp" srcset="img/nature_oldvines-800.webp 800w, img/nature_oldvines.webp 1200w" sizes="(min-width:560px) 520px, calc(100vw - 40px)" alt="Oude stokken in het ochtendlicht" loading="lazy"></figure>
 <h3>Alleen druif in de fles</h3>
 <p>Druif en verder niets, ook geen toegevoegde zwavel. Elke boer doet het op zijn eigen manier, maar allemaal geven ze hun wijn de tijd.</p>
 <h3>Voor thuis en horeca</h3>
@@ -748,7 +753,7 @@ en:{
 <p>In their vineyards I saw how alive the soil becomes.</p>
 <p class="pull">They didn’t tell me; they showed me.</p>
 <p>Since 2021 I’ve harvested somewhere new every summer, and each time my car came home a little heavier, until the bottles became a business.</p>
-<figure class="about-fig"><img src="img/nature_oldvines.webp" alt="Old vines in the morning light" loading="lazy"></figure>
+<figure class="about-fig"><img src="img/nature_oldvines.webp" srcset="img/nature_oldvines-800.webp 800w, img/nature_oldvines.webp 1200w" sizes="(min-width:560px) 520px, calc(100vw - 40px)" alt="Old vines in the morning light" loading="lazy"></figure>
 <h3>Only grapes in the bottle</h3>
 <p>Grapes and nothing else, no added sulphur either. Every grower does it their own way, but all of them give their wine time.</p>
 <h3>For home, bars and restaurants</h3>
@@ -779,7 +784,7 @@ en:{
 }};
 
 Object.assign(T.nl,{
-mk_gal:'Bij de maker', mk_harvest:'Samen geoogst', mk_harvest_y:y=>`Oogst ${y}`, mk_read:'Lees het verhaal', mk_more:r=>`Meer uit ${r}`, hv_b:'oogst',
+mk_gal:'Bij de maker', vp_pause:'Video pauzeren', vp_play:'Video afspelen', mk_harvest:'Samen geoogst', mk_harvest_y:y=>`Oogst ${y}`, mk_read:'Lees het verhaal', mk_more:r=>`Meer uit ${r}`, hv_b:'oogst',
 nav_terms:'Voorwaarden', nav_privacy:'Privacy', nav_withdraw:'Bestelling annuleren',
 coterms:'Met je bestelling ga je akkoord met de <a href="#terms">algemene voorwaarden</a> en het <a href="#privacy">privacybeleid</a>. Je hebt 14 dagen bedenktijd na ontvangst.',
 terms_body:`<p>Deze voorwaarden gelden voor bestellingen die je als consument plaatst in de webshop van Lolo Vins. Ze zijn bewust kort en in gewone taal. Voor horeca en andere zakelijke klanten maken we aparte afspraken.</p>
@@ -810,7 +815,7 @@ wd_alt:'Liever per mail? Stuur naar <a href="mailto:shop@lolovins.club">shop@lol
 });
 
 Object.assign(T.en,{
-mk_gal:'At the estate', mk_harvest:'Harvested together', mk_harvest_y:y=>`Harvest ${y}`, mk_read:'Read the story', mk_more:r=>`More from ${r}`, hv_b:'harvest',
+mk_gal:'At the estate', vp_pause:'Pause video', vp_play:'Play video', mk_harvest:'Harvested together', mk_harvest_y:y=>`Harvest ${y}`, mk_read:'Read the story', mk_more:r=>`More from ${r}`, hv_b:'harvest',
 nav_terms:'Terms', nav_privacy:'Privacy', nav_withdraw:'Cancel an order',
 coterms:'By ordering you agree to the <a href="#terms">terms and conditions</a> and the <a href="#privacy">privacy policy</a>. You have 14 days to change your mind after delivery.',
 terms_body:`<p>These terms apply to orders you place as a consumer in the Lolo Vins webshop. They are deliberately short and in plain language. For bars, restaurants and other business customers we make separate arrangements.</p>
@@ -976,7 +981,7 @@ function stripLazy(){
   if(document.readyState==='complete')arm();else{addEventListener('load',arm,{once:true});$('#stack').addEventListener('scroll',watch,{once:true,passive:true})}
 }
 function renderHome(){
-  $('#stack').innerHTML=STRIP.map((k,i)=>{const d=SDIM[k]||[2,3];if(IMG[k].endsWith('.mp4'))return `<figure><video src="${IMG[k]}" poster="img/lunch_poster.webp" muted ${RM?'':'autoplay'} loop playsinline preload="metadata" aria-label="${t('caps')[i]}"></video></figure>`;
+  $('#stack').innerHTML=STRIP.map((k,i)=>{const d=SDIM[k]||[2,3];if(IMG[k].endsWith('.mp4'))return `<figure><video src="${IMG[k]}" poster="img/lunch_poster.webp" muted ${RM?'':'autoplay'} loop playsinline preload="metadata" aria-label="${t('caps')[i]}"></video>${VP(RM)}</figure>`;
     const sm=IMG[k].replace('.webp','-800.webp'),av=IMG[k].replace('.webp','.avif'),avs=IMG[k].replace('.webp','-800.avif'),p=(i||SPL)?'data-':'',sz='(min-width:900px) 66vh, 100vw';
     return `<figure style="aspect-ratio:${d[0]}/${d[1]}"><picture><source type="image/avif" ${p}srcset="${avs} 800w, ${av} ${d[0]}w" sizes="${sz}"><img ${p}src="${sm}" ${p}srcset="${sm} 800w, ${IMG[k]} ${d[0]}w" sizes="${sz}" width="${d[0]}" height="${d[1]}" alt="${t('caps')[i]}"${(i||SPL)?'':' fetchpriority="high"'}></picture></figure>`}).join('');
   stripLazy();
@@ -1011,7 +1016,10 @@ function renderDir(){
 $('#dir').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)openMaker(b.dataset.p)});
 
 /* ---------- harvest ---------- */
-const sm=src=>src.endsWith('.mp4')?`<video data-src="${src}" data-poster="${src.replace('.mp4','.webp')}" muted loop playsinline preload="none"></video>`:`<img src="${src}" alt="" loading="lazy">`;
+const TW={"stories/2026_guillon_2":[900,1200],"stories/2026_guillon_3":[900,1200],"stories/2026_guillon_4":[900,1200],"stories/2026_guillon_5":[900,1200],"stories/2026_guillon_6":[900,1200],"stories/2026_guillon_7":[900,1200],"stories/2026_guillon_8":[900,1200],"stories/2026_thuronis_1":[900,1200],"stories/2026_thuronis_2":[900,1200],"stories/2026_thuronis_3":[900,1200],"stories/2026_thuronis_4":[900,1200],"stories/2026_guillon_1":[900,1200],"stories/2026_saux_1":[900,1200],"stories/2025_desplats_1":[900,1200],"stories/2025_desplats_2":[900,1200],"stories/2025_desplats_3":[900,1200],"stories/2025_desplats_4":[900,1200],"stories/2025_desplats_5":[900,1200],"stories/2025_desplats_6":[900,1200],"stories/2025_desplats_7":[1600,1077],"stories/2025_desplats_8":[1077,1600],"stories/2025_desplats_9":[1600,1077],"stories/2025_loy_1":[900,1200],"stories/2025_loy_2":[900,1200],"stories/2024_morin_1":[676,1200],"stories/2024_morin_2":[676,1200],"stories/2024_morin_3":[676,1200],"stories/2024_morin_4":[676,1200],"stories/2024_morin_5":[676,1200],"stories/2024_morin_6":[676,1200],"stories/2024_morin_7":[676,1200],"stories/2024_morin_8":[676,1200],"stories/2024_beysang_1":[676,1200],"stories/2024_beysang_2":[676,1200],"stories/2024_beysang_3":[676,1200],"stories/2024_sudbojo_1":[676,1200],"stories/2024_elzas_1":[676,1200],"stories/2023_dreyer_h1":[1200,1600],"stories/2023_dreyer_h2":[1157,1543],"stories/2023_dreyer_h3":[1200,1600],"stories/2023_dreyer_h4":[1600,1200],"stories/2023_dreyer_h5":[1200,1600],"stories/2023_dreyer_h6":[1512,1134],"stories/2023_dreyer_h7":[1200,1600],"stories/2023_dreyer_h8":[1201,1600],"stories/2023_dreyer_h9":[1600,1199],"stories/2022_aude_1":[900,1200],"stories/2022_aude_2":[768,1024],"stories/2022_aude_3":[768,1024],"stories/2021_thuronis_1":[960,1200],"stories/2021_thuronis_2":[675,1200],"stories/2021_thuronis_3":[675,1200],"stories/2021_thuronis_4":[675,1200],"stories/2021_thuronis_5":[675,1200],"stories/2021_thuronis_6":[960,1200],"stories/2021_thuronis_7":[675,1200],"stories/2021_thuronis_8":[675,1200],"makers/boris-loy_1":[1200,1600],"makers/boris-loy_2":[1077,1600],"makers/boris-loy_3":[1077,1600],"makers/boris-loy_10":[1600,1077],"makers/pierre-guillon_1":[1200,1600],"makers/pierre-guillon_2":[1200,1600],"makers/pierre-guillon_3":[1200,1600],"makers/pierre-guillon_4":[1200,1600],"makers/pierre-guillon_5":[1200,1600],"makers/pierre-guillon_6":[1200,1600],"makers/pierre-guillon_7":[1200,1600],"makers/pierre-guillon_8":[1200,1600],"makers/pierre-guillon_9":[1200,1600],"makers/mai-lam---sebastien-morin_1":[901,1600],"makers/mai-lam---sebastien-morin_2":[901,1600],"makers/mai-lam---sebastien-morin_3":[901,1600],"makers/mai-lam---sebastien-morin_4":[901,1600],"makers/mai-lam---sebastien-morin_5":[901,1600],"makers/mai-lam---sebastien-morin_6":[901,1600],"makers/mai-lam---sebastien-morin_8":[901,1600],"makers/raphael-beysang_1":[1200,1600],"makers/raphael-beysang_2":[901,1600],"makers/raphael-beysang_3":[901,1600],"makers/raphael-beysang_4":[1066,1600],"makers/le-pelut_pierre":[795,640],"stories/2023_dreyer_1":[900,1200],"makers/jean-marc-dreyer_f1":[1600,1078],"makers/jean-marc-dreyer_f2":[1600,1078],"makers/jean-marc-dreyer_f3":[1600,1078],"makers/jean-marc-dreyer_f4":[1600,1078],"makers/jean-marc-dreyer_f5":[1600,1078],"makers/jean-marc-dreyer_f6":[1600,1078],"makers/jean-marc-dreyer_f7":[1600,1078],"makers/jean-marc-dreyer_f8":[1600,1078],"makers/jean-marc-dreyer_f9":[1600,1078],"makers/jean-marc-dreyer_f10":[1600,1078],"makers/jean-marc-dreyer_f11":[1600,1078],"makers/jean-marc-dreyer_f12":[1600,1078],"makers/jean-marc-dreyer_f13":[1600,1078],"stories/2023_dreyer_5":[900,1200],"makers/steeve-zaegel_1":[1280,1600],"makers/patrick-desplats_1":[1200,1600],"makers/patrick-desplats_2":[1200,1600],"makers/patrick-desplats_3":[1200,1600],"makers/patrick-desplats_4":[1200,1600],"makers/les-chants-jumeaux_1":[1200,1600],"makers/les-chants-jumeaux_2":[1200,1600],"makers/les-chants-jumeaux_3":[1200,1600],"makers/les-chants-jumeaux_4":[1200,1600],"makers/les-chants-jumeaux_5":[1200,1600],"makers/les-chants-jumeaux_6":[1200,1600],"makers/thierry-beclair_1":[1200,1600],"makers/thierry-beclair_2":[1200,1600],"makers/thierry-beclair_3":[1200,1600],"makers/thierry-beclair_4":[1200,1600],"makers/thierry-beclair_5":[1200,1600],"makers/thierry-beclair_6":[1200,1600],"makers/thierry-beclair_7":[1200,1600],"makers/brasserie-des-voirons_1":[1200,1600],"makers/brasserie-des-voirons_2":[1200,1600],"makers/brasserie-des-voirons_3":[1200,1600],"makers/jc-garnier_5":[1077,1600],"makers/jc-garnier_6":[1077,1600],"makers/jc-garnier_1":[1600,1077],"makers/jc-garnier_2":[1600,1077],"makers/jc-garnier_3":[1077,1600],"makers/jc-garnier_4":[1077,1600],"makers/maxime-stolz_2":[1600,1280],"makers/maxime-stolz_4":[1200,1600],"makers/maxime-stolz_3":[1600,1280],"makers/maxime-stolz_1":[901,1600],"makers/maxime-stolz_5":[1200,1600],"makers/maxime-stolz_6":[1200,1600],"makers/maxime-stolz_7":[1200,1600],"makers/maxime-stolz_8":[1200,1600],"makers/domaine-thuronis_1":[1200,1600],"makers/domaine-thuronis_2":[1200,1600],"makers/domaine-thuronis_3":[1200,1600],"makers/mai-lam---sebastien-morin_7":[1200,1600],"makers/pierre-guillon_fles":[1200,900],"makers/boris-loy_9":[1077,1600],"makers/boris-loy_4":[901,1600],"makers/boris-loy_5":[901,1600],"makers/boris-loy_6":[901,1600],"makers/boris-loy_7":[901,1600],"makers/boris-loy_8":[901,1600]};
+const gi=(src,sz)=>{const k=src.slice(4,-5),d=TW[k];return `<img src="${src}"${d?` srcset="img/${k}-480.webp 480w, ${src} ${d[0]}w" sizes="${sz}" width="${d[0]}" height="${d[1]}"`:''} alt="" loading="lazy">`};
+const VP=p=>`<button class="vp${p?' pl':''}" type="button" aria-label="${t(p?'vp_play':'vp_pause')}"></button>`;
+const sm=src=>src.endsWith('.mp4')?`<video data-src="${src}" data-poster="${src.replace('.mp4','.webp')}" muted loop playsinline preload="none"></video>${VP(1)}`:gi(src,'(min-width:900px) 410px, 60vw');
 let hvObs=null;const hvPost=a=>a.querySelectorAll('video[data-poster]').forEach(v=>{v.poster=v.dataset.poster;v.removeAttribute('data-poster')});
 function renderHarvest(){
   const mk=allMakers();
@@ -1030,7 +1038,7 @@ function renderHarvest(){
     </div>
   </article>`).join('');
   if(hvObs)hvObs.disconnect();
-  if('IntersectionObserver' in window){hvObs=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!RM)v.play().catch(()=>{})}else v.pause()}),{threshold:.4});
+  if('IntersectionObserver' in window){hvObs=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!RM&&!v.dataset.u)v.play().catch(()=>{})}else v.pause()}),{threshold:.4});
     document.querySelectorAll('#hv video').forEach(v=>hvObs.observe(v))}
 }
 function openYear(yr){go('#harvest');setTimeout(()=>{const a=document.querySelector(`#hv .tl[data-yr="${yr}"]`);if(!a)return;a.classList.add('open');hvPost(a);const hd=a.querySelector('.tl-head');if(hd)hd.setAttribute('aria-expanded',true);a.scrollIntoView({behavior:'smooth',block:'start'})},80)}
@@ -1096,15 +1104,18 @@ function renderMaker(){
   const hv=makerHarvests(n); const gal=MAKER_GAL[n]||[]; const hvPic=gal[0]||(hv.find(x=>x.pics.length)||{pics:[]}).pics[0]; const galShow=img?gal:gal.slice(1); const others=Object.keys(all).filter(o=>o!==n&&all[o]===r).sort();
   $('#ptitle').textContent=t('nav_makers');
   $('#maker').innerHTML=`
-    <div class="ph">${img?ph(img,``):hvPic?`<img src="${hvPic}" alt="" loading="lazy">`:ph(null,``)}</div>
+    <div class="ph">${img?ph(img,``).replace(' loading="lazy"',''):hvPic?`<img src="${hvPic}" alt="">`:ph(null,``)}</div>
     <h1>${n}</h1><div class="where">${SUBREG[n]?SUBREG[n]+', ':''}${r?REG[lang][r]:''}</div>
     <div class="story">${STORY[n]?L(STORY[n]):`<p class="todo">${t('story_todo')}</p>`}</div>
-    ${galShow.length?`<h3>${t('mk_gal')}</h3><div class="mk-gal">${galShow.map(src=>src.endsWith('.mp4')?`<video src="${src}" poster="${src.replace('.mp4','.webp')}" muted loop playsinline ${RM?'':'autoplay'} preload="none"></video>`:`<img src="${src}" alt="" loading="lazy">`).join('')}</div>`:''}
-    ${hv.length?`<h3>${t('mk_harvest')}</h3><div class="mkh">${hv.map(x=>`<div class="mkh-c">${x.pics.length?`<div class="mkh-strip">${x.pics.map(src=>`<img src="${src}" alt="" loading="lazy">`).join('')}</div>`:''}<div class="mkh-t"><b>${t('mk_harvest_y')(x.yr)}</b><span>${L(x.where)}</span><button class="go" data-yr="${x.yr}">${t('mk_read')} →</button></div></div>`).join('')}</div>`:''}
+    ${galShow.length?`<h3>${t('mk_gal')}</h3><div class="mk-gal">${galShow.map(src=>src.endsWith('.mp4')?`<span class="vw"><video src="${src}" poster="${src.replace('.mp4','.webp')}" muted loop playsinline ${RM?'':'autoplay'} preload="none"></video>${VP(RM)}</span>`:gi(src,'(min-width:900px) 150px, 30vw')).join('')}</div>`:''}
+    ${hv.length?`<h3>${t('mk_harvest')}</h3><div class="mkh">${hv.map(x=>`<div class="mkh-c">${x.pics.length?`<div class="mkh-strip">${x.pics.map(src=>gi(src,'270px')).join('')}</div>`:''}<div class="mkh-t"><b>${t('mk_harvest_y')(x.yr)}</b><span>${L(x.where)}</span><button class="go" data-yr="${x.yr}">${t('mk_read')} →</button></div></div>`).join('')}</div>`:''}
     <h3>${t('wines_of')(n)}</h3>
     ${wines.length?`<div class="grid">${wines.map(p=>`<button class="card" data-id="${p.id}"><div class="ph">${ph(p.img,``)}<span class="tag">${t('types')[p.type]}</span></div><h3>${L(p.name)}${p.vint?' '+p.vint:''}</h3><div class="pr">${eur(p.price)}</div></button>`).join('')}</div>`:`<p class="small" style="text-align:center">${t('nowines')}</p>`}
     ${others.length&&r?`<h3>${t('mk_more')(REG[lang][r])}</h3><div class="mk-more">${others.map(o=>`<button data-p="${o}">${o}</button>`).join('')}</div>`:''}`;
 }
+const vpSync=v=>{const b=v&&v.parentNode&&v.parentNode.querySelector(':scope>.vp');if(!b)return;b.classList.toggle('pl',v.paused);b.setAttribute('aria-label',t(v.paused?'vp_play':'vp_pause'))};
+document.addEventListener('play',e=>vpSync(e.target),true);document.addEventListener('pause',e=>vpSync(e.target),true);
+document.addEventListener('click',e=>{const b=e.target.closest('.vp');if(!b)return;e.stopPropagation();e.preventDefault();const v=b.parentNode.querySelector('video');if(!v)return;if(v.paused){delete v.dataset.u;if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})}else{v.dataset.u='1';v.pause()}},true);
 let lbList=[],lbI=0;
 function lbShow(){const src=lbList[lbI];$('#lbIn').innerHTML=src.endsWith('.mp4')?`<video src="${src}" autoplay loop muted playsinline controls></video>`:`<img src="${src}" alt="">`;$('#lbN').textContent=lbList.length>1?`${lbI+1} / ${lbList.length}`:''}
 function lbOpen(list,i){lbList=list;lbI=i;lbShow();lastL=document.activeElement;$('#lb').classList.add('on');document.body.classList.add('lock');[...document.body.children].forEach(x=>{if(x.id!=='lb'&&x.id!=='toast'&&x.tagName!=='SCRIPT')x.inert=true});$('#lb').inert=false;setTimeout(()=>{const b=$('#lb .x');if(b)b.focus({preventScroll:true})},60)}
