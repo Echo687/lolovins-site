@@ -498,6 +498,7 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
 .vp.pl::before{width:0;height:0;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #fff;margin-left:3px}
 .vp:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px var(--ink)}
 .tl-pics .ph{position:relative}.vw{position:relative;display:block}.mk-gal img{height:auto}
+.sec-h h1,.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -539,7 +540,7 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
     <div class="cohead"><a href="#shop" class="coback" id="coBack">←&nbsp;<span data-t="backshop"></span></a><a href="#home" class="cologo"><img src="img/Lolo_logo_groen.svg" alt="Lolo Vins" width="276" height="236"></a><span class="colock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
     <div class="cowrap"><h1 class="coh" data-t="co_title"></h1><div id="coBody"></div></div>
   </div>
-  <div class="view" data-view="home">
+  <div class="view" data-view="home"><h1 class="vh" data-t="home_h1"></h1>
     <div class="stack" id="stack" tabindex="0" role="region" aria-label="Uitgelicht"></div>
     <div class="homebar"><span data-t="tagline"></span><span id="dots" class="count"></span><span>swipe →</span></div>
     <div class="soonbar"><span class="uc">Under construction</span><a href="mailto:info@lolovins.nl">info@lolovins.nl</a></div>
@@ -547,7 +548,7 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
 
   <div class="view" data-view="shop">
     <div class="wrap page">
-      <div class="sec-h"><h2 data-t="nav_shop"></h2><p data-t="shop_sub"></p></div>
+      <div class="sec-h"><h1 data-t="nav_shop"></h1><p data-t="shop_sub"></p></div>
       <div class="chips" id="chips"></div>
       <div class="active-filter" id="activeFilter" hidden></div>
       <div class="grid" id="grid"></div>
@@ -556,7 +557,7 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
 
   <div class="view" data-view="winemakers">
     <div class="wrap page">
-      <div class="sec-h"><h2 data-t="nav_makers"></h2><p data-t="makers_sub"></p></div>
+      <div class="sec-h"><h1 data-t="nav_makers"></h1><p data-t="makers_sub"></p></div>
       <div class="dir" id="dir"></div>
     </div>
   </div>
@@ -570,32 +571,32 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
   </div>
 
   <div class="view green" data-view="signup">
-    <div class="wrap page narrow"><div class="su-ph"><img src="img/nature_oldvines.webp" srcset="img/nature_oldvines-800.webp 800w, img/nature_oldvines.webp 1200w" sizes="(min-width:560px) 520px, calc(100vw - 40px)" alt="Oude stokken in het ochtendlicht" style="object-position:50% 45%"></div><div id="signupBox"></div></div>
+    <div class="wrap page narrow"><div class="su-ph"><img src="img/nature_oldvines.webp" srcset="img/nature_oldvines-800.webp 800w, img/nature_oldvines.webp 1200w" sizes="(min-width:560px) 520px, calc(100vw - 40px)" alt="Oude stokken in het ochtendlicht" style="object-position:50% 45%"></div><h1 class="vh" data-t="nav_signup"></h1><div id="signupBox"></div></div>
   </div>
 
   <div class="view" data-view="terms">
-    <div class="wrap page narrow ship legal"><div class="sec-h"><h2 data-t="nav_terms"></h2></div><div data-t="terms_body"></div></div>
+    <div class="wrap page narrow ship legal"><div class="sec-h"><h1 data-t="nav_terms"></h1></div><div data-t="terms_body"></div></div>
   </div>
   <div class="view" data-view="privacy">
-    <div class="wrap page narrow ship legal"><div class="sec-h"><h2 data-t="nav_privacy"></h2></div><div data-t="privacy_body"></div></div>
+    <div class="wrap page narrow ship legal"><div class="sec-h"><h1 data-t="nav_privacy"></h1></div><div data-t="privacy_body"></div></div>
   </div>
   <div class="view" data-view="withdraw">
-    <div class="wrap page narrow ship legal"><div class="sec-h"><h2 data-t="nav_withdraw"></h2></div><div id="wdBox"></div></div>
+    <div class="wrap page narrow ship legal"><div class="sec-h"><h1 data-t="nav_withdraw"></h1></div><div id="wdBox"></div></div>
   </div>
   <div class="view" data-view="shipping">
-    <div class="wrap page narrow ship"><div class="sec-h"><h2 data-t="nav_shipping"></h2></div><div data-t="ship_body"></div></div>
+    <div class="wrap page narrow ship"><div class="sec-h"><h1 data-t="nav_shipping"></h1></div><div data-t="ship_body"></div></div>
   </div>
 
   <div class="view" data-view="harvest">
     <div class="wrap page">
-      <div class="sec-h"><h2 data-t="nav_harvest"></h2><p data-t="harvest_sub"></p></div>
+      <div class="sec-h"><h1 data-t="nav_harvest"></h1><p data-t="harvest_sub"></p></div>
       <div class="hv" id="hv"></div>
     </div>
   </div>
 
   <div class="view" data-view="horeca">
     <div class="wrap page">
-      <div class="sec-h"><h2 data-t="nav_horeca"></h2></div>
+      <div class="sec-h"><h1 data-t="nav_horeca"></h1></div>
       <div class="hr-top hr-text">
         <p class="lead" data-t="hr_lead"></p>
       </div>
@@ -612,14 +613,14 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
 
   <div class="view green" data-view="about">
     <div class="wrap page about-text">
-      <div class="sec-h"><h2 data-t="nav_about"></h2></div>
+      <div class="sec-h"><h1 data-t="nav_about"></h1></div>
       <div class="prose" data-t="about_body"></div>
     </div>
   </div>
 
   <div class="view green" data-view="contact">
     <div class="wrap page">
-      <div class="sec-h"><h2 data-t="nav_contact"></h2></div>
+      <div class="sec-h"><h1 data-t="nav_contact"></h1></div>
       <div class="contact-text">
         <div>
           <p data-t="contact_body"></p>
@@ -667,7 +668,7 @@ nl:{
 <h3>Contact</h3><p>Webshop en particulieren: <a href="mailto:shop@lolovins.club">shop@lolovins.club</a><br>Horeca en zakelijk: <a href="mailto:info@lolovins.nl">info@lolovins.nl</a></p>`,
   su_body:'<p>Een paar keer per jaar stuur ik een mail over nieuwe wijnen, nieuwe makers, proeverijen en de oogst.</p><p>Je gegevens gebruik ik alleen daarvoor, en je kunt je altijd weer afmelden.</p>', su_email:'E-mailadres', su_btn:'Aanmelden', su_err:'Vul een geldig e-mailadres in.', su_done:'<p>Merci! Je staat op de lijst.</p><p class="small">(Concept — op de echte site wordt je adres echt opgeslagen.)</p>',
   story_todo:'Het verhaal van deze maker — nog in te vullen.', wines_of:n=>`Wijnen van ${n}`, nowines:'Nu geen flessen online — vraag het me.', other:'Overig',
-  tagline:'Natuurwijn uit Frankrijk',
+  tagline:'Natuurwijn uit Frankrijk', home_h1:'Lolo Vins — natuurwijn van kleine Franse wijnmakers',
   shop_sub:'Gratis bezorgd vanaf 12 flessen · <a href="#shipping">verzendinfo</a>',
   makers_sub:'Elke maker ken ik persoonlijk, bij velen heb ik geoogst. Eén regel: geen toegevoegd sulfiet.',
   harvest_sub:'Verhalen uit de wijngaard: van de oogst en van de mensen van wie ik de wijn haal.',
@@ -733,7 +734,7 @@ en:{
 <h3>Contact</h3><p>Webshop and private: <a href="mailto:shop@lolovins.club">shop@lolovins.club</a><br>Bars, restaurants and trade: <a href="mailto:info@lolovins.nl">info@lolovins.nl</a></p>`,
   su_body:'<p>A few times a year I send an email about new wines, new growers, tastings and the harvest.</p><p>I only use your details for that, and you can unsubscribe any time.</p>', su_email:'Email address', su_btn:'Subscribe', su_err:'Please fill in a valid email address.', su_done:'<p>Merci! You are on the list.</p><p class="small">(Concept — on the live site your address is actually saved.)</p>',
   story_todo:'This grower’s story — to fill in.', wines_of:n=>`Wines from ${n}`, nowines:'No bottles online right now — ask me.', other:'Other',
-  tagline:'Natural wine from France',
+  tagline:'Natural wine from France', home_h1:'Lolo Vins — natural wine from small French winemakers',
   shop_sub:'Free delivery from 12 bottles · <a href="#shipping">shipping info</a>',
   makers_sub:'I know every grower personally, many from working their harvests. One rule: no added sulphur.',
   harvest_sub:'Stories from the vineyard: from the harvest and from the people whose wines I bring in.',
@@ -1151,7 +1152,7 @@ Object.assign(T.en,{
 /* ---------- subscription ---------- */
 function renderSub(){
   const b=$('#subBox');if(!b)return;
-  b.innerHTML=`<div class="sec-h"><h2>${t('sub_h')}</h2></div><form class="su" id="subF" novalidate>${t('sub_body')}<label>${t('sub_name')}<input name="n" autocomplete="name"></label><label>${t('sub_email')}<input type="email" name="e" autocomplete="email"></label><label>${t('sub_city')}<input name="c" autocomplete="address-level2"></label><label>${t('sub_pref')}<select name="p">${t('sub_prefs').map(x=>`<option>${x}</option>`).join('')}</select></label><label>${t('sub_note')}<input name="x"></label><label class="chk"><input type="checkbox" name="a"> ${t('sub_age')}</label><p class="small">${t('form_privacy')}</p><button type="submit">${t('sub_btn')}</button><div class="err" role="alert" id="subErr"></div></form>`;
+  b.innerHTML=`<div class="sec-h"><h1>${t('sub_h')}</h1></div><form class="su" id="subF" novalidate>${t('sub_body')}<label>${t('sub_name')}<input name="n" autocomplete="name"></label><label>${t('sub_email')}<input type="email" name="e" autocomplete="email"></label><label>${t('sub_city')}<input name="c" autocomplete="address-level2"></label><label>${t('sub_pref')}<select name="p">${t('sub_prefs').map(x=>`<option>${x}</option>`).join('')}</select></label><label>${t('sub_note')}<input name="x"></label><label class="chk"><input type="checkbox" name="a"> ${t('sub_age')}</label><p class="small">${t('form_privacy')}</p><button type="submit">${t('sub_btn')}</button><div class="err" role="alert" id="subErr"></div></form>`;
   $('#subF').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const n=(f.get('n')||'').trim(),em=(f.get('e')||'').trim(),c=(f.get('c')||'').trim();
     if(!n||!c||!/\S+@\S+\.\S+/.test(em)||!f.get('a'))return $('#subErr').textContent=t('sub_err');
     const body=`${t('sub_name')}: ${n}\n${t('sub_email')}: ${em}\n${t('sub_city')}: ${c}\n${t('sub_pref')}: ${f.get('p')}\n${f.get('x')?t('sub_note')+': '+f.get('x'):''}`;
