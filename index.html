@@ -95,6 +95,24 @@ header.scrolled{border-bottom-color:#e6e1d7}
 .hcta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0}
 .hcta .btn{display:inline-block;width:auto;margin:0;padding:7px 16px;font-size:14px;text-decoration:none}
 .hbox{font-size:14px!important}
+.hblocks{padding:0 20px 20px;max-width:1100px}
+.hfacts{list-style:none;margin:0 0 8px;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:6px 26px;font-size:15px}
+.hsec{padding:34px 0 6px}
+.hsec-h{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:16px}
+.hsec-h h2{font-weight:400;font-size:24px}
+.hsec-h a{font-size:14px;color:var(--muted);white-space:nowrap}
+.hgrid{grid-template-columns:repeat(3,1fr)!important;gap:20px 12px!important}
+@media(max-width:640px){.hgrid .card h3{font-size:15px}.hgrid .tag{display:none}}
+.hhv{display:grid;grid-template-columns:1fr;gap:14px;color:inherit;text-decoration:none}
+@media(min-width:760px){.hhv{grid-template-columns:minmax(0,360px) 1fr;align-items:end;gap:26px}}
+.hhv img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.hhv p{font-size:17px;line-height:1.5;max-width:520px}
+.hdl{list-style:none;padding:0;margin:0;font-size:15px;line-height:1.9}
+.hplaces{font-size:17px;line-height:1.6;max-width:760px}
+.hnews{max-width:560px}.hnews h2{font-weight:400;font-size:24px;margin-bottom:10px}.hnews p{font-size:15px;line-height:1.5;margin-bottom:12px}
+.hnews .btn{display:inline-block;width:auto;margin:0;padding:7px 16px;font-size:14px;text-decoration:none}
+.pdp-del{color:var(--muted);margin-top:10px}
+.hvline{font-size:15px;margin:10px 0 14px}.hvline a{white-space:nowrap}
 .hbox{color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:15px}
 .dots{display:flex;gap:7px}
 .dots i{width:7px;height:7px;border-radius:50%;background:#cfc9be;transition:background .2s}
@@ -550,6 +568,7 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
     <div class="stack" id="stack" tabindex="0" role="region" aria-label="Uitgelicht"></div>
     <div class="homebar"><span data-t="tagline"></span><span id="dots" class="count"></span><span>swipe →</span></div>
     <div class="hintro"><p class="hlead" data-t="home_lead"></p><p class="hcta"><a class="btn" href="#shop" data-shopf="All" data-t="home_btn"></a><a class="hbox" href="#shop" data-shopf="Box" data-t="home_box"></a></p></div>
+    <div class="hblocks" id="hBlocks"></div>
     <div class="soonbar"><span class="uc">Under construction</span><a href="mailto:info@lolovins.nl">info@lolovins.nl</a></div>
   </div>
 
@@ -675,7 +694,7 @@ nl:{
 <h3>Contact</h3><p>Webshop en particulieren: <a href="mailto:shop@lolovins.club">shop@lolovins.club</a><br>Horeca en zakelijk: <a href="mailto:info@lolovins.nl">info@lolovins.nl</a></p>`,
   su_body:'<p>Een paar keer per jaar stuur ik een mail over nieuwe wijnen, nieuwe makers, proeverijen en de oogst. Als welkom krijg je 10% korting op de losse flessen in je eerste bestelling.</p><p>Je gegevens gebruik ik alleen daarvoor, en je kunt je altijd weer afmelden.</p>', su_email:'E-mailadres', su_btn:'Aanmelden', su_err:'Vul een geldig e-mailadres in.', su_done:'<p>Merci! Je staat op de lijst.</p><p>Je welkomstcode is <b>WELKOM10</b>. Vul hem in bij het afrekenen voor 10% korting op de losse flessen in je eerste bestelling.</p><p class="small">(Concept — op de echte site wordt je adres echt opgeslagen.)</p>',
   story_todo:'Het verhaal van deze maker — nog in te vullen.', wines_of:n=>`Wijnen van ${n}`, nowines:'Nu geen flessen online — vraag het me.', other:'Overig',
-  tagline:'Natuurwijn uit Frankrijk', home_lead:'Natuurwijn van kleine Franse wijnmakers die ik persoonlijk ken. Rechtstreeks geïmporteerd, bezorgd in heel Nederland en in Rotterdam per fiets.', home_btn:'Bekijk de wijnen', home_box:'of kies een box vanaf € 90', home_h1:'Lolo Vins — natuurwijn van kleine Franse wijnmakers',
+  tagline:'Natuurwijn uit Frankrijk', h_facts:['Rechtstreeks van de maker','Geen toegevoegd sulfiet','In Rotterdam per fiets'], h_boxes:'Boxen', h_allwines:'Alle wijnen', h_harvest:y=>'Oogst '+y, h_stories:'Alle verhalen', h_deliv:'Bezorgen', h_shipinfo:'Verzending', h_del:['Gratis bezorgd vanaf € 125','In Rotterdam per fiets € 7,50, of gratis ophalen','In heel Nederland € 9,95, met PostNL of DPD','Leeftijdscheck aan de deur: houd je ID bij de hand'], h_allplaces:'Horeca', h_news:'Nieuw binnen?', h_news_txt:'Een paar keer per jaar mail ik over nieuwe wijnen, makers en proeverijen. Als welkom krijg je 10% korting op de losse flessen in je eerste bestelling.', pdp_del:'Gratis bezorgd vanaf € 125 · In Rotterdam per fiets € 7,50 · Leeftijdscheck aan de deur', hv_main:(n,y)=>`Ik heb bij ${n} geoogst (${y}).`, hv_side:(n,y)=>`Ik was bij ${n} in ${y}.`, hv_read:'Lees het verhaal →', home_lead:'Natuurwijn van kleine Franse wijnmakers die ik persoonlijk ken. Rechtstreeks geïmporteerd, bezorgd in heel Nederland en in Rotterdam per fiets.', home_btn:'Bekijk de wijnen', home_box:'of kies een box vanaf € 90', home_h1:'Lolo Vins — natuurwijn van kleine Franse wijnmakers',
   shop_sub:'Gratis bezorgd vanaf € 125 · <a href="#shipping">verzendinfo</a>',
   makers_sub:'Elke maker ken ik persoonlijk, bij velen heb ik geoogst. Eén regel: geen toegevoegd sulfiet.',
   harvest_sub:'Verhalen uit de wijngaard: van de oogst en van de mensen van wie ik de wijn haal.',
@@ -741,7 +760,7 @@ en:{
 <h3>Contact</h3><p>Webshop and private: <a href="mailto:shop@lolovins.club">shop@lolovins.club</a><br>Bars, restaurants and trade: <a href="mailto:info@lolovins.nl">info@lolovins.nl</a></p>`,
   su_body:'<p>A few times a year I send an email about new wines, new growers, tastings and the harvest. As a welcome you get 10% off the single bottles in your first order.</p><p>I only use your details for that, and you can unsubscribe any time.</p>', su_email:'Email address', su_btn:'Subscribe', su_err:'Please fill in a valid email address.', su_done:'<p>Merci! You are on the list.</p><p>Your welcome code is <b>WELKOM10</b>. Enter it at checkout for 10% off the single bottles in your first order.</p><p class="small">(Concept — on the live site your address is actually saved.)</p>',
   story_todo:'This grower’s story — to fill in.', wines_of:n=>`Wines from ${n}`, nowines:'No bottles online right now — ask me.', other:'Other',
-  tagline:'Natural wine from France', home_lead:'Natural wine from small French winemakers I know personally. Imported directly, delivered across the Netherlands and by bike in Rotterdam.', home_btn:'See the wines', home_box:'or choose a box from € 90', home_h1:'Lolo Vins — natural wine from small French winemakers',
+  tagline:'Natural wine from France', h_facts:['Direct from the maker','No added sulphites','By bike in Rotterdam'], h_boxes:'Boxes', h_allwines:'All wines', h_harvest:y=>'Harvest '+y, h_stories:'All stories', h_deliv:'Delivery', h_shipinfo:'Shipping', h_del:['Free delivery from € 125','By bike in Rotterdam € 7.50, or free pick-up','Across the Netherlands € 9.95, with PostNL or DPD','Age check at the door: have your ID ready'], h_allplaces:'Horeca', h_news:'New arrivals?', h_news_txt:'A few times a year I email about new wines, makers and tastings. As a welcome you get 10% off the single bottles in your first order.', pdp_del:'Free delivery from € 125 · By bike in Rotterdam € 7.50 · Age check at the door', hv_main:(n,y)=>`I harvested with ${n} (${y}).`, hv_side:(n,y)=>`I visited ${n} in ${y}.`, hv_read:'Read the story →', home_lead:'Natural wine from small French winemakers I know personally. Imported directly, delivered across the Netherlands and by bike in Rotterdam.', home_btn:'See the wines', home_box:'or choose a box from € 90', home_h1:'Lolo Vins — natural wine from small French winemakers',
   shop_sub:'Free delivery from € 125 · <a href="#shipping">shipping info</a>',
   makers_sub:'I know every grower personally, many from working their harvests. One rule: no added sulphur.',
   harvest_sub:'Stories from the vineyard: from the harvest and from the people whose wines I bring in.',
@@ -1002,6 +1021,21 @@ const TYPES=['All','White','Orange','Red','Sparkling','Beer','Box'];
 function renderChips(){$('#chips').innerHTML=TYPES.map(x=>`<button class="chip ${x===filter?'on':''}" data-t2="${x}">${t('types')[x]}</button>`).join('')}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-shopf]');if(!a)return;filter=a.dataset.shopf;producer=null;renderChips();renderGrid()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-t2]');if(!b)return;filter=b.dataset.t2;producer=null;renderChips();renderGrid()});
+function renderHomeBlocks(){
+  const el=$('#hBlocks');if(!el)return;
+  const boxes=P.filter(p=>p.type==='Box'&&!p.sub);
+  const h0=HARVESTS[0],s0=h0.stops[0],img0=(s0.media.find(m=>!m.endsWith('.mp4'))||'');
+  const places=[...document.querySelectorAll('.poured .clients li')].map(li=>li.textContent);
+  el.innerHTML=`<ul class="hfacts">${t('h_facts').map(x=>`<li>${x}</li>`).join('')}</ul>
+  <section class="hsec"><div class="hsec-h"><h2>${t('h_boxes')}</h2><a href="#shop" data-shopf="All">${t('h_allwines')} →</a></div>
+  <div class="grid hgrid">${boxes.map(p=>`<button class="card" data-id="${p.id}"><div class="ph">${ph(p.img,`${L(p.name)}`)}<span class="tag">${t('types')[p.type]}</span></div><h3>${L(p.name)}</h3><div class="pr">${eur(p.price)}</div></button>`).join('')}</div></section>
+  <section class="hsec"><div class="hsec-h"><h2>${t('h_harvest')(h0.yr)}</h2><a href="#harvest">${t('h_stories')} →</a></div>
+  <a class="hhv" href="#harvest">${img0?gi(img0,'(min-width:760px) 360px, 100vw'):''}<p>${L(s0.txt)}</p></a></section>
+  <section class="hsec"><div class="hsec-h"><h2>${t('h_deliv')}</h2><a href="#shipping">${t('h_shipinfo')} →</a></div><ul class="hdl">${t('h_del').map(x=>`<li>${x}</li>`).join('')}</ul></section>
+  ${places.length?`<section class="hsec"><div class="hsec-h"><h2>${t('poured_h')}</h2><a href="#horeca">${t('h_allplaces')} →</a></div><p class="hplaces">${places.join(' · ')}</p></section>`:''}
+  <section class="hsec hnews"><h2>${t('h_news')}</h2><p>${t('h_news_txt')}</p><a class="btn" href="#signup">${t('su_btn')}</a></section>`;
+}
+$('#hBlocks')&&$('#hBlocks').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openPdp(c.dataset.id)});
 function renderGrid(){
   const list=P.filter(p=>(filter==='All'||p.type===filter)&&(!producer||L(p.prod)===producer)).sort((a,b)=>(b.type==='Box')-(a.type==='Box'));
   const af=$('#activeFilter');
@@ -1186,11 +1220,11 @@ function renderPdp(){
       <div class="ph">${ph(p.img,`${L(p.name)}`)}</div>
       <div class="pdp-body">
         <div class="by">${L(p.prod)}</div><h2>${L(p.name)}${p.vint?' '+p.vint:''}</h2><div class="pr">${eur(p.price)}</div>
-        ${p.note?`<p class="note">${L(p.note)}</p>`:(isWine?`<p class="note tbc">${TBC[lang]}</p>`:'')}
+        ${p.note?`<p class="note">${L(p.note)}</p>`:(isWine?`<p class="note tbc">${TBC[lang]}</p>`:'')}${(()=>{if(!isWine)return '';const n=L(p.prod),hv=makerHarvests(n);if(!hv.length)return '';const main=hv.filter(x=>!x.side),yrs=[...new Set((main.length?main:hv).map(x=>x.yr))].sort().join(', ');return `<p class="hvline">${t(main.length?'hv_main':'hv_side')(n,yrs)} <a href="#maker-${slug(n)}" data-close>${t('hv_read')}</a></p>`})()}
         <dl class="facts">${isWine?`<dt>${t('maker')}</dt><dd><a href="#maker-${slug(L(p.prod))}" data-close>${L(p.prod)}</a></dd>`:''}${p.vint?`<dt>${t('vintage')}</dt><dd>${p.vint}</dd>`:''}<dt>${t('grapes')}</dt><dd>${L(p.grapes)}</dd>${p.region?`<dt>${t('region')}</dt><dd>${REG[lang][p.region]}</dd>`:''}${(p.cls||(isWine&&p.type!=='Beer'&&p.region!=='Netherlands'))?`<dt>${t('cls')}</dt><dd>${L(p.cls)||'Vin de France'}</dd>`:''}${p.abv?`<dt>${t('abv')}</dt><dd>${p.abv}%</dd>`:''}<dt>${t('sulphur')}</dt><dd>${t('noneadded')}</dd><dt>${t('size')}</dt><dd>${L(p.size)||'75 cl'}</dd></dl>
         ${p.sub?`<a class="btn" href="#subscribe" data-close>${t('sub_btn')}</a>`:`<div class="qty"><button data-q="-1" aria-label="-">−</button><span id="pq">${pq}</span><button data-q="1" aria-label="+">+</button></div>
         <button class="btn" id="addBtn">${t('add')}</button>`}
-        <p class="small" style="margin-top:10px">${t('vat')}</p>
+        ${p.sub?'':`<p class="small pdp-del">${t('pdp_del')}</p>`}<p class="small" style="margin-top:10px">${t('vat')}</p>
         ${more.length?`<div class="more"><h3>${t('morefrom')(L(p.prod))}</h3>${more.map(m=>`<button class="more-i" data-pid="${m.id}"><span class="more-n">${L(m.name)} ${m.vint||''}</span><span class="more-m">${t('types')[m.type]} · ${eur(m.price)}</span></button>`).join('')}</div>`:''}
       </div>
     </div>`;
@@ -1346,7 +1380,7 @@ const go=h=>{try{if(location.hash!==h)history.pushState(null,'',h)}catch(e){loca
 $('#menu').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();e.stopPropagation();go(a.getAttribute('href'))},true);
 
 /* ---------- language ---------- */
-function renderAll(){applyStatic();if(location.hash==='#withdraw')renderWithdraw();renderMsub();renderSignup();renderSub();if(currentMaker)renderMaker();{const h=location.hash.slice(1);const v=h.startsWith('maker-')?'maker':h; if(TITLE[v])$('#ptitle').textContent=t(TITLE[v]);}renderHome();renderChips();renderGrid();renderDir();renderHarvest();renderHrForm();if($('#pdp').classList.contains('on'))renderPdp();if($('#drawer').classList.contains('on'))renderDrawer()}
+function renderAll(){applyStatic();if(location.hash==='#withdraw')renderWithdraw();renderMsub();renderSignup();renderSub();if(currentMaker)renderMaker();{const h=location.hash.slice(1);const v=h.startsWith('maker-')?'maker':h; if(TITLE[v])$('#ptitle').textContent=t(TITLE[v]);}renderHome();renderHomeBlocks();renderChips();renderGrid();renderDir();renderHarvest();renderHrForm();if($('#pdp').classList.contains('on'))renderPdp();if($('#drawer').classList.contains('on'))renderDrawer()}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('lolo-lang',lang)}catch(e){}renderAll()});
 
 renderAll();save();route();
