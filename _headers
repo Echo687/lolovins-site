@@ -5,7 +5,7 @@
 # Lettertypen staan sinds fase 2 op de eigen site (fonts/), dus geen Google-domeinen meer.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'sha256-76kdlCT2+BE6WH+H0FwPbDvuDD0jU33Byo4SlxugF0s='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://api.pdok.nl; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'sha256-/HaCh+2SfGcUFxFJ4mlc/PJs7iODxl39gRK6eufZrhk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://api.pdok.nl; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=()
   # Alleen voor de testsite: zoekmachines mogen niets indexeren. Bij de lancering weghalen.
