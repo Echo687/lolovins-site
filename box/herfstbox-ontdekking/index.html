@@ -86,11 +86,11 @@ header.scrolled{border-bottom-color:#e6e1d7}
 .sec-h p{color:var(--muted);font-size:15px}
 
 /* home film roll */
-.stack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:calc(100svh - 168px)}
+.stack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:max(240px,calc(100svh - 348px))}
 .stack::-webkit-scrollbar{display:none}
 .stack figure{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative;overflow:hidden}
 .stack figcaption{position:absolute;left:16px;bottom:12px;color:#fff;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-@media(min-width:900px){.stack{gap:14px;padding:0 20px}.stack figure{flex:0 0 auto}.stack img{width:auto}}
+@media(min-width:900px){.stack{gap:14px;padding:0 20px;height:max(300px,calc(100svh - 168px - 3cm))}.stack figure{flex:0 0 auto}.stack img{width:auto}}
 .homebar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px 16px;font-size:14px;color:var(--muted)}
 .hintro{padding:14px 20px 34px;max-width:560px}
 .hlead{font-size:15px;line-height:1.5;margin:0 0 12px}
