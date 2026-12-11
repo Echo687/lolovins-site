@@ -30,8 +30,14 @@ const eur = n => '€ ' + Number(n).toFixed(2).replace('.', ',');
 const cut = (s, n = 155) => { s = String(s || '').trim(); if (s.length <= n) return s; const i = s.lastIndexOf(' ', n - 1); return s.slice(0, i > 60 ? i : n - 1).replace(/[,;:.\s]+$/, '') + '…'; };
 function sub(h, re, to) { if (!re.test(h)) throw new Error('niet gevonden in index.html: ' + re); return h.replace(re, to); }
 
-function page({ url, title, desc, ogType, img, imgAlt, ld, body }) {
-  let h = src;
+let base = src, PRE = null;
+function page({ url, title, desc, ogType, img, imgAlt, ld, body, shop }) {
+  let h = base;
+  if (shop) { // wijn-, bier- en boxpagina's: de winkel staat zonder JavaScript al zichtbaar in de HTML
+    h = sub(h, /<div class="view" data-view="shop">/, '<div class="view on" data-view="shop">');
+    h = sub(h, /<div class="grid" id="grid"><\/div>/, () => `<div class="grid" id="grid"><!--p-->${PRE.grid}<!--/p--></div>`);
+  }
+  h = sub(h, /<div class="view on" data-view="home"><h1 class="vh vt" data-t="home_h1">([\s\S]*?)<\/h1>/, (m, x) => `<div class="view" data-view="home"><h2 class="vh vt" data-t="home_h1">${x}</h2>`);
   h = sub(h, /<meta charset="utf-8">/, '<meta charset="utf-8">\n<base href="/">');
   h = sub(h, /<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
   h = sub(h, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`);
@@ -58,6 +64,12 @@ function page({ url, title, desc, ogType, img, imgAlt, ld, body }) {
   const pg = await b.newPage();
   await pg.evaluateOnNewDocument(() => { try { sessionStorage.setItem('lolo-splash', '1'); localStorage.setItem('lolo-lang', 'nl') } catch (e) {} });
   await pg.goto(LOCAL + '/', { waitUntil: 'networkidle0' });
+  // teksten voor de server-HTML: elke data-t (NL) en de homeblokken, zoals de browser ze toont
+  PRE = await pg.evaluate(() => {
+    const t = {};
+    document.querySelectorAll('[data-t]').forEach(e => { const k = e.dataset.t; if (!(k in t)) t[k] = e.innerHTML; });
+    return { t, blocks: document.querySelector('#hBlocks').innerHTML, grid: document.querySelector('#grid').innerHTML };
+  });
   const D = await pg.evaluate(() => {
     const N = v => v && typeof v === 'object' ? v.nl : v;
     const txt = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -83,6 +95,22 @@ function page({ url, title, desc, ogType, img, imgAlt, ld, body }) {
     return { prods, makers, del: (L.h_del || []).map(txt), delEn: (T.en.h_del || []).map(txt), lab: { maker: L.maker, vintage: L.vintage, grapes: L.grapes, region: L.region, sulphur: L.sulphur, none: L.noneadded, size: L.size, cls: L.cls, abv: L.abv } };
   });
   await b.close();
+
+  // server-HTML van de homepage: korte teksten (geen *_body, max. 500 tekens) en de homeblokken, tussen <!--p--> en <!--/p-->
+  {
+    const si = src.indexOf('<script>');
+    let html = src.slice(0, si);
+    const keys = Object.keys(PRE.t).filter(k => !/_body$/.test(k) && PRE.t[k] && PRE.t[k].length <= 500 && !PRE.t[k].includes('<!--'));
+    for (const k of keys) {
+      const re = new RegExp(`(<(\\w+)\\b[^>]*\\bdata-t="${k}"[^>]*>)(?:<!--p-->[\\s\\S]*?<!--\\/p-->)?(<\\/\\2>)`, 'g');
+      html = html.replace(re, (m, open, tag, close) => `${open}<!--p-->${PRE.t[k]}<!--/p-->${close}`);
+    }
+    html = sub(html, /(<div class="hblocks" id="hBlocks">)(?:<!--p-->[\s\S]*?<!--\/p-->)?(<\/div>)/, (m, a, c) => `${a}<!--p-->${PRE.blocks}<!--/p-->${c}`);
+    base = html + src.slice(si);
+    const s2 = base.match(/<script>([\s\S]*?)<\/script>/)[1];
+    if (crypto.createHash('sha256').update(s2, 'utf8').digest('base64') !== hash) throw new Error('script veranderd door het vullen');
+    if (base !== src) fs.writeFileSync(path.join(ROOT, 'index.html'), base);
+  }
 
   for (const s of SEGS) fs.rmSync(path.join(ROOT, s), { recursive: true, force: true });
   const lab = D.lab, home = SITE + '/', urls = ['/'];
@@ -113,7 +141,7 @@ function page({ url, title, desc, ogType, img, imgAlt, ld, body }) {
       + (p.price != null ? `<p>${eur(p.price)}</p>` : '') + (p.note ? `<p>${esc(p.note)}</p>` : '')
       + (facts.length ? `<dl>${facts.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl>` : '')
       + `<p>Zet JavaScript aan om te bestellen, of ga naar <a href="/#shop">de winkel</a>.</p>`;
-    page({ url: p.url, title, desc, ogType: 'product', img, imgAlt: nameV, ld: { '@context': 'https://schema.org', '@graph': [prod, crumb(trail)] }, body });
+    page({ shop: true, url: p.url, title, desc, ogType: 'product', img, imgAlt: nameV, ld: { '@context': 'https://schema.org', '@graph': [prod, crumb(trail)] }, body });
     urls.push(p.url);
   }
 

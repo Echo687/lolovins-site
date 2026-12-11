@@ -135,14 +135,14 @@ a.card{text-decoration:none}
 .card .ph img{transition:transform .5s}
 .card:hover .ph img{transform:scale(1.04)}
 .tag{position:absolute;left:8px;top:8px;background:var(--paper);font-size:12px;padding:1px 8px;border:1px solid var(--ink)}
-.card h3{font-weight:400;font-size:17px;margin-top:10px;line-height:1.3}
+.card h2,.card h3{font-weight:400;font-size:17px;margin-top:10px;line-height:1.3}
 .card .by{font-size:14px;color:var(--muted)}
 .card .pr{font-size:16px;margin-top:3px}
 
 /* winemakers */
 .dir{columns:3 260px;column-gap:40px}
 .region{break-inside:avoid;margin-bottom:26px}
-.region h4{font-weight:400;margin-bottom:6px}
+.region h2,.region h4{font-weight:400;margin-bottom:6px}
 .region button{display:block;font-size:22px;line-height:1.45;text-align:left}
 .region button:hover{text-decoration:underline;text-underline-offset:5px}
 .region .c{font-size:13px;color:var(--muted);margin-left:6px}
@@ -152,7 +152,7 @@ a.card{text-decoration:none}
 @media(max-width:700px){.hv{grid-template-columns:1fr;gap:40px}}
 .hv .ph{aspect-ratio:4/3;overflow:hidden;background:var(--soft)}
 .hv .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;gap:10px}
-.hv h3{font-weight:400;font-size:24px;line-height:1.2}
+.hv h2,.hv h3{font-weight:400;font-size:24px;line-height:1.2}
 .hv .yr{font-size:14px;color:var(--muted);white-space:nowrap}
 .hv .who{font-size:14px;color:var(--muted);margin-top:2px}
 .hv p{margin-top:8px}
@@ -166,7 +166,7 @@ a.card{text-decoration:none}
 .lead{font-size:22px;line-height:1.45}
 .hr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 30px;border-top:1px solid var(--rule);padding-top:28px}
 @media(max-width:760px){.hr-grid{grid-template-columns:1fr;gap:20px}}
-.hr-grid h4{font-weight:500;font-size:18px;margin-bottom:4px}
+.hr-grid h2,.hr-grid h4{font-weight:500;font-size:18px;margin-bottom:4px}
 .poured{margin:46px 0 40px}
 .poured .names{font-size:22px;line-height:1.5;margin-top:10px}
 .hr-form{max-width:620px;padding-top:24px;border-top:1px solid var(--rule)}
@@ -194,7 +194,7 @@ footer{border-top:1px solid #e6e1d7;padding:26px 20px 40px;font-size:13px;color:
 .pdp.on{transform:none}
 @media(min-width:900px){.pdp{left:50%;right:auto;bottom:auto;top:50%;width:880px;max-height:86vh;border-radius:4px;transform:translate(-50%,-40%);opacity:0;pointer-events:none;transition:transform .3s,opacity .25s}.pdp.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}}
 .sh-top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #e6e1d7;position:sticky;top:0;background:var(--paper);z-index:2}
-.sh-top h3{font-weight:400;font-size:24px}
+.sh-top h2,.sh-top h3{font-weight:400;font-size:24px}
 .x{font-size:28px;line-height:1;padding:0 4px}
 .pdp-in{display:grid;grid-template-columns:1fr 1fr}
 @media(max-width:899px){.pdp-in{grid-template-columns:1fr}.pdp-in .ph{aspect-ratio:4/3}}
@@ -269,7 +269,7 @@ body.co-mode header,body.co-mode footer{display:none}
 .age input[type=checkbox]{accent-color:var(--ink);width:18px;height:18px;margin-top:3px;flex:none}
 .err{color:var(--accent);font-size:14px;margin-top:8px;min-height:1em}
 .done{padding:50px 24px;text-align:center}
-.done h4{font-weight:400;font-size:30px;margin-bottom:10px}
+.done h2,.done h4{font-weight:400;font-size:30px;margin-bottom:10px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--ink);color:var(--paper);padding:10px 18px;font-size:15px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -329,17 +329,17 @@ body.dark footer{color:rgba(253,252,249,.6);border-color:rgba(253,252,249,.2)}
 .sec-h h2{text-transform:uppercase;letter-spacing:.05em;font-size:24px;font-weight:400}
 .sec-h{justify-content:center;text-align:center;flex-direction:column;align-items:center;gap:6px}
 .page-on .sec-h h2{display:none}
-.region h4{letter-spacing:.12em}
+.region h2,.region h4{letter-spacing:.12em}
 .region button{font-size:24px}
 
 /* maker page */
 .maker{max-width:640px}
 .maker > .ph{aspect-ratio:5/4;overflow:hidden;background:var(--soft)}
-.maker h1{text-transform:uppercase;letter-spacing:.04em;font-weight:400;font-size:28px;text-align:center;margin-top:20px;line-height:1.2}
+.maker .vt{text-transform:uppercase;letter-spacing:.04em;font-weight:400;font-size:28px;text-align:center;margin-top:20px;line-height:1.2}
 .maker .where{text-align:center;color:var(--muted);font-size:18px;margin-bottom:22px}
 .maker .story p{margin-bottom:16px}
 .maker .todo{color:var(--muted);font-style:italic}
-.maker > h3{text-transform:uppercase;letter-spacing:.06em;font-weight:400;font-size:17px;text-align:center;margin:36px 0 18px;border-top:1px solid var(--rule);padding-top:28px}
+.maker > h2,.maker > h3{text-transform:uppercase;letter-spacing:.06em;font-weight:400;font-size:17px;text-align:center;margin:36px 0 18px;border-top:1px solid var(--rule);padding-top:28px}
 .maker .grid{grid-template-columns:repeat(2,1fr)}
 
 /* sign up */
@@ -380,7 +380,7 @@ body.dark footer{color:rgba(253,252,249,.6);border-color:rgba(253,252,249,.2)}
 
 /* serif tweaks */
 .chip{font-size:16px}
-.card h3{font-size:18px}
+.card h2,.card h3{font-size:18px}
 .btn{text-transform:uppercase;letter-spacing:.05em;font-size:15px}
 .lead{font-size:23px}
 .prose p:first-child{font-size:21px}
@@ -391,7 +391,7 @@ body.dark footer{color:rgba(253,252,249,.6);border-color:rgba(253,252,249,.2)}
 /* v14: shipping */
 .freebar{font-size:15px;margin:10px 0 6px}
 .fb{height:3px;background:#e6e1d7;margin-bottom:12px}.fb i{display:block;height:100%;background:var(--ink);transition:width .3s}
-.ship h3{font-weight:500;font-size:19px;margin:26px 0 6px}
+.ship h2,.ship h3{font-weight:500;font-size:19px;margin:26px 0 6px}
 .ship p{margin-bottom:8px}
 .tbl{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 6px}
 .tbl th,.tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
@@ -402,9 +402,9 @@ footer a{text-decoration:none}
 .count{font-variant-numeric:tabular-nums}
 .stack video{display:block;width:100%;height:100%;object-fit:cover}
 @media(min-width:900px){.stack video{width:auto}}
-.prose h3{font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:15px;margin:30px 0 8px}
-.prose h3:first-child{margin-top:0}
-.prose p:first-child,.prose h3+p{font-size:inherit}
+.prose h2,.prose h3{font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:15px;margin:30px 0 8px}
+.prose h2:first-child,.prose h3:first-child{margin-top:0}
+.prose p:first-child,.prose h2+p,.prose h3+p{font-size:inherit}
 .prose p{line-height:1.7}
 /* under construction: remove class="soon" from <body> to show the full site */
 .soonbar{display:none}
@@ -421,13 +421,13 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
 .tl{display:grid;grid-template-columns:92px 1fr;gap:0 18px;margin-bottom:54px;position:relative}
 .tl-yr{font-size:22px;letter-spacing:.04em;text-align:center;background:var(--paper);position:relative;z-index:1;align-self:start;padding:2px 0}
 .tl-where{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.tl h3{font-weight:400;font-size:24px;line-height:1.25;margin:4px 0 12px}
+.tl h2,.tl h3{font-weight:400;font-size:24px;line-height:1.25;margin:4px 0 12px}
 .tl-pics{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-bottom:12px}
 .tl-pics::-webkit-scrollbar{display:none}
 .tl-pics .ph{flex:0 0 62%;aspect-ratio:4/5;overflow:hidden;scroll-snap-align:start;background:var(--soft)}
 .tl p{margin-bottom:6px}
 .tl-stop.sub{margin-top:34px;padding-top:22px;border-top:1px solid #e6e1d7}
-.tl-stop.sub h3{font-size:20px}
+.tl-stop.sub h2,.tl-stop.sub h3{font-size:20px}
 .tl{margin-bottom:0;padding:14px 0;border-bottom:1px solid #e6e1d7}
 .tl-head{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:12px;background:none;border:0;padding:4px 0;font:inherit;font-size:20px;text-align:left;color:inherit;cursor:pointer}
 .tl-head .pm{position:relative;width:14px;height:14px;flex:none}
@@ -446,7 +446,7 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
 .hv .tl:first-child{border-top:1px solid #e6e1d7}
 .tl-side-h{margin-top:30px;padding-top:18px;border-top:1px solid #e6e1d7;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .tl-stop.side{margin-top:16px;padding-left:14px;border-left:2px solid #e6e1d7}
-.tl-stop.side h3{font-size:18px;margin:2px 0 8px}
+.tl-stop.side h2,.tl-stop.side h3{font-size:18px;margin:2px 0 8px}
 .tl-stop.side p{font-size:15px}
 .tl-stop.side .tl-pics .ph,.tl-stop.side .tl-pics.one .ph{flex-basis:40%}
 @media(max-width:600px){.tl-stop.side .tl-pics .ph,.tl-stop.side .tl-pics.one .ph{flex-basis:46%}}
@@ -456,7 +456,7 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
 @media(max-width:600px){.tl{grid-template-columns:60px 1fr;gap:0 12px}.hv::before{left:30px}.tl-yr{font-size:18px}.tl-pics .ph{flex-basis:78%}}
 .about-text{max-width:620px;padding-top:44px}
 .about-text .prose p{font-size:19px;line-height:1.75}
-.about-text .prose h3{margin-top:40px}
+.about-text .prose h2,.about-text .prose h3{margin-top:40px}
 .about-text .prose .facts-row{font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-top:-6px}
 .about-text .prose .pull{font-size:28px;line-height:1.3;font-style:italic;margin:34px 0;padding-left:18px;border-left:2px solid currentColor}
 .about-fig{margin:36px 0}
@@ -503,7 +503,7 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
 .co label.agek b{font-weight:500}
 .co .agenote{margin:0 0 6px 28px}
 .co .coterms{margin:12px 0 10px}
-.legal h3{margin-top:26px}.legal ol{padding-left:20px}.legal li{margin:4px 0}.legal .ver{opacity:.72;font-size:13px;margin-top:30px}
+.legal h2,.legal h3{margin-top:26px}.legal ol{padding-left:20px}.legal li{margin:4px 0}.legal .ver{opacity:.72;font-size:13px;margin-top:30px}
 .mkh{display:grid;gap:14px;margin:12px 0 30px}.mkh-strip{display:flex;gap:3px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.mkh-strip::-webkit-scrollbar{display:none}.mkh-strip img{flex:0 0 42%;height:190px;object-fit:cover;scroll-snap-align:start;cursor:zoom-in;display:block}.mkh-c .go{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.mkh-c{display:block;width:100%;text-align:left;background:none;border:1px solid rgba(22,53,49,.18);border-radius:12px;overflow:hidden;padding:0;cursor:pointer;font:inherit;color:inherit}.mkh-pics{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;grid-template-rows:150px;gap:2px;height:150px;overflow:hidden}.mkh-pics img{width:100%;height:150px;min-width:0;object-fit:cover;display:block}.mkh-t{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px}.mkh-t .go{margin-top:6px;text-decoration:underline;text-underline-offset:3px}
 .mk-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:12px 0 30px}.mk-gal video{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:4px}.mk-gal img,.mk-gal video,#maker>.ph img{cursor:zoom-in}
 .lb{position:fixed;inset:0;z-index:90;background:rgba(10,12,11,.94);display:none;align-items:center;justify-content:center;touch-action:pan-y}.lb.on{display:flex}.lb img,.lb video{max-width:94vw;max-height:84vh;object-fit:contain}.lb button{position:absolute;background:none;border:0;color:#fff;font-size:34px;line-height:1;padding:14px;cursor:pointer}.lb .x{top:6px;right:8px}.lb .pv{left:4px;top:50%;transform:translateY(-50%)}.lb .nx{right:4px;top:50%;transform:translateY(-50%)}.lb .n{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font-size:13px}
@@ -525,12 +525,12 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
 .vp.pl::before{width:0;height:0;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #fff;margin-left:3px}
 .vp:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px var(--ink)}
 .tl-pics .ph{position:relative}.vw{position:relative;display:block}.mk-gal img{height:auto}
-.sec-h h1,.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.sec-h h1,.sec-h .vt,.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body>
 <noscript><main class="ssr" style="max-width:640px;margin:40px auto;padding:0 20px"><p><a href="/">Lolo Vins</a> · <a href="/#shop">Winkel</a></p><h1>Rouchefert 2024</h1><p>JC Garnier · Loire · Wit</p><p>€ 23,00</p><dl><dt>Maker</dt><dd><a href="/makers/jc-garnier/">JC Garnier</a></dd><dt>Jaargang</dt><dd>2024</dd><dt>Druiven</dt><dd>chenin</dd><dt>Regio</dt><dd>Loire</dd><dt>Sulfiet</dt><dd>Niet toegevoegd</dd><dt>Inhoud</dt><dd>75 cl</dd></dl><p>Zet JavaScript aan om te bestellen, of ga naar <a href="/#shop">de winkel</a>.</p></main></noscript>
-<div class="concept" data-t="concept"></div>
+<div class="concept" data-t="concept"><!--p-->Concept v160 — winkelprijzen zijn voorlopig<!--/p--></div>
 
 <header id="hdr">
   <div class="bar">
@@ -548,15 +548,15 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
 <div class="menu" id="menu">
   <div class="menu-in">
     <nav class="mpages" id="mpages">
-      <a href="#shop" data-v="shop" data-t="nav_shop"></a>
-      <button class="mtog" id="mtog" data-v="winemakers" aria-expanded="false"><span data-t="nav_makers"></span><i class="pm"></i></button>
+      <a href="#shop" data-v="shop" data-t="nav_shop"><!--p-->Webshop<!--/p--></a>
+      <button class="mtog" id="mtog" data-v="winemakers" aria-expanded="false"><span data-t="nav_makers"><!--p-->Wijnmakers<!--/p--></span><i class="pm"></i></button>
       <div class="msub" id="msub"></div>
-      <a href="#subscribe" data-v="subscribe" data-t="nav_sub"></a>
-      <a href="#harvest" data-v="harvest" data-t="nav_harvest"></a>
-      <a href="#horeca" data-v="horeca" data-t="nav_horeca"></a>
-      <a href="#about" data-v="about" data-t="nav_about"></a>
-      <a href="#contact" data-v="contact" data-t="nav_contact"></a>
-      <a href="#signup" data-v="signup" data-t="nav_signup"></a>
+      <a href="#subscribe" data-v="subscribe" data-t="nav_sub"><!--p-->Abonnement<!--/p--></a>
+      <a href="#harvest" data-v="harvest" data-t="nav_harvest"><!--p-->Stories<!--/p--></a>
+      <a href="#horeca" data-v="horeca" data-t="nav_horeca"><!--p-->Horeca<!--/p--></a>
+      <a href="#about" data-v="about" data-t="nav_about"><!--p-->Over<!--/p--></a>
+      <a href="#contact" data-v="contact" data-t="nav_contact"><!--p-->Contact<!--/p--></a>
+      <a href="#signup" data-v="signup" data-t="nav_signup"><!--p-->Nieuwsbrief<!--/p--></a>
     </nav>
     <div class="mlang"><div class="lang lang-m" role="group" aria-label="Language"><button data-lang="nl">NL</button><span>/</span><button data-lang="en">EN</button></div></div>
     <div class="mlinks"><a href="https://www.instagram.com/lolo.vins/" rel="noopener">@lolo.vins</a><a href="mailto:shop@lolovins.club">shop@lolovins.club</a></div>
@@ -565,29 +565,174 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
 
 <main>
   <div class="view" data-view="checkout">
-    <div class="cohead"><a href="#shop" class="coback" id="coBack">←&nbsp;<span data-t="backshop"></span></a><a href="#home" class="cologo"><img src="img/Lolo_logo_groen.svg" alt="Lolo Vins" width="276" height="236"></a><span class="colock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
-    <div class="cowrap"><h1 class="coh" data-t="co_title"></h1><div id="coBody"></div></div>
+    <div class="cohead"><a href="#shop" class="coback" id="coBack">←&nbsp;<span data-t="backshop"><!--p-->Winkel<!--/p--></span></a><a href="#home" class="cologo"><img src="img/Lolo_logo_groen.svg" alt="Lolo Vins" width="276" height="236"></a><span class="colock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
+    <div class="cowrap"><h2 class="coh vt" data-t="co_title"><!--p-->Afrekenen<!--/p--></h2><div id="coBody"></div></div>
   </div>
-  <div class="view" data-view="home"><h1 class="vh" data-t="home_h1"></h1>
+  <div class="view" data-view="home"><h2 class="vh vt" data-t="home_h1"><!--p-->Lolo Vins — natuurwijn van kleine Franse wijnmakers<!--/p--></h2>
     <div class="stack" id="stack" tabindex="0" role="region" aria-label="Uitgelicht"></div>
-    <div class="homebar"><span data-t="tagline"></span><span id="dots" class="count"></span><span>swipe →</span></div>
-    <div class="hintro"><p class="hlead" data-t="home_lead"></p><p class="hcta"><a class="btn" href="#shop" data-shopf="All" data-t="home_btn"></a><a class="hbox" href="#shop" data-shopf="Box" data-t="home_box"></a></p></div>
-    <div class="hblocks" id="hBlocks"></div>
+    <div class="homebar"><span data-t="tagline"><!--p-->Natuurwijn uit Frankrijk<!--/p--></span><span id="dots" class="count"></span><span>swipe →</span></div>
+    <div class="hintro"><p class="hlead" data-t="home_lead"><!--p-->Natuurwijn van kleine Franse wijnmakers die ik persoonlijk ken. Rechtstreeks geïmporteerd, bezorgd in heel Nederland en in Rotterdam per fiets.<!--/p--></p><p class="hcta"><a class="btn" href="#shop" data-shopf="All" data-t="home_btn"><!--p-->Bekijk de wijnen<!--/p--></a><a class="hbox" href="#shop" data-shopf="Box" data-t="home_box"><!--p-->of kies een box vanaf € 90<!--/p--></a></p></div>
+    <div class="hblocks" id="hBlocks"><!--p--><section class="hsec"><h2>Oogst 2026</h2>
+  <div class="hpair"><a class="hpic" href="#harvest" tabindex="-1" aria-hidden="true"><img src="img/stories/2026_guillon_2.webp" srcset="img/stories/2026_guillon_2-480.webp 480w, img/stories/2026_guillon_2.webp 900w" sizes="(min-width:760px) 360px, 100vw" width="900" height="1200" alt="" loading="lazy"></a><div class="htxt"><p>Ik kwam voor Pierre. Twee weken oogsten bij Pierre Guillon, in de heuvels bij Carcassonne. Oude stokken tussen het hoge gras, en lange avonden op het erf.</p><a class="hmore" href="#harvest">Lees het verhaal →</a></div></div></section>
+  <section class="hsec"><h2>Begin met een box</h2>
+  <div class="hpair rev"><div class="hpic"><img src="img/crates.webp" alt="" loading="lazy"></div><div class="htxt"><p>Ik kies de flessen zelf. De inhoud wisselt elk seizoen.</p>
+  <ul class="hrows"><li><a href="/box/herfstbox-kennismaking/" data-id="box90"><span>Kennismaking</span><span>€ 90,00</span></a></li><li><a href="/box/herfstbox-ontdekking/" data-id="box120"><span>Ontdekking</span><span>€ 120,00</span></a></li><li><a href="/box/herfstbox-bijzonder/" data-id="box150"><span>Bijzonder</span><span>€ 150,00</span></a></li></ul>
+  <a class="hmore" href="#shop" data-shopf="All">Of kies zelf uit alle wijnen →</a></div></div></section>
+  <section class="hsec"><h2>Thuis of in de stad</h2>
+  <div class="hcols"><div><h3>Bezorgen</h3><ul class="hdl"><li>Gratis bezorgd vanaf € 125</li><li>In Rotterdam per fiets € 7,50, of gratis ophalen</li><li>In heel Nederland € 9,95, met PostNL of DPD</li><li>Leeftijdscheck aan de deur: houd je ID bij de hand</li></ul><a class="hmore" href="#shipping">Verzending →</a></div>
+  <div><h3>Waar je Lolo drinkt</h3><p class="hplaces">Lux · Restaurant De Rotonde · Café Kiem · Café Klink · Cave de la Lune · Diepnoord · Echo · Fundamental Restaurant · Juni · Kunstfabriek · Masa · Matroos en het Meisje · Sonoor · Bar Restaurant Ox · Wijn bij Henk</p><a class="hmore" href="#horeca">Horeca →</a></div></div></section>
+  <section class="hsec hnews"><h2>Nieuw binnen?</h2><p>Een paar keer per jaar mail ik over nieuwe wijnen, makers en proeverijen. Als welkom krijg je 10% korting op de losse flessen in je eerste bestelling.</p><a class="btn" href="#signup">Aanmelden</a></section><!--/p--></div>
     <div class="soonbar"><span class="uc">Under construction</span><a href="mailto:info@lolovins.nl">info@lolovins.nl</a></div>
   </div>
 
-  <div class="view" data-view="shop">
+  <div class="view on" data-view="shop">
     <div class="wrap page">
-      <div class="sec-h"><h1 data-t="nav_shop"></h1><p data-t="shop_sub"></p></div>
+      <div class="sec-h"><h2 class="vt" data-t="nav_shop"><!--p-->Webshop<!--/p--></h2><p data-t="shop_sub"><!--p-->Gratis bezorgd vanaf € 125 · <a href="#shipping">verzendinfo</a><!--/p--></p></div>
       <div class="chips" id="chips"></div>
       <div class="active-filter" id="activeFilter" hidden></div>
-      <div class="grid" id="grid"></div>
+      <div class="grid" id="grid"><!--p-->
+    <a class="card" href="/box/wijnabonnement/" data-id="sub">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Box</span></div>
+      <h2>Wijnabonnement</h2><div class="by">Gekozen door Laurens</div><div class="pr">4× per jaar · vanaf € 90</div>
+    </a>
+    <a class="card" href="/box/herfstbox-kennismaking/" data-id="box90">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Box</span></div>
+      <h2>Herfstbox · Kennismaking</h2><div class="by">Gekozen door Laurens</div><div class="pr">€ 90,00</div>
+    </a>
+    <a class="card" href="/box/herfstbox-ontdekking/" data-id="box120">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Box</span></div>
+      <h2>Herfstbox · Ontdekking</h2><div class="by">Gekozen door Laurens</div><div class="pr">€ 120,00</div>
+    </a>
+    <a class="card" href="/box/herfstbox-bijzonder/" data-id="box150">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Box</span></div>
+      <h2>Herfstbox · Bijzonder</h2><div class="by">Gekozen door Laurens</div><div class="pr">€ 150,00</div>
+    </a>
+    <a class="card" href="/wijn/chenin-faisant-jaune/" data-id="w1">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Wit</span></div>
+      <h2>Chenin Faisant Jaune 2023</h2><div class="by">Thierry Beclair</div><div class="pr">€ 41,50</div>
+    </a>
+    <a class="card" href="/wijn/chenin-faisant-bleu/" data-id="w2">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Wit</span></div>
+      <h2>Chenin Faisant Bleu 2023</h2><div class="by">Thierry Beclair</div><div class="pr">€ 41,50</div>
+    </a>
+    <a class="card" href="/wijn/coelacanthe/" data-id="w4">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Wit</span></div>
+      <h2>Coelacanthe 2025</h2><div class="by">JC Garnier</div><div class="pr">€ 15,50</div>
+    </a>
+    <a class="card" href="/wijn/rouchefert/" data-id="w12">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Wit</span></div>
+      <h2>Rouchefert 2024</h2><div class="by">JC Garnier</div><div class="pr">€ 23,00</div>
+    </a>
+    <a class="card" href="/wijn/les-nouettes/" data-id="r11">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Rood</span></div>
+      <h2>Les Nouettes 2025</h2><div class="by">JC Garnier</div><div class="pr">€ 21,00</div>
+    </a>
+    <a class="card" href="/wijn/trempette-wit/" data-id="w8">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Wit</span></div>
+      <h2>Trempette 2024</h2><div class="by">Boris Loy</div><div class="pr">€ 28,50</div>
+    </a>
+    <a class="card" href="/wijn/trempette-rood/" data-id="r1">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Rood</span></div>
+      <h2>Trempette 2023</h2><div class="by">Boris Loy</div><div class="pr">€ 24,50</div>
+    </a>
+    <a class="card" href="/wijn/bourdon/" data-id="r2">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Rood</span></div>
+      <h2>Bourdon 2024</h2><div class="by">Boris Loy</div><div class="pr">€ 32,00</div>
+    </a>
+    <a class="card" href="/wijn/l-oiseau-lyre/" data-id="r6">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Rood</span></div>
+      <h2>L’Oiseau Lyre 2024</h2><div class="by">Boris Loy</div><div class="pr">€ 32,00</div>
+    </a>
+    <a class="card" href="/wijn/kerlibido/" data-id="r12">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Rood</span></div>
+      <h2>Kerlibido 2023</h2><div class="by">Boris Loy</div><div class="pr">€ 28,50</div>
+    </a>
+    <a class="card" href="/wijn/coteau-des-cerfs/" data-id="w3">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Wit</span></div>
+      <h2>Coteau des Cerfs 2025</h2><div class="by">Maxime Stolz</div><div class="pr">€ 32,00</div>
+    </a>
+    <a class="card" href="/wijn/murmuration-oranje/" data-id="w6">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Oranje</span></div>
+      <h2>Murmuration oranje 2025</h2><div class="by">Maxime Stolz</div><div class="pr">€ 32,00</div>
+    </a>
+    <a class="card" href="/wijn/bachla/" data-id="w7">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Wit</span></div>
+      <h2>Bachla 2025</h2><div class="by">Maxime Stolz</div><div class="pr">€ 22,00</div>
+    </a>
+    <a class="card" href="/wijn/murmuration-rood/" data-id="r7">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Rood</span></div>
+      <h2>Murmuration rood 2025</h2><div class="by">Maxime Stolz</div><div class="pr">€ 32,00</div>
+    </a>
+    <a class="card" href="/wijn/mimi-ale-blouge/" data-id="w11">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Rood</span></div>
+      <h2>Mimi Ale Blouge 2025</h2><div class="by">Steeve Zaegel</div><div class="pr">€ 24,50</div>
+    </a>
+    <a class="card" href="/wijn/mimi-boit-rouge/" data-id="r9">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Rood</span></div>
+      <h2>Mimi Boit Rouge 2025</h2><div class="by">Steeve Zaegel</div><div class="pr">€ 24,50</div>
+    </a>
+    <a class="card" href="/wijn/v-getal-motor/" data-id="w9">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Oranje</span></div>
+      <h2>V’gétal Motor 2025</h2><div class="by">Célia Immelé</div><div class="pr">€ 22,00</div>
+    </a>
+    <a class="card" href="/wijn/piece-montee/" data-id="r10">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Rood</span></div>
+      <h2>Pièce Montée 2023</h2><div class="by">Sébastien Morin</div><div class="pr">€ 28,00</div>
+    </a>
+    <a class="card" href="/wijn/azimut/" data-id="w5">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Wit</span></div>
+      <h2>Azimut 2023</h2><div class="by">Le Pelut</div><div class="pr">€ 19,50</div>
+    </a>
+    <a class="card" href="/wijn/facetie/" data-id="r3">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Rood</span></div>
+      <h2>Facétie 2023</h2><div class="by">Le Pelut</div><div class="pr">€ 19,50</div>
+    </a>
+    <a class="card" href="/wijn/ribote/" data-id="r4">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Rood</span></div>
+      <h2>Ribote 2023</h2><div class="by">Le Pelut</div><div class="pr">€ 19,50</div>
+    </a>
+    <a class="card" href="/wijn/diptyque-1/" data-id="r5">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Rood</span></div>
+      <h2>Diptyque #1 2024</h2><div class="by">Pierre Guillon</div><div class="pr">€ 21,00</div>
+    </a>
+    <a class="card" href="/wijn/diptyque-2/" data-id="r8">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Rood</span></div>
+      <h2>Diptyque #2 2024</h2><div class="by">Pierre Guillon</div><div class="pr">€ 21,50</div>
+    </a>
+    <a class="card" href="/wijn/esprit-vendangeur-ambre/" data-id="w10">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Oranje</span></div>
+      <h2>Esprit Vendangeur Ambré 2023</h2><div class="by">Domaine Thuronis</div><div class="pr">€ 24,50</div>
+    </a>
+    <a class="card" href="/wijn/rabarber-champagne/" data-id="b5">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Bubbels</span></div>
+      <h2>Rabarber champagne 2025</h2><div class="by">Parel van Goeree</div><div class="pr">€ 25,00</div>
+    </a>
+    <a class="card" href="/bier/biere-vivante-de-la-roche-de-murs/" data-id="b1">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Bier</span></div>
+      <h2>Bière vivante de la Roche de Mûrs 2025</h2><div class="by">Brasserie des Voirons</div><div class="pr">€ 21,00</div>
+    </a>
+    <a class="card" href="/bier/biere-vivante-figuier-burlat/" data-id="b2">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Bier</span></div>
+      <h2>Bière vivante Figuier &amp; Burlat 2025</h2><div class="by">Brasserie des Voirons</div><div class="pr">€ 20,50</div>
+    </a>
+    <a class="card" href="/bier/biere-vivante-de-terre/" data-id="b3">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Bier</span></div>
+      <h2>Bière vivante de Terre 2025</h2><div class="by">Brasserie des Voirons</div><div class="pr">€ 20,50</div>
+    </a>
+    <a class="card" href="/bier/biere-vivante-pinot-noir/" data-id="b4">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Bier</span></div>
+      <h2>Bière vivante Pinot Noir 2025</h2><div class="by">Brasserie des Voirons</div><div class="pr">€ 21,00</div>
+    </a>
+    <a class="card" href="/bier/chateau-gei-spo/" data-id="b6">
+      <div class="ph"><span class="noimg"><img src="img/Lolo_logo_wit.svg" alt="" width="276" height="236"></span><span class="tag">Bier</span></div>
+      <h2>Château Gei’SPO 2024</h2><div class="by">Brasserie SPO</div><div class="pr">€ 32,00</div>
+    </a><!--/p--></div>
     </div>
   </div>
 
   <div class="view" data-view="winemakers">
     <div class="wrap page">
-      <div class="sec-h"><h1 data-t="nav_makers"></h1><p data-t="makers_sub"></p></div>
+      <div class="sec-h"><h2 class="vt" data-t="nav_makers"><!--p-->Wijnmakers<!--/p--></h2><p data-t="makers_sub"><!--p-->Elke maker ken ik persoonlijk, bij velen heb ik geoogst. Eén regel: geen toegevoegd sulfiet.<!--/p--></p></div>
       <div class="dir" id="dir"></div>
     </div>
   </div>
@@ -601,77 +746,77 @@ body.soon .soonbar{display:flex;flex-direction:column;align-items:center;gap:8px
   </div>
 
   <div class="view green" data-view="signup">
-    <div class="wrap page narrow"><div class="su-ph"><img src="img/nature_oldvines.webp" srcset="img/nature_oldvines-800.webp 800w, img/nature_oldvines.webp 1200w" sizes="(min-width:560px) 520px, calc(100vw - 40px)" alt="Oude stokken in het ochtendlicht" style="object-position:50% 45%"></div><h1 class="vh" data-t="nav_signup"></h1><div id="signupBox"></div></div>
+    <div class="wrap page narrow"><div class="su-ph"><img src="img/nature_oldvines.webp" srcset="img/nature_oldvines-800.webp 800w, img/nature_oldvines.webp 1200w" sizes="(min-width:560px) 520px, calc(100vw - 40px)" alt="Oude stokken in het ochtendlicht" style="object-position:50% 45%"></div><h2 class="vh vt" data-t="nav_signup"><!--p-->Nieuwsbrief<!--/p--></h2><div id="signupBox"></div></div>
   </div>
 
   <div class="view" data-view="terms">
-    <div class="wrap page narrow ship legal"><div class="sec-h"><h1 data-t="nav_terms"></h1></div><div data-t="terms_body"></div></div>
+    <div class="wrap page narrow ship legal"><div class="sec-h"><h2 class="vt" data-t="nav_terms"><!--p-->Voorwaarden<!--/p--></h2></div><div data-t="terms_body"></div></div>
   </div>
   <div class="view" data-view="privacy">
-    <div class="wrap page narrow ship legal"><div class="sec-h"><h1 data-t="nav_privacy"></h1></div><div data-t="privacy_body"></div></div>
+    <div class="wrap page narrow ship legal"><div class="sec-h"><h2 class="vt" data-t="nav_privacy"><!--p-->Privacy<!--/p--></h2></div><div data-t="privacy_body"></div></div>
   </div>
   <div class="view" data-view="withdraw">
-    <div class="wrap page narrow ship legal"><div class="sec-h"><h1 data-t="nav_withdraw"></h1></div><div id="wdBox"></div></div>
+    <div class="wrap page narrow ship legal"><div class="sec-h"><h2 class="vt" data-t="nav_withdraw"><!--p-->Bestelling annuleren<!--/p--></h2></div><div id="wdBox"></div></div>
   </div>
   <div class="view" data-view="shipping">
-    <div class="wrap page narrow ship"><div class="sec-h"><h1 data-t="nav_shipping"></h1></div><div data-t="ship_body"></div></div>
+    <div class="wrap page narrow ship"><div class="sec-h"><h2 class="vt" data-t="nav_shipping"><!--p-->Verzending<!--/p--></h2></div><div data-t="ship_body"></div></div>
   </div>
 
   <div class="view" data-view="harvest">
     <div class="wrap page">
-      <div class="sec-h"><h1 data-t="nav_harvest"></h1><p data-t="harvest_sub"></p></div>
+      <div class="sec-h"><h2 class="vt" data-t="nav_harvest"><!--p-->Stories<!--/p--></h2><p data-t="harvest_sub"><!--p-->Verhalen uit de wijngaard: van de oogst en van de mensen van wie ik de wijn haal.<!--/p--></p></div>
       <div class="hv" id="hv"></div>
     </div>
   </div>
 
   <div class="view" data-view="horeca">
     <div class="wrap page">
-      <div class="sec-h"><h1 data-t="nav_horeca"></h1></div>
+      <div class="sec-h"><h2 class="vt" data-t="nav_horeca"><!--p-->Horeca<!--/p--></h2></div>
       <div class="hr-top hr-text">
-        <p class="lead" data-t="hr_lead"></p>
+        <p class="lead" data-t="hr_lead"><!--p-->Wijn voor bars en restaurants — rechtstreeks van kleine Franse makers die ik persoonlijk ken. Geen toegevoegd sulfiet, geen tussenhandel, en ik breng de flessen zelf.<!--/p--></p>
       </div>
       <div class="hr-grid" id="hrGrid"></div>
       <div id="hrBox"></div>
       <div class="hr-steps" id="hrSteps"></div>
       <div class="poured">
-        <h3 data-t="poured_h"></h3>
+        <h3 data-t="poured_h"><!--p-->Waar je Lolo drinkt<!--/p--></h3>
         <ul class="clients"><li>Lux</li><li>Restaurant De Rotonde</li><li>Café Kiem</li><li>Café Klink</li><li>Cave de la Lune</li><li>Diepnoord</li><li>Echo</li><li>Fundamental Restaurant</li><li>Juni</li><li>Kunstfabriek</li><li>Masa</li><li>Matroos en het Meisje</li><li>Sonoor</li><li>Bar Restaurant Ox</li><li>Wijn bij Henk</li></ul>
-        <p class="collab" data-t="collab"></p>
+        <p class="collab" data-t="collab"><!--p--><b>Samenwerkingen</b> Een najaarsproeverij met Tebi, pop-ups in Sonoor, en wijn voor bedrijven zoals het Rotterdamse architectenbureau <a href="https://cloud-ism.com/" target="_blank" rel="noopener">CLOUD</a>.<!--/p--></p>
       </div>
     </div>
   </div>
 
   <div class="view green" data-view="about">
     <div class="wrap page about-text">
-      <div class="sec-h"><h1 data-t="nav_about"></h1></div>
+      <div class="sec-h"><h2 class="vt" data-t="nav_about"><!--p-->Over<!--/p--></h2></div>
       <div class="prose" data-t="about_body"></div>
     </div>
   </div>
 
   <div class="view green" data-view="contact">
     <div class="wrap page">
-      <div class="sec-h"><h1 data-t="nav_contact"></h1></div>
+      <div class="sec-h"><h2 class="vt" data-t="nav_contact"><!--p-->Contact<!--/p--></h2></div>
       <div class="contact-text">
         <div>
           <p data-t="contact_body"></p>
           <dl class="clist">
-            <dt data-t="c_shop"></dt><dd><a href="mailto:shop@lolovins.club">shop@lolovins.club</a></dd>
-            <dt data-t="c_trade"></dt><dd><a href="mailto:info@lolovins.nl">info@lolovins.nl</a></dd>
+            <dt data-t="c_shop"><!--p-->Bestellingen &amp; vragen<!--/p--></dt><dd><a href="mailto:shop@lolovins.club">shop@lolovins.club</a></dd>
+            <dt data-t="c_trade"><!--p-->Horeca &amp; zakelijk<!--/p--></dt><dd><a href="mailto:info@lolovins.nl">info@lolovins.nl</a></dd>
             <dt>Instagram</dt><dd><a href="https://www.instagram.com/lolo.vins/" rel="noopener">@lolo.vins</a></dd>
           </dl>
-          <p class="small" style="margin-top:22px"><span data-t="contact_horeca"></span><br>Lolo Vins · Oostzeedijk 46B, 3063 BD Rotterdam</p>
+          <p class="small" style="margin-top:22px"><span data-t="contact_horeca"><!--p-->Horeca? <a href="#horeca">Bekijk de horecapagina</a>.<!--/p--></span><br>Lolo Vins · Oostzeedijk 46B, 3063 BD Rotterdam</p>
         </div>
       </div>
     </div>
   </div>
 </main>
 
-<footer><a href="#shipping" data-t="nav_shipping"></a> · <a href="#signup" data-t="nav_signup"></a> · <a href="#contact" data-t="nav_contact"></a><br><a href="#terms" data-t="nav_terms"></a> · <a href="#privacy" data-t="nav_privacy"></a> · <a href="#withdraw" data-t="nav_withdraw"></a><br>Lolo Vins · Rotterdam · KvK 86052268 · btw NL004183160B49<br><span data-t="footer"></span> <i>Geen 18, geen alcohol.</i></footer>
+<footer><a href="#shipping" data-t="nav_shipping"><!--p-->Verzending<!--/p--></a> · <a href="#signup" data-t="nav_signup"><!--p-->Nieuwsbrief<!--/p--></a> · <a href="#contact" data-t="nav_contact"><!--p-->Contact<!--/p--></a><br><a href="#terms" data-t="nav_terms"><!--p-->Voorwaarden<!--/p--></a> · <a href="#privacy" data-t="nav_privacy"><!--p-->Privacy<!--/p--></a> · <a href="#withdraw" data-t="nav_withdraw"><!--p-->Bestelling annuleren<!--/p--></a><br>Lolo Vins · Rotterdam · KvK 86052268 · btw NL004183160B49<br><span data-t="footer"><!--p-->Ik verkoop alleen alcohol aan mensen van 18 jaar en ouder. Je leeftijd wordt gecontroleerd bij het afrekenen en opnieuw bij de bezorging.<!--/p--></span> <i>Geen 18, geen alcohol.</i></footer>
 
 <div class="scrim" id="scrim"></div>
 <div class="sheet pdp" id="pdp" role="dialog" aria-modal="true" aria-label="Product"></div>
 <aside class="sheet drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
-  <div class="sh-top"><h3 id="dTitle">Winkelmandje</h3><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="sh-top"><h2 id="dTitle">Winkelmandje</h2><button class="x" data-close aria-label="Close">×</button></div>
   <div id="dBody"></div>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -684,18 +829,18 @@ const T = {
 nl:{
   concept:'Concept v160 — winkelprijzen zijn voorlopig',
   cart:'Mand', nav_shop:'Webshop', nav_makers:'Wijnmakers', nav_harvest:'Stories', nav_sub:'Abonnement', nav_horeca:'Horeca', nav_about:'Over', nav_contact:'Contact', nav_signup:'Nieuwsbrief', firstname:'Voornaam', lastname:'Achternaam', company:'Bedrijfsnaam (optioneel)', vat:'Btw-nummer (optioneel)', country:'Land', streetname:'Straat', houseno:'Nr.', suffix:'Toev.', newsletter:'Meld me aan voor de nieuwsbrief', otheraddr:'Bezorgen op een ander adres?', notes:'Opmerkingen (optioneel)', notesph:'Bijv. wanneer je thuis bent of iets voor de bezorging', privacy:'Je gegevens worden alleen gebruikt om je bestelling te verwerken en, als je dat aanvinkt, voor de nieuwsbrief.', req:'verplicht', billing:'Jouw gegevens', age_bar:'Lolo Vins verkoopt geen alcohol aan mensen onder de 18. Je leeftijd wordt gecontroleerd bij het afrekenen en bij de bezorging.', ship_body:`<p>Ik verstuur binnen heel Nederland. Bestellingen gaan de deur uit van dinsdag tot en met vrijdag met PostNL of DPD. Elk pakket is verzekerd en zorgvuldig ingepakt in stevige wijndozen. Meestal heb je je wijn binnen 2 werkdagen. Zodra het onderweg is, krijg je een track &amp; trace-code per mail.</p>
-<h3>Verzendkosten</h3>
+<h2>Verzendkosten</h2>
 <table class="tbl"><tr><th></th><th>Tot € 125</th><th>Vanaf € 125</th></tr>
 <tr><td>Ophalen in Rotterdam</td><td>gratis</td><td>gratis</td></tr>
 <tr><td>Bezorgd in Rotterdam</td><td>€ 7,50</td><td>gratis</td></tr>
 <tr><td>Verzenden — Nederland (PostNL of DPD)</td><td>€ 9,95</td><td>gratis</td></tr></table>
-<h3>Grote bestellingen</h3><p>Bestel je meer dan 36 flessen, bijvoorbeeld voor een feest of je kelder? Mail even naar <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>, dan regelen we de bezorging op maat.</p>
-<h3>Ophalen en lokaal bezorgen</h3><p>Woon je in Rotterdam? Kies bij het afrekenen voor ophalen of bezorgen, dan spreken we een moment af. Liever iets anders regelen? Mail naar <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.</p>
-<h3>Leeftijdscheck aan de deur</h3><p>Ik verkoop alleen aan mensen van 18 jaar en ouder. De bezorger van PostNL of DPD vraagt bij de deur om je ID; bezorgen bij de buren kan daarom niet. Ben je niet thuis of kun je je niet legitimeren, dan gaat het pakket naar een afhaalpunt in de buurt, waar je het binnen een week ophaalt met je ID.</p>
-<h3>Kapot of kwijt</h3><p>Komt er een fles kapot aan, stuur dan het liefst binnen 48 uur een foto naar <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>. Ik stuur een nieuwe fles of betaal je terug. Komt je pakket niet aan, dan meld ik het bij de vervoerder. Wordt het niet gevonden, dan krijg je een nieuwe zending of je geld terug.</p>
-<h3>Bedenktijd en retour</h3><p>Je hebt 14 dagen bedenktijd na ontvangst. Annuleren doe je via <a href="#withdraw">Bestelling annuleren</a> of per mail. Stuur de wijn ongeopend en goed ingepakt terug; de kosten van het terugsturen zijn voor jou. Is een fles kurk of anders niet goed, laat het me weten, dan zoeken we een oplossing. Alles staat in de <a href="#terms">algemene voorwaarden</a>.</p>
-<h3>Buiten Nederland</h3><p>Op dit moment verstuur ik alleen binnen Nederland. Woon je in België of elders in de EU? <a href="#contact">Vraag het me</a>, dan kijken we wat kan.</p>
-<h3>Contact</h3><p>Webshop en particulieren: <a href="mailto:shop@lolovins.club">shop@lolovins.club</a><br>Horeca en zakelijk: <a href="mailto:info@lolovins.nl">info@lolovins.nl</a></p>`,
+<h2>Grote bestellingen</h2><p>Bestel je meer dan 36 flessen, bijvoorbeeld voor een feest of je kelder? Mail even naar <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>, dan regelen we de bezorging op maat.</p>
+<h2>Ophalen en lokaal bezorgen</h2><p>Woon je in Rotterdam? Kies bij het afrekenen voor ophalen of bezorgen, dan spreken we een moment af. Liever iets anders regelen? Mail naar <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.</p>
+<h2>Leeftijdscheck aan de deur</h2><p>Ik verkoop alleen aan mensen van 18 jaar en ouder. De bezorger van PostNL of DPD vraagt bij de deur om je ID; bezorgen bij de buren kan daarom niet. Ben je niet thuis of kun je je niet legitimeren, dan gaat het pakket naar een afhaalpunt in de buurt, waar je het binnen een week ophaalt met je ID.</p>
+<h2>Kapot of kwijt</h2><p>Komt er een fles kapot aan, stuur dan het liefst binnen 48 uur een foto naar <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>. Ik stuur een nieuwe fles of betaal je terug. Komt je pakket niet aan, dan meld ik het bij de vervoerder. Wordt het niet gevonden, dan krijg je een nieuwe zending of je geld terug.</p>
+<h2>Bedenktijd en retour</h2><p>Je hebt 14 dagen bedenktijd na ontvangst. Annuleren doe je via <a href="#withdraw">Bestelling annuleren</a> of per mail. Stuur de wijn ongeopend en goed ingepakt terug; de kosten van het terugsturen zijn voor jou. Is een fles kurk of anders niet goed, laat het me weten, dan zoeken we een oplossing. Alles staat in de <a href="#terms">algemene voorwaarden</a>.</p>
+<h2>Buiten Nederland</h2><p>Op dit moment verstuur ik alleen binnen Nederland. Woon je in België of elders in de EU? <a href="#contact">Vraag het me</a>, dan kijken we wat kan.</p>
+<h2>Contact</h2><p>Webshop en particulieren: <a href="mailto:shop@lolovins.club">shop@lolovins.club</a><br>Horeca en zakelijk: <a href="mailto:info@lolovins.nl">info@lolovins.nl</a></p>`,
   su_body:'<p>Een paar keer per jaar stuur ik een mail over nieuwe wijnen, nieuwe makers, proeverijen en de oogst. Als welkom krijg je 10% korting op de losse flessen in je eerste bestelling.</p><p>Je gegevens gebruik ik alleen daarvoor, en je kunt je altijd weer afmelden.</p>', su_email:'E-mailadres', su_btn:'Aanmelden', su_err:'Vul een geldig e-mailadres in.', su_done:'<p>Merci! Je staat op de lijst.</p><p>Je welkomstcode is <b>WELKOM10</b>. Vul hem in bij het afrekenen voor 10% korting op de losse flessen in je eerste bestelling.</p><p class="small">(Concept — op de echte site wordt je adres echt opgeslagen.)</p>',
   story_todo:'Het verhaal van deze maker — nog in te vullen.', wines_of:n=>`Wijnen van ${n}`, nowines:'Nu geen flessen online — vraag het me.', other:'Overig',
   tagline:'Natuurwijn uit Frankrijk', h_facts:['Rechtstreeks van de maker','Geen toegevoegd sulfiet','In Rotterdam per fiets'], h_boxes:'Begin met een box', h_box_txt:'Ik kies de flessen zelf. De inhoud wisselt elk seizoen.', h_allwines:'Of kies zelf uit alle wijnen', h_reach:'Thuis of in de stad', h_harvest:y=>'Oogst '+y, h_stories:'Alle verhalen', h_deliv:'Bezorgen', h_shipinfo:'Verzending', h_del:['Gratis bezorgd vanaf € 125','In Rotterdam per fiets € 7,50, of gratis ophalen','In heel Nederland € 9,95, met PostNL of DPD','Leeftijdscheck aan de deur: houd je ID bij de hand'], h_allplaces:'Horeca', h_news:'Nieuw binnen?', h_news_txt:'Een paar keer per jaar mail ik over nieuwe wijnen, makers en proeverijen. Als welkom krijg je 10% korting op de losse flessen in je eerste bestelling.', pdp_del:'Gratis bezorgd vanaf € 125 · In Rotterdam per fiets € 7,50 · Leeftijdscheck aan de deur', hv_main:(n,y)=>`Ik heb bij ${n} geoogst (${y}).`, hv_side:(n,y)=>`Ik was bij ${n} in ${y}.`, hv_read:'Lees het verhaal →', home_lead:'Natuurwijn van kleine Franse wijnmakers die ik persoonlijk ken. Rechtstreeks geïmporteerd, bezorgd in heel Nederland en in Rotterdam per fiets.', home_btn:'Bekijk de wijnen', home_box:'of kies een box vanaf € 90', home_h1:'Lolo Vins — natuurwijn van kleine Franse wijnmakers',
@@ -711,9 +856,9 @@ nl:{
   hr_mail:'Open als e-mail',
   about_body:`<p class="lead"><b>Lolo Vins brengt natuurwijn van kleine Franse boeren naar Nederland. Niets toegevoegd, vol leven, voor horeca, wijnwinkels en je tafel thuis.</b></p>
 <p class="facts-row">Rotterdam · sinds 2022 · 15 wijnmakers en 2 brouwerijen · geen toegevoegde zwavel</p>
-<h3>Waar Lolo vandaan komt</h3>
+<h2>Waar Lolo vandaan komt</h2>
 <p>Ik heet Laurens, maar in Frankrijk, waar mijn familie woont, ben ik Laurent. En Laurent wordt al snel Lolo. Bij mijn eerste oogst, bij <a href="/makers/domaine-thuronis/">Domaine Thuronis</a>, bleef die naam hangen: die van een vriend aan tafel.</p>
-<h3>Wat de bodem me leerde</h3>
+<h2>Wat de bodem me leerde</h2>
 <p>Jean-Marc Dreyer was de eerste die me over de bodem leerde. Hij liet me zien hoe je een bodem kunt voeden, en dat je meer biodiversiteit overhoudt als je de grond niet omwoelt. Tussen zijn stokken staan bomen, en zo maakte hij me wegwijs in agroforestry. Tijdens zijn oogst werd er een zaadje geplant: ik zag het met eigen ogen, het resoneerde enorm met me, en het voedde alles wat daarna kwam.</p>
 <p>Via Jean-Marc kwam ik bij Raphaël Beysang terecht, een van zijn beste vrienden. Raphaël liet me zien wat er in de grond leeft: de planten tussen de rijen, het mycelium, de wormen, alles wat samen één geheel vormt. Laat je de bodem met rust, dan wordt het een ecosysteem dat water vasthoudt, minder wegspoelt en elk jaar gezonder wordt. Toen ik hem met zijn handen in de aarde zag graven, begreep ik eindelijk wat een levende bodem is, en kon ik voor het eerst wat ik in het glas proefde verbinden met wat ik in de wijngaard zag.</p>
 <p>Patrick Desplats leerde ik kennen op de salon Vins S.A.I.N.S. Bij hem viel alles op zijn plek. Hij ploegt niet meer, omdat de tractor de grond samendrukt en een kale bodem uitdroogt. Zijn grond is altijd bedekt, het gras zit vol wormen, en tussen zijn stokken groeien fruitbomen waar de ranken in klimmen: hij wil er een bos van maken. Omdat hij het al het langst zo doet, zag ik bij hem waar het naartoe kan leiden.</p>
@@ -723,13 +868,13 @@ nl:{
 <p>Daarna ging ik terug naar de bron: naar <a href="/makers/pierre-guillon/">Pierre Guillon</a> in de Aude, vlak bij de streek van mijn moeder.</p>
 <p>Sinds 2021 oogst ik elke zomer ergens anders, en elke keer kwam mijn auto wat zwaarder terug, tot de flessen een bedrijf werden.</p>
 <figure class="about-fig"><img src="img/nature_oldvines.webp" srcset="img/nature_oldvines-800.webp 800w, img/nature_oldvines.webp 1200w" sizes="(min-width:560px) 520px, calc(100vw - 40px)" alt="Oude stokken in het ochtendlicht" loading="lazy"></figure>
-<h3>Alleen druif in de fles</h3>
+<h2>Alleen druif in de fles</h2>
 <p>Druif en verder niets, ook geen toegevoegde zwavel. Elke boer doet het op zijn eigen manier, maar allemaal geven ze hun wijn de tijd.</p>
-<h3>Voor thuis en horeca</h3>
+<h2>Voor thuis en horeca</h2>
 <p>Elke wijnmaker ken ik van de oogst. Je drinkt hun wijn bij Diepnoord, Lux, Echo en vele anderen. Voor horeca organiseer ik proeverijen en denk ik mee over je wijnkaart. <a href="#horeca">Meer voor horeca →</a></p>
 <p><a class="btn" href="#shop">Bekijk de wijnen</a></p>
 <p><i>— Lolo</i></p>
-<p><a class="go" href="#harvest">Lees de verhalen van elke oogst →</a></p><h3>Veelgestelde vragen</h3><div class="faq"><details><summary>Wat is natuurwijn?</summary><p>Wijn van druiven die biologisch of biodynamisch zijn geteeld en met de hand geplukt. De wijn gist spontaan, met de gisten van de druif zelf, en in de kelder wordt niets toegevoegd of weggehaald. Bij Lolo geldt nog één regel extra: geen toegevoegde zwavel.</p></details><details><summary>Zit er dan helemaal geen sulfiet in?</summary><p>Er wordt geen sulfiet toegevoegd. Bij het gisten ontstaat van nature een heel klein beetje, daarom staat er soms toch “contient des sulfites” op het etiket.</p></details><details><summary>Hoe bewaar ik natuurwijn?</summary><p>Koel en donker, het liefst liggend. Een open fles zet je met de kurk erop in de koelkast; de meeste wijnen blijven dan een paar dagen goed, en sommige worden zelfs mooier.</p></details><details><summary>Wat kost verzenden?</summary><p>In heel Nederland €9,95 met PostNL of DPD, gratis vanaf €125. In Rotterdam bezorg ik per fiets voor €7,50, of je haalt je bestelling gratis op. Meer op de pagina <a href="#shipping">Verzending</a>.</p></details><details><summary>Hoe oud moet ik zijn?</summary><p>18 jaar of ouder. Bij bezorging of ophalen kan om je ID worden gevraagd.</p></details><details><summary>Kan ik mijn bestelling annuleren of terugsturen?</summary><p>Je hebt 14 dagen bedenktijd na ontvangst. Annuleren kan via <a href="#withdraw">Bestelling annuleren</a> of per mail.</p></details><details><summary>Is er iets mis met een fles?</summary><p>Mail me met een foto van de fles en het etiket, dan zoeken we samen een oplossing.</p></details><details><summary>Leveren jullie aan horeca?</summary><p>Ja, aan bars, restaurants en wijnwinkels. Kijk op de pagina <a href="#horeca">Horeca</a> of stuur een mail.</p></details></div>`,
+<p><a class="go" href="#harvest">Lees de verhalen van elke oogst →</a></p><h2>Veelgestelde vragen</h2><div class="faq"><details><summary>Wat is natuurwijn?</summary><p>Wijn van druiven die biologisch of biodynamisch zijn geteeld en met de hand geplukt. De wijn gist spontaan, met de gisten van de druif zelf, en in de kelder wordt niets toegevoegd of weggehaald. Bij Lolo geldt nog één regel extra: geen toegevoegde zwavel.</p></details><details><summary>Zit er dan helemaal geen sulfiet in?</summary><p>Er wordt geen sulfiet toegevoegd. Bij het gisten ontstaat van nature een heel klein beetje, daarom staat er soms toch “contient des sulfites” op het etiket.</p></details><details><summary>Hoe bewaar ik natuurwijn?</summary><p>Koel en donker, het liefst liggend. Een open fles zet je met de kurk erop in de koelkast; de meeste wijnen blijven dan een paar dagen goed, en sommige worden zelfs mooier.</p></details><details><summary>Wat kost verzenden?</summary><p>In heel Nederland €9,95 met PostNL of DPD, gratis vanaf €125. In Rotterdam bezorg ik per fiets voor €7,50, of je haalt je bestelling gratis op. Meer op de pagina <a href="#shipping">Verzending</a>.</p></details><details><summary>Hoe oud moet ik zijn?</summary><p>18 jaar of ouder. Bij bezorging of ophalen kan om je ID worden gevraagd.</p></details><details><summary>Kan ik mijn bestelling annuleren of terugsturen?</summary><p>Je hebt 14 dagen bedenktijd na ontvangst. Annuleren kan via <a href="#withdraw">Bestelling annuleren</a> of per mail.</p></details><details><summary>Is er iets mis met een fles?</summary><p>Mail me met een foto van de fles en het etiket, dan zoeken we samen een oplossing.</p></details><details><summary>Leveren jullie aan horeca?</summary><p>Ja, aan bars, restaurants en wijnwinkels. Kijk op de pagina <a href="#horeca">Horeca</a> of stuur een mail.</p></details></div>`,
   contact_body:'Vragen over een fles, een box voor een etentje, of wijn voor je bar of restaurant — mail of stuur een bericht via Instagram.',
   contact_horeca:'Horeca? <a href="#horeca">Bekijk de horecapagina</a>.', c_shop:'Bestellingen & vragen', c_trade:'Horeca & zakelijk', c_phone:'Telefoon',
   footer:'Ik verkoop alleen alcohol aan mensen van 18 jaar en ouder. Je leeftijd wordt gecontroleerd bij het afrekenen en opnieuw bij de bezorging.',
@@ -754,18 +899,18 @@ nl:{
 en:{
   concept:'Concept v160 — shop prices are provisional',
   cart:'Cart', nav_shop:'Webshop', nav_makers:'Winemakers', nav_harvest:'Stories', nav_sub:'Subscription', nav_horeca:'Horeca', nav_about:'About', nav_contact:'Contact', nav_signup:'Sign up', firstname:'First name', lastname:'Last name', company:'Company name (optional)', vat:'VAT number (optional)', country:'Country', streetname:'Street', houseno:'No.', suffix:'Suffix', newsletter:'Sign me up for the newsletter', otheraddr:'Deliver to a different address?', notes:'Order notes (optional)', notesph:'E.g. when you are home, or anything for the delivery', privacy:'Your details are only used to process your order and, if you tick it, for the newsletter.', req:'required', billing:'Your details', age_bar:'Lolo Vins does not sell alcohol to anyone under 18. Your age is checked at checkout and on delivery.', ship_body:`<p>I ship across the whole of the Netherlands. Orders go out Tuesday to Friday with PostNL or DPD. Every parcel is insured and carefully packed in sturdy wine boxes. Your wine usually arrives within 2 working days. Once it's on its way, you get a track &amp; trace code by email.</p>
-<h3>Shipping rates</h3>
+<h2>Shipping rates</h2>
 <table class="tbl"><tr><th></th><th>Under € 125</th><th>From € 125</th></tr>
 <tr><td>Pick up in Rotterdam</td><td>free</td><td>free</td></tr>
 <tr><td>Delivered in Rotterdam</td><td>€ 7,50</td><td>free</td></tr>
 <tr><td>Shipping — Netherlands (PostNL or DPD)</td><td>€ 9,95</td><td>free</td></tr></table>
-<h3>Large orders</h3><p>Ordering more than 36 bottles, for a party or your cellar? Email <a href="mailto:shop@lolovins.club">shop@lolovins.club</a> and we'll arrange delivery to suit.</p>
-<h3>Pick-up and local delivery</h3><p>Living in Rotterdam? Choose pick-up or delivery at checkout and we'll agree on a time. Want to arrange something else? Email <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.</p>
-<h3>Age check at the door</h3><p>I only sell to people aged 18 and over. The PostNL or DPD courier asks for your ID at the door, so parcels can't be left with neighbours. If you're not home or can't show ID, the parcel goes to a pick-up point nearby, where you can collect it within a week with your ID.</p>
-<h3>Broken or lost</h3><p>If a bottle arrives broken, ideally send a photo to <a href="mailto:shop@lolovins.club">shop@lolovins.club</a> within 48 hours. I'll send a new bottle or refund you. If your parcel doesn't arrive, I report it to the carrier. If it can't be found, you get a new shipment or your money back.</p>
-<h3>Cooling-off and returns</h3><p>You have 14 days to change your mind after receiving your order. Cancel via <a href="#withdraw">Cancel an order</a> or by email. Send the wine back unopened and well packed; return shipping is at your cost. If a bottle is corked or otherwise faulty, let me know and we'll sort it out. Everything is in the <a href="#terms">terms and conditions</a>.</p>
-<h3>Outside the Netherlands</h3><p>For now I only ship within the Netherlands. Living in Belgium or elsewhere in the EU? <a href="#contact">Ask me</a> and we'll see what's possible.</p>
-<h3>Contact</h3><p>Webshop and private: <a href="mailto:shop@lolovins.club">shop@lolovins.club</a><br>Bars, restaurants and trade: <a href="mailto:info@lolovins.nl">info@lolovins.nl</a></p>`,
+<h2>Large orders</h2><p>Ordering more than 36 bottles, for a party or your cellar? Email <a href="mailto:shop@lolovins.club">shop@lolovins.club</a> and we'll arrange delivery to suit.</p>
+<h2>Pick-up and local delivery</h2><p>Living in Rotterdam? Choose pick-up or delivery at checkout and we'll agree on a time. Want to arrange something else? Email <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.</p>
+<h2>Age check at the door</h2><p>I only sell to people aged 18 and over. The PostNL or DPD courier asks for your ID at the door, so parcels can't be left with neighbours. If you're not home or can't show ID, the parcel goes to a pick-up point nearby, where you can collect it within a week with your ID.</p>
+<h2>Broken or lost</h2><p>If a bottle arrives broken, ideally send a photo to <a href="mailto:shop@lolovins.club">shop@lolovins.club</a> within 48 hours. I'll send a new bottle or refund you. If your parcel doesn't arrive, I report it to the carrier. If it can't be found, you get a new shipment or your money back.</p>
+<h2>Cooling-off and returns</h2><p>You have 14 days to change your mind after receiving your order. Cancel via <a href="#withdraw">Cancel an order</a> or by email. Send the wine back unopened and well packed; return shipping is at your cost. If a bottle is corked or otherwise faulty, let me know and we'll sort it out. Everything is in the <a href="#terms">terms and conditions</a>.</p>
+<h2>Outside the Netherlands</h2><p>For now I only ship within the Netherlands. Living in Belgium or elsewhere in the EU? <a href="#contact">Ask me</a> and we'll see what's possible.</p>
+<h2>Contact</h2><p>Webshop and private: <a href="mailto:shop@lolovins.club">shop@lolovins.club</a><br>Bars, restaurants and trade: <a href="mailto:info@lolovins.nl">info@lolovins.nl</a></p>`,
   su_body:'<p>A few times a year I send an email about new wines, new growers, tastings and the harvest. As a welcome you get 10% off the single bottles in your first order.</p><p>I only use your details for that, and you can unsubscribe any time.</p>', su_email:'Email address', su_btn:'Subscribe', su_err:'Please fill in a valid email address.', su_done:'<p>Merci! You are on the list.</p><p>Your welcome code is <b>WELKOM10</b>. Enter it at checkout for 10% off the single bottles in your first order.</p><p class="small">(Concept — on the live site your address is actually saved.)</p>',
   story_todo:'This grower’s story — to fill in.', wines_of:n=>`Wines from ${n}`, nowines:'No bottles online right now — ask me.', other:'Other',
   tagline:'Natural wine from France', h_facts:['Direct from the maker','No added sulphites','By bike in Rotterdam'], h_boxes:'Start with a box', h_box_txt:'I pick the bottles myself. The contents change every season.', h_allwines:'Or pick your own from all wines', h_reach:'At home or in town', h_harvest:y=>'Harvest '+y, h_stories:'All stories', h_deliv:'Delivery', h_shipinfo:'Shipping', h_del:['Free delivery from € 125','By bike in Rotterdam € 7.50, or free pick-up','Across the Netherlands € 9.95, with PostNL or DPD','Age check at the door: have your ID ready'], h_allplaces:'Horeca', h_news:'New arrivals?', h_news_txt:'A few times a year I email about new wines, makers and tastings. As a welcome you get 10% off the single bottles in your first order.', pdp_del:'Free delivery from € 125 · By bike in Rotterdam € 7.50 · Age check at the door', hv_main:(n,y)=>`I harvested with ${n} (${y}).`, hv_side:(n,y)=>`I visited ${n} in ${y}.`, hv_read:'Read the story →', home_lead:'Natural wine from small French winemakers I know personally. Imported directly, delivered across the Netherlands and by bike in Rotterdam.', home_btn:'See the wines', home_box:'or choose a box from € 90', home_h1:'Lolo Vins — natural wine from small French winemakers',
@@ -781,9 +926,9 @@ en:{
   hr_mail:'Open as email',
   about_body:`<p class="lead"><b>Lolo Vins brings natural wine from small French growers to the Netherlands. Nothing added, full of life, for bars, restaurants and wine shops, and for your table at home.</b></p>
 <p class="facts-row">Rotterdam · since 2022 · 15 winemakers and 2 breweries · no added sulphur</p>
-<h3>Where Lolo comes from</h3>
+<h2>Where Lolo comes from</h2>
 <p>My name is Laurens, but in France, where my family lives, I’m Laurent. And Laurent quickly becomes Lolo. At my first harvest, at <a href="/makers/domaine-thuronis/">Domaine Thuronis</a>, the name stuck: the name of a friend at the table.</p>
-<h3>What the soil taught me</h3>
+<h2>What the soil taught me</h2>
 <p>Jean-Marc Dreyer was the first to teach me about soil. He showed me how you can feed a soil, and that you keep more biodiversity when you don’t turn the earth. Trees grow between his vines, and that’s how he introduced me to agroforestry. During his harvest a seed was planted: I saw it with my own eyes, it resonated deeply with me, and it fed everything that came after.</p>
 <p>Through Jean-Marc I found my way to Raphaël Beysang, one of his closest friends. Raphaël showed me what lives in the ground: the plants between the rows, the mycelium, the worms, everything that together makes a whole. Leave the soil alone and it becomes an ecosystem that holds water, washes away less and grows healthier every year. Watching him dig his hands into the earth, I finally understood what living soil means, and for the first time I could connect what I tasted in the glass to what I saw in the vineyard.</p>
 <p>I met Patrick Desplats at the Vins S.A.I.N.S. salon. With him, everything fell into place. He no longer ploughs, because the tractor compacts the soil and bare earth dries out. His ground is always covered, the grass is full of worms, and fruit trees grow between his vines for them to climb: he wants to turn it into a forest. Because he has worked this way the longest, with him I saw where it can lead.</p>
@@ -793,13 +938,13 @@ en:{
 <p>Then I went back to the source: to <a href="/makers/pierre-guillon/">Pierre Guillon</a> in the Aude, close to my mother’s home region.</p>
 <p>Since 2021 I’ve harvested somewhere new every summer, and each time my car came home a little heavier, until the bottles became a business.</p>
 <figure class="about-fig"><img src="img/nature_oldvines.webp" srcset="img/nature_oldvines-800.webp 800w, img/nature_oldvines.webp 1200w" sizes="(min-width:560px) 520px, calc(100vw - 40px)" alt="Old vines in the morning light" loading="lazy"></figure>
-<h3>Only grapes in the bottle</h3>
+<h2>Only grapes in the bottle</h2>
 <p>Grapes and nothing else, no added sulphur either. Every grower does it their own way, but all of them give their wine time.</p>
-<h3>For home, bars and restaurants</h3>
+<h2>For home, bars and restaurants</h2>
 <p>I know every winemaker from the harvest. You’ll find their wines at Diepnoord, Lux, Echo and many more. For restaurants and bars I organise tastings and help with your wine list. <a href="#horeca">More for horeca →</a></p>
 <p><a class="btn" href="#shop">Shop the wines</a></p>
 <p><i>— Lolo</i></p>
-<p><a class="go" href="#harvest">Read the story of each harvest →</a></p><h3>Frequently asked questions</h3><div class="faq"><details><summary>What is natural wine?</summary><p>Wine from grapes grown organically or biodynamically and picked by hand. It ferments on its own, with the grapes’ own yeasts, and nothing is added or taken away in the cellar. At Lolo there is one more rule: no added sulphur.</p></details><details><summary>So there are no sulphites at all?</summary><p>No sulphites are added. Fermentation naturally makes a tiny amount, which is why some labels still say “contient des sulfites”.</p></details><details><summary>How do I store natural wine?</summary><p>Somewhere cool and dark, ideally lying down. Put an open bottle back in the fridge with its cork; most wines stay good for a few days, and some even get better.</p></details><details><summary>What does shipping cost?</summary><p>€9.95 anywhere in the Netherlands with PostNL or DPD, free from €125. In Rotterdam I deliver by bike for €7.50, or you can pick up for free. More on the <a href="#shipping">Shipping</a> page.</p></details><details><summary>How old do I need to be?</summary><p>18 or older. You may be asked for ID on delivery or pickup.</p></details><details><summary>Can I cancel or return my order?</summary><p>You have 14 days to change your mind after delivery. Cancel through <a href="#withdraw">Cancel an order</a> or by email.</p></details><details><summary>Something wrong with a bottle?</summary><p>Email me a photo of the bottle and label, and we’ll sort it out together.</p></details><details><summary>Do you supply restaurants and bars?</summary><p>Yes, bars, restaurants and wine shops. See the <a href="#horeca">Horeca</a> page or send an email.</p></details></div>`,
+<p><a class="go" href="#harvest">Read the story of each harvest →</a></p><h2>Frequently asked questions</h2><div class="faq"><details><summary>What is natural wine?</summary><p>Wine from grapes grown organically or biodynamically and picked by hand. It ferments on its own, with the grapes’ own yeasts, and nothing is added or taken away in the cellar. At Lolo there is one more rule: no added sulphur.</p></details><details><summary>So there are no sulphites at all?</summary><p>No sulphites are added. Fermentation naturally makes a tiny amount, which is why some labels still say “contient des sulfites”.</p></details><details><summary>How do I store natural wine?</summary><p>Somewhere cool and dark, ideally lying down. Put an open bottle back in the fridge with its cork; most wines stay good for a few days, and some even get better.</p></details><details><summary>What does shipping cost?</summary><p>€9.95 anywhere in the Netherlands with PostNL or DPD, free from €125. In Rotterdam I deliver by bike for €7.50, or you can pick up for free. More on the <a href="#shipping">Shipping</a> page.</p></details><details><summary>How old do I need to be?</summary><p>18 or older. You may be asked for ID on delivery or pickup.</p></details><details><summary>Can I cancel or return my order?</summary><p>You have 14 days to change your mind after delivery. Cancel through <a href="#withdraw">Cancel an order</a> or by email.</p></details><details><summary>Something wrong with a bottle?</summary><p>Email me a photo of the bottle and label, and we’ll sort it out together.</p></details><details><summary>Do you supply restaurants and bars?</summary><p>Yes, bars, restaurants and wine shops. See the <a href="#horeca">Horeca</a> page or send an email.</p></details></div>`,
   contact_body:'Questions about a bottle, a box for a dinner, or wines for your bar or restaurant — send an email or a message on Instagram.',
   contact_horeca:'Horeca? <a href="#horeca">See the trade page</a>.', c_shop:'Orders & questions', c_trade:'Horeca & trade', c_phone:'Phone',
   footer:'I only sell alcohol to people aged 18 and over. Your age is checked at checkout and again at delivery.',
@@ -827,22 +972,22 @@ mk_gal:'Bij de maker', vp_pause:'Video pauzeren', vp_play:'Video afspelen', mk_h
 nav_terms:'Voorwaarden', nav_privacy:'Privacy', nav_withdraw:'Bestelling annuleren',
 coterms:'Met je bestelling ga je akkoord met de <a href="#terms">algemene voorwaarden</a> en het <a href="#privacy">privacybeleid</a>. Je hebt 14 dagen bedenktijd na ontvangst.',
 terms_body:`<p>Deze voorwaarden gelden voor bestellingen die je als consument plaatst in de webshop van Lolo Vins. Ze zijn bewust kort en in gewone taal. Voor horeca en andere zakelijke klanten maken we aparte afspraken.</p>
-<h3>1. Wie we zijn</h3><p>Lolo Vins (eenmanszaak)<br>Vestigingsadres: Oostzeedijk 46B, 3063 BD Rotterdam<br>E-mail: <a href="mailto:shop@lolovins.club">shop@lolovins.club</a><br>Bereikbaar op werkdagen van 9:00 tot 18:00<br>KvK 86052268 · btw NL004183160B49</p>
-<h3>2. Leeftijd</h3><p>We verkopen alleen alcohol aan mensen van 18 jaar en ouder. Bij het bestellen bevestig je je leeftijd. Bij de bezorging of het ophalen vraagt de bezorger of wij om je ID. Ben je jonger dan 18 of kun je je niet legitimeren, dan nemen we de wijn weer mee. Je krijgt dan je geld terug, min de bezorgkosten.</p>
-<h3>3. Prijzen en aanbod</h3><p>Alle prijzen zijn in euro en inclusief 21% btw. De bezorgkosten zie je voordat je betaalt. Natuurwijn is levend en wordt in kleine aantallen gemaakt: is een fles of jaargang onverwacht op, dan laten we het je weten. Je kiest dan een andere wijn of krijgt je geld terug. Bij een duidelijke vergissing in een prijs of omschrijving hoef je de bestelling niet tegen die prijs af te nemen, en wij hoeven hem niet tegen die prijs te leveren. De welkomstcode uit de nieuwsbrief geeft 10% korting op de losse flessen in je eerste bestelling, niet op boxen, en geldt één keer per klant. Per bestelling kun je één kortingscode gebruiken.</p>
-<h3>4. Je bestelling</h3><p>De koop is gesloten zodra je de orderbevestiging per mail ontvangt. Daarin staan je bestelling, de prijs en deze voorwaarden. We mogen een bestelling weigeren als we twijfelen aan de leeftijd van de koper. Je betaalt dan niets, of je krijgt alles terug.</p>
-<h3>5. Betalen</h3><p>Je betaalt vooraf via Mollie, met iDEAL, creditcard, Apple Pay, Google Pay, PayPal, Bancontact of Pay by Bank. We rekenen geen extra kosten voor de betaalmethode.</p>
-<h3>6. Bezorgen en ophalen</h3><p>We bezorgen alleen in Nederland, op het adres dat je opgeeft. We verzenden met PostNL of DPD. Meestal is je bestelling binnen 2 werkdagen bij je, en uiterlijk binnen 30 dagen. Lukt dat niet, dan mag je de bestelling kosteloos annuleren en krijg je alles terug. Ophalen in Rotterdam kan op afspraak. Tot de wijn bij jou is afgeleverd, is hij voor ons risico.</p>
-<h3>7. Bedenktijd (herroepingsrecht)</h3><ol><li>Je hebt 14 dagen bedenktijd. Die gaat in op de dag nadat je de bestelling hebt ontvangen. Bij een bestelling die in delen komt, telt de dag na de laatste levering.</li><li>Annuleren kan via de knop <a href="#withdraw">Bestelling annuleren</a> onderaan elke pagina, per mail naar shop@lolovins.club, of met het modelformulier op die pagina. Je hoeft geen reden te geven.</li><li>Stuur de wijn binnen 14 dagen na je annulering terug, of spreek af dat we hem ophalen in Rotterdam. Pak de flessen goed in; de kosten van het terugsturen zijn voor jou.</li><li>Je mag de wijn bekijken zoals in een winkel, maar niet openen. Is een fles geopend of beschadigd door hoe jij ermee bent omgegaan, dan mogen we die waardevermindering inhouden.</li><li>We betalen je binnen 14 dagen na je annulering terug, inclusief de standaard bezorgkosten, via dezelfde betaalmethode. We mogen wachten tot we de wijn terug hebben of je bewijs hebt gestuurd dat hij onderweg is.</li></ol>
-<h3>8. Iets mis met je wijn?</h3><p>Je hebt recht op wijn die in orde is. Komt er een fles kapot aan, stuur dan het liefst binnen 48 uur een foto naar shop@lolovins.club, dan lossen we het snel op. Is een fles kurk of anders niet goed, laat het ons weten. Natuurwijn kan per fles wat verschillen in kleur, troebelheid of depot; dat hoort erbij en is geen gebrek.</p>
-<h3>9. Klachten</h3><p>Heb je een klacht, mail dan naar shop@lolovins.club. We reageren binnen 14 dagen. Komen we er samen niet uit, dan kun je je wenden tot de rechter of advies vragen bij het Juridisch Loket.</p>
-<h3>10. Privacy en recht</h3><p>Hoe we met je gegevens omgaan, lees je in het <a href="#privacy">privacybeleid</a>. Op deze voorwaarden en je bestelling is Nederlands recht van toepassing.</p>
+<h2>1. Wie we zijn</h2><p>Lolo Vins (eenmanszaak)<br>Vestigingsadres: Oostzeedijk 46B, 3063 BD Rotterdam<br>E-mail: <a href="mailto:shop@lolovins.club">shop@lolovins.club</a><br>Bereikbaar op werkdagen van 9:00 tot 18:00<br>KvK 86052268 · btw NL004183160B49</p>
+<h2>2. Leeftijd</h2><p>We verkopen alleen alcohol aan mensen van 18 jaar en ouder. Bij het bestellen bevestig je je leeftijd. Bij de bezorging of het ophalen vraagt de bezorger of wij om je ID. Ben je jonger dan 18 of kun je je niet legitimeren, dan nemen we de wijn weer mee. Je krijgt dan je geld terug, min de bezorgkosten.</p>
+<h2>3. Prijzen en aanbod</h2><p>Alle prijzen zijn in euro en inclusief 21% btw. De bezorgkosten zie je voordat je betaalt. Natuurwijn is levend en wordt in kleine aantallen gemaakt: is een fles of jaargang onverwacht op, dan laten we het je weten. Je kiest dan een andere wijn of krijgt je geld terug. Bij een duidelijke vergissing in een prijs of omschrijving hoef je de bestelling niet tegen die prijs af te nemen, en wij hoeven hem niet tegen die prijs te leveren. De welkomstcode uit de nieuwsbrief geeft 10% korting op de losse flessen in je eerste bestelling, niet op boxen, en geldt één keer per klant. Per bestelling kun je één kortingscode gebruiken.</p>
+<h2>4. Je bestelling</h2><p>De koop is gesloten zodra je de orderbevestiging per mail ontvangt. Daarin staan je bestelling, de prijs en deze voorwaarden. We mogen een bestelling weigeren als we twijfelen aan de leeftijd van de koper. Je betaalt dan niets, of je krijgt alles terug.</p>
+<h2>5. Betalen</h2><p>Je betaalt vooraf via Mollie, met iDEAL, creditcard, Apple Pay, Google Pay, PayPal, Bancontact of Pay by Bank. We rekenen geen extra kosten voor de betaalmethode.</p>
+<h2>6. Bezorgen en ophalen</h2><p>We bezorgen alleen in Nederland, op het adres dat je opgeeft. We verzenden met PostNL of DPD. Meestal is je bestelling binnen 2 werkdagen bij je, en uiterlijk binnen 30 dagen. Lukt dat niet, dan mag je de bestelling kosteloos annuleren en krijg je alles terug. Ophalen in Rotterdam kan op afspraak. Tot de wijn bij jou is afgeleverd, is hij voor ons risico.</p>
+<h2>7. Bedenktijd (herroepingsrecht)</h2><ol><li>Je hebt 14 dagen bedenktijd. Die gaat in op de dag nadat je de bestelling hebt ontvangen. Bij een bestelling die in delen komt, telt de dag na de laatste levering.</li><li>Annuleren kan via de knop <a href="#withdraw">Bestelling annuleren</a> onderaan elke pagina, per mail naar shop@lolovins.club, of met het modelformulier op die pagina. Je hoeft geen reden te geven.</li><li>Stuur de wijn binnen 14 dagen na je annulering terug, of spreek af dat we hem ophalen in Rotterdam. Pak de flessen goed in; de kosten van het terugsturen zijn voor jou.</li><li>Je mag de wijn bekijken zoals in een winkel, maar niet openen. Is een fles geopend of beschadigd door hoe jij ermee bent omgegaan, dan mogen we die waardevermindering inhouden.</li><li>We betalen je binnen 14 dagen na je annulering terug, inclusief de standaard bezorgkosten, via dezelfde betaalmethode. We mogen wachten tot we de wijn terug hebben of je bewijs hebt gestuurd dat hij onderweg is.</li></ol>
+<h2>8. Iets mis met je wijn?</h2><p>Je hebt recht op wijn die in orde is. Komt er een fles kapot aan, stuur dan het liefst binnen 48 uur een foto naar shop@lolovins.club, dan lossen we het snel op. Is een fles kurk of anders niet goed, laat het ons weten. Natuurwijn kan per fles wat verschillen in kleur, troebelheid of depot; dat hoort erbij en is geen gebrek.</p>
+<h2>9. Klachten</h2><p>Heb je een klacht, mail dan naar shop@lolovins.club. We reageren binnen 14 dagen. Komen we er samen niet uit, dan kun je je wenden tot de rechter of advies vragen bij het Juridisch Loket.</p>
+<h2>10. Privacy en recht</h2><p>Hoe we met je gegevens omgaan, lees je in het <a href="#privacy">privacybeleid</a>. Op deze voorwaarden en je bestelling is Nederlands recht van toepassing.</p>
 <p class="ver">Versie: concept, november 2026</p>`,
 privacy_body:`<p>Lolo Vins (KvK 86052268) is verantwoordelijk voor je gegevens in deze webshop. Vragen? Mail <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.</p>
-<h3>Wat we gebruiken en waarom</h3><ol><li><b>Je bestelling:</b> naam, adres, e-mail, telefoonnummer en wat je bestelt. Nodig om je bestelling te leveren en je op de hoogte te houden.</li><li><b>Leeftijdscontrole:</b> je bevestiging dat je 18 of ouder bent. De wet verplicht ons dat te controleren. We bewaren het bij je bestelling om te kunnen laten zien dat we de controle hebben gedaan.</li><li><b>Administratie:</b> facturen en betalingen bewaren we 7 jaar, omdat de belastingwet dat verplicht.</li><li><b>Nieuwsbrief:</b> alleen als je dat aanvinkt. Afmelden kan altijd via de link in elke mail.</li></ol>
-<h3>Met wie we het delen</h3><ol><li><b>Mollie</b>, voor je betaling. Je bankgegevens zien wij niet.</li><li><b>PayPal</b>, alleen als je met PayPal betaalt. Daarvoor geldt ook het privacybeleid van PayPal.</li><li><b>PostNL of DPD</b>, alleen naam, adres en telefoonnummer, om te bezorgen.</li><li><b>Onze hosting en e-mail</b>, om de site en je mails te laten werken.</li><li><b>PDOK</b> (Kadaster, de overheid), alleen je postcode en huisnummer, om bij het afrekenen je straat en plaats in te vullen.</li></ol><p>We verkopen je gegevens nooit en gebruiken ze niet voor advertenties.</p>
-<h3>Cookies</h3><p>We gebruiken geen tracking- of advertentiecookies. Je browser onthoudt alleen je mandje en je taalkeuze, zodat de site werkt.</p>
-<h3>Je rechten</h3><p>Je mag altijd vragen welke gegevens we van je hebben, en ze laten verbeteren of verwijderen, voor zover we ze niet wettelijk moeten bewaren. Je mag ook bezwaar maken, je gegevens laten overdragen of je toestemming voor de nieuwsbrief intrekken. Mail daarvoor naar shop@lolovins.club. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
+<h2>Wat we gebruiken en waarom</h2><ol><li><b>Je bestelling:</b> naam, adres, e-mail, telefoonnummer en wat je bestelt. Nodig om je bestelling te leveren en je op de hoogte te houden.</li><li><b>Leeftijdscontrole:</b> je bevestiging dat je 18 of ouder bent. De wet verplicht ons dat te controleren. We bewaren het bij je bestelling om te kunnen laten zien dat we de controle hebben gedaan.</li><li><b>Administratie:</b> facturen en betalingen bewaren we 7 jaar, omdat de belastingwet dat verplicht.</li><li><b>Nieuwsbrief:</b> alleen als je dat aanvinkt. Afmelden kan altijd via de link in elke mail.</li></ol>
+<h2>Met wie we het delen</h2><ol><li><b>Mollie</b>, voor je betaling. Je bankgegevens zien wij niet.</li><li><b>PayPal</b>, alleen als je met PayPal betaalt. Daarvoor geldt ook het privacybeleid van PayPal.</li><li><b>PostNL of DPD</b>, alleen naam, adres en telefoonnummer, om te bezorgen.</li><li><b>Onze hosting en e-mail</b>, om de site en je mails te laten werken.</li><li><b>PDOK</b> (Kadaster, de overheid), alleen je postcode en huisnummer, om bij het afrekenen je straat en plaats in te vullen.</li></ol><p>We verkopen je gegevens nooit en gebruiken ze niet voor advertenties.</p>
+<h2>Cookies</h2><p>We gebruiken geen tracking- of advertentiecookies. Je browser onthoudt alleen je mandje en je taalkeuze, zodat de site werkt.</p>
+<h2>Je rechten</h2><p>Je mag altijd vragen welke gegevens we van je hebben, en ze laten verbeteren of verwijderen, voor zover we ze niet wettelijk moeten bewaren. Je mag ook bezwaar maken, je gegevens laten overdragen of je toestemming voor de nieuwsbrief intrekken. Mail daarvoor naar shop@lolovins.club. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
 <p class="ver">Versie: concept, november 2026</p>`,
 wd_intro:'Je kunt je bestelling binnen 14 dagen na ontvangst zonder reden annuleren. Vul hieronder je ordernummer en e-mailadres in. Je ontvangt meteen een bevestiging per mail.',
 wd_order:'Ordernummer', wd_email:'E-mailadres', wd_items:'Wil je maar een deel annuleren? Zet hier welke wijnen (optioneel)',
@@ -858,22 +1003,22 @@ mk_gal:'At the estate', vp_pause:'Pause video', vp_play:'Play video', mk_harvest
 nav_terms:'Terms', nav_privacy:'Privacy', nav_withdraw:'Cancel an order',
 coterms:'By ordering you agree to the <a href="#terms">terms and conditions</a> and the <a href="#privacy">privacy policy</a>. You have 14 days to change your mind after delivery.',
 terms_body:`<p>These terms apply to orders you place as a consumer in the Lolo Vins webshop. They are deliberately short and in plain language. For bars, restaurants and other business customers we make separate arrangements.</p>
-<h3>1. Who we are</h3><p>Lolo Vins (sole proprietorship)<br>Business address: Oostzeedijk 46B, 3063 BD Rotterdam<br>Email: <a href="mailto:shop@lolovins.club">shop@lolovins.club</a><br>Available on weekdays, 9:00 to 18:00<br>Chamber of Commerce (KvK) 86052268 · VAT NL004183160B49</p>
-<h3>2. Age</h3><p>We only sell alcohol to people aged 18 and over. You confirm your age when ordering. At delivery or pick-up, the courier or we will ask for ID. If you are under 18 or can't show ID, the wine goes back with us. You get your money back, minus the delivery costs.</p>
-<h3>3. Prices and range</h3><p>All prices are in euros and include 21% VAT. You see the delivery costs before you pay. Natural wine is alive and made in small quantities: if a bottle or vintage unexpectedly runs out, we'll let you know. You can choose another wine or get your money back. If a price or description contains an obvious mistake, neither you nor we are bound to that price. The welcome code from the newsletter gives 10% off the single bottles in your first order, not on boxes, and can be used once per customer. You can use one discount code per order.</p>
-<h3>4. Your order</h3><p>The sale is concluded once you receive the order confirmation by email. It lists your order, the price and these terms. We may refuse an order if we doubt the buyer's age. You then pay nothing, or get everything back.</p>
-<h3>5. Payment</h3><p>You pay in advance via Mollie, with iDEAL, credit card, Apple Pay, Google Pay, PayPal, Bancontact or Pay by Bank. We charge no extra fee for any payment method.</p>
-<h3>6. Delivery and pick-up</h3><p>We deliver only within the Netherlands, to the address you give. We ship with PostNL or DPD. Your order usually arrives within 2 working days, and in any case within 30 days. If we can't manage that, you may cancel at no cost and get everything back. Pick-up in Rotterdam is possible by appointment. The wine is at our risk until it has been delivered to you.</p>
-<h3>7. Cooling-off period (right of withdrawal)</h3><ol><li>You have 14 days to change your mind, starting the day after you receive your order. If your order arrives in parts, the day after the last delivery counts.</li><li>You can cancel with the <a href="#withdraw">Cancel an order</a> button at the bottom of every page, by email to shop@lolovins.club, or with the model form on that page. You don't need to give a reason.</li><li>Send the wine back within 14 days of cancelling, or arrange for us to collect it in Rotterdam. Pack the bottles well; return shipping costs are yours.</li><li>You may inspect the wine as you would in a shop, but not open it. If a bottle has been opened or damaged through your handling, we may deduct the loss in value.</li><li>We refund you within 14 days of your cancellation, including the standard delivery costs, using the same payment method. We may wait until we have the wine back or you've sent proof it is on its way.</li></ol>
-<h3>8. Something wrong with your wine?</h3><p>You are entitled to wine that is in good condition. If a bottle arrives broken, ideally send a photo to shop@lolovins.club within 48 hours so we can sort it out quickly. If a bottle is corked or otherwise faulty, let us know. Natural wine can vary from bottle to bottle in colour, haziness or sediment; that is part of it and not a defect.</p>
-<h3>9. Complaints</h3><p>If you have a complaint, email shop@lolovins.club. We reply within 14 days. If we can't resolve it together, you can go to court or ask the Juridisch Loket (free legal advice) for help.</p>
-<h3>10. Privacy and law</h3><p>Read how we handle your data in the <a href="#privacy">privacy policy</a>. Dutch law applies to these terms and to your order.</p>
+<h2>1. Who we are</h2><p>Lolo Vins (sole proprietorship)<br>Business address: Oostzeedijk 46B, 3063 BD Rotterdam<br>Email: <a href="mailto:shop@lolovins.club">shop@lolovins.club</a><br>Available on weekdays, 9:00 to 18:00<br>Chamber of Commerce (KvK) 86052268 · VAT NL004183160B49</p>
+<h2>2. Age</h2><p>We only sell alcohol to people aged 18 and over. You confirm your age when ordering. At delivery or pick-up, the courier or we will ask for ID. If you are under 18 or can't show ID, the wine goes back with us. You get your money back, minus the delivery costs.</p>
+<h2>3. Prices and range</h2><p>All prices are in euros and include 21% VAT. You see the delivery costs before you pay. Natural wine is alive and made in small quantities: if a bottle or vintage unexpectedly runs out, we'll let you know. You can choose another wine or get your money back. If a price or description contains an obvious mistake, neither you nor we are bound to that price. The welcome code from the newsletter gives 10% off the single bottles in your first order, not on boxes, and can be used once per customer. You can use one discount code per order.</p>
+<h2>4. Your order</h2><p>The sale is concluded once you receive the order confirmation by email. It lists your order, the price and these terms. We may refuse an order if we doubt the buyer's age. You then pay nothing, or get everything back.</p>
+<h2>5. Payment</h2><p>You pay in advance via Mollie, with iDEAL, credit card, Apple Pay, Google Pay, PayPal, Bancontact or Pay by Bank. We charge no extra fee for any payment method.</p>
+<h2>6. Delivery and pick-up</h2><p>We deliver only within the Netherlands, to the address you give. We ship with PostNL or DPD. Your order usually arrives within 2 working days, and in any case within 30 days. If we can't manage that, you may cancel at no cost and get everything back. Pick-up in Rotterdam is possible by appointment. The wine is at our risk until it has been delivered to you.</p>
+<h2>7. Cooling-off period (right of withdrawal)</h2><ol><li>You have 14 days to change your mind, starting the day after you receive your order. If your order arrives in parts, the day after the last delivery counts.</li><li>You can cancel with the <a href="#withdraw">Cancel an order</a> button at the bottom of every page, by email to shop@lolovins.club, or with the model form on that page. You don't need to give a reason.</li><li>Send the wine back within 14 days of cancelling, or arrange for us to collect it in Rotterdam. Pack the bottles well; return shipping costs are yours.</li><li>You may inspect the wine as you would in a shop, but not open it. If a bottle has been opened or damaged through your handling, we may deduct the loss in value.</li><li>We refund you within 14 days of your cancellation, including the standard delivery costs, using the same payment method. We may wait until we have the wine back or you've sent proof it is on its way.</li></ol>
+<h2>8. Something wrong with your wine?</h2><p>You are entitled to wine that is in good condition. If a bottle arrives broken, ideally send a photo to shop@lolovins.club within 48 hours so we can sort it out quickly. If a bottle is corked or otherwise faulty, let us know. Natural wine can vary from bottle to bottle in colour, haziness or sediment; that is part of it and not a defect.</p>
+<h2>9. Complaints</h2><p>If you have a complaint, email shop@lolovins.club. We reply within 14 days. If we can't resolve it together, you can go to court or ask the Juridisch Loket (free legal advice) for help.</p>
+<h2>10. Privacy and law</h2><p>Read how we handle your data in the <a href="#privacy">privacy policy</a>. Dutch law applies to these terms and to your order.</p>
 <p class="ver">Version: draft, November 2026</p>`,
 privacy_body:`<p>Lolo Vins (KvK 86052268) is responsible for your data in this webshop. Questions? Email <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.</p>
-<h3>What we use and why</h3><ol><li><b>Your order:</b> name, address, email, phone number and what you order. Needed to deliver your order and keep you informed.</li><li><b>Age check:</b> your confirmation that you are 18 or over. The law requires us to check this. We keep it with your order so we can show the check was done.</li><li><b>Accounts:</b> we keep invoices and payments for 7 years because tax law requires it.</li><li><b>Newsletter:</b> only if you tick the box. You can unsubscribe any time via the link in every email.</li></ol>
-<h3>Who we share it with</h3><ol><li><b>Mollie</b>, for your payment. We never see your bank details.</li><li><b>PayPal</b>, only if you pay with PayPal. PayPal's own privacy policy also applies.</li><li><b>PostNL or DPD</b>, only name, address and phone number, to deliver.</li><li><b>Our hosting and email providers</b>, to run the site and your emails.</li><li><b>PDOK</b> (Kadaster, the Dutch government), only your postcode and house number, to fill in your street and town at checkout.</li></ol><p>We never sell your data and don't use it for advertising.</p>
-<h3>Cookies</h3><p>We use no tracking or advertising cookies. Your browser only remembers your cart and language choice so the site works.</p>
-<h3>Your rights</h3><p>You can always ask which data we hold about you, and have it corrected or deleted, unless the law requires us to keep it. You can also object, ask for your data to be transferred, or withdraw your consent for the newsletter. Email shop@lolovins.club. If you disagree with how we handle your data, you can complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).</p>
+<h2>What we use and why</h2><ol><li><b>Your order:</b> name, address, email, phone number and what you order. Needed to deliver your order and keep you informed.</li><li><b>Age check:</b> your confirmation that you are 18 or over. The law requires us to check this. We keep it with your order so we can show the check was done.</li><li><b>Accounts:</b> we keep invoices and payments for 7 years because tax law requires it.</li><li><b>Newsletter:</b> only if you tick the box. You can unsubscribe any time via the link in every email.</li></ol>
+<h2>Who we share it with</h2><ol><li><b>Mollie</b>, for your payment. We never see your bank details.</li><li><b>PayPal</b>, only if you pay with PayPal. PayPal's own privacy policy also applies.</li><li><b>PostNL or DPD</b>, only name, address and phone number, to deliver.</li><li><b>Our hosting and email providers</b>, to run the site and your emails.</li><li><b>PDOK</b> (Kadaster, the Dutch government), only your postcode and house number, to fill in your street and town at checkout.</li></ol><p>We never sell your data and don't use it for advertising.</p>
+<h2>Cookies</h2><p>We use no tracking or advertising cookies. Your browser only remembers your cart and language choice so the site works.</p>
+<h2>Your rights</h2><p>You can always ask which data we hold about you, and have it corrected or deleted, unless the law requires us to keep it. You can also object, ask for your data to be transferred, or withdraw your consent for the newsletter. Email shop@lolovins.club. If you disagree with how we handle your data, you can complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).</p>
 <p class="ver">Version: draft, November 2026</p>`,
 wd_intro:'You can cancel your order without giving a reason within 14 days of receiving it. Enter your order number and email address below. You will get a confirmation by email straight away.',
 wd_order:'Order number', wd_email:'Email address', wd_items:'Only cancelling part of it? Note which wines here (optional)',
@@ -1003,7 +1148,7 @@ function applyStatic(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(el=>el.innerHTML=t(el.dataset.t));
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
-  $('#hrGrid').innerHTML=t('hr_blocks').map(([h,p])=>`<div><h4>${h}</h4><p>${p}</p></div>`).join('');
+  $('#hrGrid').innerHTML=t('hr_blocks').map(([h,p])=>`<div><h2>${h}</h2><p>${p}</p></div>`).join('');
   $('#hrSteps').innerHTML=`<h3>${t('steps_h')}</h3><ol>${t('hr_steps').map(([h,p])=>`<li><b>${h}</b><span>${p}</span></li>`).join('')}</ol><h3 class="prac-h">${t('prac_h')}</h3><dl class="facts prac">${t('hr_prac').map(([h,p])=>`<dt>${h}</dt><dd>${p}</dd>`).join('')}</dl>`;
 }
 
@@ -1058,7 +1203,7 @@ function renderGrid(){
   $('#grid').innerHTML=list.length?list.map(p=>`
     <a class="card" href="${purl(p)}" data-id="${p.id}">
       <div class="ph">${ph(p.img,`${L(p.name)}`)}<span class="tag">${t('types')[p.type]}</span></div>
-      <h3>${L(p.name)}${p.vint?' '+p.vint:''}</h3><div class="by">${L(p.prod)}</div><div class="pr">${eur(p.price)}</div>
+      <h2>${L(p.name)}${p.vint?' '+p.vint:''}</h2><div class="by">${L(p.prod)}</div><div class="pr">${eur(p.price)}</div>
     </a>`).join(''):`<p class="small">${t('none')(producer)}</p>`;
 }
 $('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openPdp(c.dataset.id)});
@@ -1069,7 +1214,7 @@ function renderDir(){
   const reg={};
   P.forEach(p=>{if(!p.region)return;(reg[p.region]=reg[p.region]||{});reg[p.region][L(p.prod)]=(reg[p.region][L(p.prod)]||0)+1});
   Object.entries(EXTRA).forEach(([r,ns])=>ns.forEach(n=>{(reg[r]=reg[r]||{});reg[r][n]=reg[r][n]||0}));
-  $('#dir').innerHTML=REGIONS.filter(r=>reg[r]).map(r=>`<div class="region" data-reg="${r}"><h4 class="label">${REG[lang][r]}</h4>${Object.keys(reg[r]).sort().map(n=>`<button data-p="${n}">${n}${makerHarvests(n).length?`<span class="hv-b">${t('hv_b')}</span>`:''}${reg[r][n]?`<span class="c">${reg[r][n]}</span>`:''}</button>`).join('')}</div>`).join('');
+  $('#dir').innerHTML=REGIONS.filter(r=>reg[r]).map(r=>`<div class="region" data-reg="${r}"><h2 class="label">${REG[lang][r]}</h2>${Object.keys(reg[r]).sort().map(n=>`<button data-p="${n}">${n}${makerHarvests(n).length?`<span class="hv-b">${t('hv_b')}</span>`:''}${reg[r][n]?`<span class="c">${reg[r][n]}</span>`:''}</button>`).join('')}</div>`).join('');
 }
 $('#dir').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)openMaker(b.dataset.p)});
 
@@ -1088,7 +1233,7 @@ function renderHarvest(){
     <div class="tl-body">${h.stops.map((s,i)=>`${s.side&&!h.stops[i-1].side?`<div class="tl-side-h">${lang==='nl'?'Onderweg':'Along the way'}</div>`:''}
       <div class="tl-stop${s.side?' side':i?' sub':''}">
       <div class="tl-where">${L(s.where)}</div>
-      <h3>${s.title?L(s.title):s.makers.join(' · ')}</h3>
+      <h2>${s.title?L(s.title):s.makers.join(' · ')}</h2>
       ${s.media.length?`<div class="tl-pics${s.media.length===1?' one':''}">${s.media.map(m=>`<div class="ph">${sm(m)}</div>`).join('')}</div>`:''}
       <p>${L(s.txt)}</p>
       ${s.makers.filter(m=>mk[m]).map(m=>`<button class="go" data-p="${m}">${m} →</button>`).join(' ')}
@@ -1168,13 +1313,13 @@ function renderMaker(){
   $('#ptitle').textContent=t('nav_makers');
   $('#maker').innerHTML=`
     <div class="ph">${img?ph(img,``).replace(' loading="lazy"',''):hvPic?`<img src="${hvPic}" alt="">`:ph(null,``)}</div>
-    <h1>${n}</h1><div class="where">${SUBREG[n]?SUBREG[n]+', ':''}${r?REG[lang][r]:''}</div>
+    <h2 class="vt">${n}</h2><div class="where">${SUBREG[n]?SUBREG[n]+', ':''}${r?REG[lang][r]:''}</div>
     <div class="story">${STORY[n]?L(STORY[n]):`<p class="todo">${t('story_todo')}</p>`}</div>
-    ${galShow.length?`<h3>${t('mk_gal')}</h3><div class="mk-gal">${galShow.map(src=>src.endsWith('.mp4')?`<span class="vw"><video src="${src}" poster="${src.replace('.mp4','.webp')}" muted loop playsinline ${RM?'':'autoplay'} preload="none"></video>${VP(RM)}</span>`:gi(src,'(min-width:900px) 150px, 30vw')).join('')}</div>`:''}
-    ${hv.length?`<h3>${t('mk_harvest')}</h3><div class="mkh">${hv.map(x=>`<div class="mkh-c">${x.pics.length?`<div class="mkh-strip" tabindex="0" role="group" aria-label="${t('mk_harvest_y')(x.yr)}">${x.pics.map(src=>gi(src,'270px')).join('')}</div>`:''}<div class="mkh-t"><b>${t('mk_harvest_y')(x.yr)}</b><span>${L(x.where)}</span><button class="go" data-yr="${x.yr}">${t('mk_read')} →</button></div></div>`).join('')}</div>`:''}
-    <h3>${t('wines_of')(n)}</h3>
-    ${wines.length?`<div class="grid">${wines.map(p=>`<a class="card" href="${purl(p)}" data-id="${p.id}"><div class="ph">${ph(p.img,``)}<span class="tag">${t('types')[p.type]}</span></div><h3>${L(p.name)}${p.vint?' '+p.vint:''}</h3><div class="pr">${eur(p.price)}</div></a>`).join('')}</div>`:`<p class="small" style="text-align:center">${t('nowines')}</p>`}
-    ${others.length&&r?`<h3>${t('mk_more')(REG[lang][r])}</h3><div class="mk-more">${others.map(o=>`<button data-p="${o}">${o}</button>`).join('')}</div>`:''}`;
+    ${galShow.length?`<h2>${t('mk_gal')}</h2><div class="mk-gal">${galShow.map(src=>src.endsWith('.mp4')?`<span class="vw"><video src="${src}" poster="${src.replace('.mp4','.webp')}" muted loop playsinline ${RM?'':'autoplay'} preload="none"></video>${VP(RM)}</span>`:gi(src,'(min-width:900px) 150px, 30vw')).join('')}</div>`:''}
+    ${hv.length?`<h2>${t('mk_harvest')}</h2><div class="mkh">${hv.map(x=>`<div class="mkh-c">${x.pics.length?`<div class="mkh-strip" tabindex="0" role="group" aria-label="${t('mk_harvest_y')(x.yr)}">${x.pics.map(src=>gi(src,'270px')).join('')}</div>`:''}<div class="mkh-t"><b>${t('mk_harvest_y')(x.yr)}</b><span>${L(x.where)}</span><button class="go" data-yr="${x.yr}">${t('mk_read')} →</button></div></div>`).join('')}</div>`:''}
+    <h2>${t('wines_of')(n)}</h2>
+    ${wines.length?`<div class="grid">${wines.map(p=>`<a class="card" href="${purl(p)}" data-id="${p.id}"><div class="ph">${ph(p.img,``)}<span class="tag">${t('types')[p.type]}</span></div><h2>${L(p.name)}${p.vint?' '+p.vint:''}</h2><div class="pr">${eur(p.price)}</div></a>`).join('')}</div>`:`<p class="small" style="text-align:center">${t('nowines')}</p>`}
+    ${others.length&&r?`<h2>${t('mk_more')(REG[lang][r])}</h2><div class="mk-more">${others.map(o=>`<button data-p="${o}">${o}</button>`).join('')}</div>`:''}`;
 }
 const vpSync=v=>{const b=v&&v.parentNode&&v.parentNode.querySelector(':scope>.vp');if(!b)return;b.classList.toggle('pl',v.paused);b.setAttribute('aria-label',t(v.paused?'vp_play':'vp_pause'))};
 document.addEventListener('play',e=>vpSync(e.target),true);document.addEventListener('pause',e=>vpSync(e.target),true);
@@ -1214,7 +1359,7 @@ Object.assign(T.en,{
 /* ---------- subscription ---------- */
 function renderSub(){
   const b=$('#subBox');if(!b)return;
-  b.innerHTML=`<div class="sec-h"><h1>${t('sub_h')}</h1></div><form class="su" id="subF" novalidate>${t('sub_body')}<label>${t('sub_name')}<input name="n" autocomplete="name"></label><label>${t('sub_email')}<input type="email" name="e" autocomplete="email"></label><label>${t('sub_city')}<input name="c" autocomplete="address-level2"></label><label>${t('sub_box')}<select name="b">${t('sub_boxes').map(x=>`<option>${x}</option>`).join('')}</select></label><label>${t('sub_pref')}<select name="p">${t('sub_prefs').map(x=>`<option>${x}</option>`).join('')}</select></label><label>${t('sub_note')}<input name="x"></label><label class="chk"><input type="checkbox" name="a"> ${t('sub_age')}</label><p class="small">${t('form_privacy')}</p><button type="submit">${t('sub_btn')}</button><div class="err" role="alert" id="subErr"></div></form>`;
+  b.innerHTML=`<div class="sec-h"><h2 class="vt">${t('sub_h')}</h2></div><form class="su" id="subF" novalidate>${t('sub_body')}<label>${t('sub_name')}<input name="n" autocomplete="name"></label><label>${t('sub_email')}<input type="email" name="e" autocomplete="email"></label><label>${t('sub_city')}<input name="c" autocomplete="address-level2"></label><label>${t('sub_box')}<select name="b">${t('sub_boxes').map(x=>`<option>${x}</option>`).join('')}</select></label><label>${t('sub_pref')}<select name="p">${t('sub_prefs').map(x=>`<option>${x}</option>`).join('')}</select></label><label>${t('sub_note')}<input name="x"></label><label class="chk"><input type="checkbox" name="a"> ${t('sub_age')}</label><p class="small">${t('form_privacy')}</p><button type="submit">${t('sub_btn')}</button><div class="err" role="alert" id="subErr"></div></form>`;
   $('#subF').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const n=(f.get('n')||'').trim(),em=(f.get('e')||'').trim(),c=(f.get('c')||'').trim();
     if(!n||!c||!/\S+@\S+\.\S+/.test(em)||!f.get('a'))return $('#subErr').textContent=t('sub_err');
     const body=`${t('sub_name')}: ${n}\n${t('sub_email')}: ${em}\n${t('sub_city')}: ${c}\n${t('sub_box')}: ${f.get('b')}\n${t('sub_pref')}: ${f.get('p')}\n${f.get('x')?t('sub_note')+': '+f.get('x'):''}`;
@@ -1360,7 +1505,7 @@ function renderCheckout(){
     const total=subtotal()-discAmt()+shipCost(ship);
     // LIVE: POST cart + customer to /api/checkout → server creates Mollie payment → redirect to Mollie checkout URL
     coDone=true;scrollTo(0,0);
-    $('#coBody').innerHTML=`<div class="done" style="padding:20px"><h4>Merci!</h4><p>${t('paid')(eur(total))}</p><p class="small" style="margin-top:14px">${t('nopay')}</p><a class="btn ghost" href="#shop" style="margin-top:22px">${t('backhome')}</a></div>`;
+    $('#coBody').innerHTML=`<div class="done" style="padding:20px"><h2>Merci!</h2><p>${t('paid')(eur(total))}</p><p class="small" style="margin-top:14px">${t('nopay')}</p><a class="btn ghost" href="#shop" style="margin-top:22px">${t('backhome')}</a></div>`;
     cart={};disc=null;save();
   };
 }
@@ -1382,6 +1527,8 @@ $('#burger').onclick=()=>{const open=!document.body.classList.contains('menu-ope
 const VIEWS=['checkout','home','shop','subscribe','winemakers','harvest','horeca','about','contact','signup','shipping','terms','privacy','withdraw'];
 const GREEN=['about','contact','signup'];
 const TITLE={shop:'nav_shop',winemakers:'nav_makers',harvest:'nav_harvest',horeca:'nav_horeca',about:'nav_about',contact:'nav_contact',signup:'nav_signup',maker:'nav_makers',shipping:'nav_shipping',terms:'nav_terms',privacy:'nav_privacy',withdraw:'nav_withdraw'};
+let curV='home';
+const vt=v=>document.querySelectorAll('main .vt').forEach(e=>{const w=e.closest('.view'),want=w&&w.dataset.view===v?'H1':'H2';if(e.tagName===want)return;const x=document.createElement(want);for(const a of e.attributes)x.setAttribute(a.name,a.value);x.innerHTML=e.innerHTML;e.replaceWith(x)});
 function route(){
   let h=location.hash.slice(1),pd=null;
   if(!h){const m=location.pathname.match(DEEP);if(m)h=(m[1]==='makers'?'maker-':m[1]+'-')+m[2]}
@@ -1398,6 +1545,7 @@ function route(){
   document.querySelectorAll('#mpages > a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('#mtog').classList.toggle('on',v==='winemakers'||v==='maker');
   document.body.classList.remove('menu-open','lock');$('#burger').setAttribute('aria-expanded','false');$('#menu').scrollTop=0;scrollTo(0,0);
   document.title=DEEP.test(location.pathname)&&!location.hash?T0:v==='maker'&&currentMaker?currentMaker+' | Lolo Vins':(v!=='home'&&TITLE[v]?t(TITLE[v])+' | Lolo Vins':HOME_T);
+  curV=v;vt(v);
   if(pd&&!soon)openPdp(pd.id);else if($('#pdp').classList.contains('on'))close();
 }
 addEventListener('hashchange',route);addEventListener('popstate',route);
@@ -1407,7 +1555,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');i
 $('#menu').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();e.stopPropagation();go(a.getAttribute('href'))},true);
 
 /* ---------- language ---------- */
-function renderAll(){applyStatic();if(location.hash==='#withdraw')renderWithdraw();renderMsub();renderSignup();renderSub();if(currentMaker)renderMaker();{const h=location.hash.slice(1);const v=h.startsWith('maker-')?'maker':h; if(TITLE[v])$('#ptitle').textContent=t(TITLE[v]);}renderHome();renderHomeBlocks();renderChips();renderGrid();renderDir();renderHarvest();renderHrForm();if($('#pdp').classList.contains('on'))renderPdp();if($('#drawer').classList.contains('on'))renderDrawer()}
+function renderAll(){applyStatic();if(location.hash==='#withdraw')renderWithdraw();renderMsub();renderSignup();renderSub();if(currentMaker)renderMaker();{const h=location.hash.slice(1);const v=h.startsWith('maker-')?'maker':h; if(TITLE[v])$('#ptitle').textContent=t(TITLE[v]);}renderHome();renderHomeBlocks();renderChips();renderGrid();renderDir();renderHarvest();renderHrForm();if($('#pdp').classList.contains('on'))renderPdp();if($('#drawer').classList.contains('on'))renderDrawer();vt(curV)}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('lolo-lang',lang)}catch(e){}renderAll()});
 
 renderAll();save();route();
