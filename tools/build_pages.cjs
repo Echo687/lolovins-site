@@ -2,7 +2,7 @@
 //
 // Maakt van index.html een kopie per adres, met eigen <title>, beschrijving,
 // canonical, og-tags, JSON-LD en een <noscript>-versie van de inhoud:
-//   /wijn/<slug>/  /box/<slug>/  /bier/<slug>/  /makers/<slug>/  en /sitemap.xml
+//   /wijn/<slug>/  /box/<slug>/  /bier/<slug>/  /makers/<slug>/, /sitemap.xml, /llms.txt en /.well-known/security.txt
 // Het <script> in elke kopie is precies dat van index.html, dus dezelfde CSP-hash.
 //
 // LET OP: draai dit na ELKE wijziging aan index.html (en zet daarna de hash in _headers),
@@ -80,7 +80,7 @@ function page({ url, title, desc, ogType, img, imgAlt, ld, body }) {
       };
     });
     const L = T.nl;
-    return { prods, makers, lab: { maker: L.maker, vintage: L.vintage, grapes: L.grapes, region: L.region, sulphur: L.sulphur, none: L.noneadded, size: L.size, cls: L.cls, abv: L.abv } };
+    return { prods, makers, del: (L.h_del || []).map(txt), delEn: (T.en.h_del || []).map(txt), lab: { maker: L.maker, vintage: L.vintage, grapes: L.grapes, region: L.region, sulphur: L.sulphur, none: L.noneadded, size: L.size, cls: L.cls, abv: L.abv } };
   });
   await b.close();
 
@@ -131,6 +131,43 @@ function page({ url, title, desc, ogType, img, imgAlt, ld, body }) {
     page({ url: m.url, title, desc, ogType: 'website', img: m.img, imgAlt: m.name, ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', '@id': U, url: U, name: title, description: desc, inLanguage: 'nl', about }, crumb([['Lolo Vins', home], [m.name, U]])] }, body });
     urls.push(m.url);
   }
+
+  // llms.txt: korte uitleg voor AI-assistenten, met dezelfde adressen als de sitemap
+  const wines = D.prods.filter(p => p.seg !== 'box');
+  const llms = `# Lolo Vins — webshop
+
+> Lolo Vins is een Nederlandse importeur van natuurwijn uit Rotterdam, opgericht in 2022. Laurens haalt de wijn rechtstreeks bij kleine Franse wijnmakers, werkt elk jaar mee aan een oogst, en verkoopt de wijn in deze webshop aan particulieren in heel Nederland. Geen toegevoegde zwavel.
+
+## Bestellen
+${D.del.map(x => '- ' + x).join('\n')}
+- Alleen voor 18 jaar en ouder: leeftijdscheck bij het afrekenen en bij de bezorging.
+- Prijzen in euro, inclusief btw.
+- Winkel: ${home}#shop
+
+## Wijnmakers
+${D.makers.map(m => `- [${m.name}](${SITE + m.url})${m.region ? ': ' + m.region : ''}`).join('\n')}
+
+## Wijnen en bier
+${wines.map(p => `- [${p.name}${p.vint ? ' ' + p.vint : ''}](${SITE + p.url}): ${p.maker}, ${p.type.toLowerCase()}${p.grapes ? ', ' + p.grapes : ''}${p.price != null ? ', ' + eur(p.price) : ''}`).join('\n')}
+
+## Boxen
+${D.prods.filter(p => p.seg === 'box').map(p => `- [${p.name}](${SITE + p.url})${p.price != null ? ': ' + eur(p.price) : ''}`).join('\n')}
+
+## Contact
+- Webshop: shop@lolovins.club
+- Horeca: info@lolovins.nl
+- Instagram: https://www.instagram.com/lolo.vins/
+- KvK 86052268 · btw NL004183160B49
+
+## English
+Lolo Vins is a natural wine importer from Rotterdam, founded in 2022, bringing wine from small French growers to private customers across the Netherlands. ${D.delEn.join(' ')} 18+ only. Shop: ${home}#shop
+`;
+  fs.writeFileSync(path.join(ROOT, 'llms.txt'), llms);
+
+  // security.txt (RFC 9116): contactadres voor beveiligingsmeldingen; verloopt na 360 dagen, dus elk jaar opnieuw draaien
+  const exp = new Date(Date.now() + 360 * 864e5).toISOString().replace(/\.\d+Z$/, '.000Z');
+  fs.mkdirSync(path.join(ROOT, '.well-known'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, '.well-known', 'security.txt'), `Contact: mailto:shop@lolovins.club\nExpires: ${exp}\nPreferred-Languages: nl, en\nCanonical: ${SITE}/.well-known/security.txt\n`);
 
   const day = new Date().toISOString().slice(0, 10);
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE + u}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`);

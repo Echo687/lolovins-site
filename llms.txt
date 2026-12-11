@@ -1,0 +1,76 @@
+# Lolo Vins — webshop
+
+> Lolo Vins is een Nederlandse importeur van natuurwijn uit Rotterdam, opgericht in 2022. Laurens haalt de wijn rechtstreeks bij kleine Franse wijnmakers, werkt elk jaar mee aan een oogst, en verkoopt de wijn in deze webshop aan particulieren in heel Nederland. Geen toegevoegde zwavel.
+
+## Bestellen
+- Gratis bezorgd vanaf € 125
+- In Rotterdam per fiets € 7,50, of gratis ophalen
+- In heel Nederland € 9,95, met PostNL of DPD
+- Leeftijdscheck aan de deur: houd je ID bij de hand
+- Alleen voor 18 jaar en ouder: leeftijdscheck bij het afrekenen en bij de bezorging.
+- Prijzen in euro, inclusief btw.
+- Winkel: https://lolovins-check.pages.dev/#shop
+
+## Wijnmakers
+- [Boris Loy](https://lolovins-check.pages.dev/makers/boris-loy/): Bretagne
+- [Brasserie SPO](https://lolovins-check.pages.dev/makers/brasserie-spo/): Elzas
+- [Brasserie des Voirons](https://lolovins-check.pages.dev/makers/brasserie-des-voirons/): Haute-Savoie
+- [Célia Immelé](https://lolovins-check.pages.dev/makers/celia-immele/): Elzas
+- [Domaine Thuronis](https://lolovins-check.pages.dev/makers/domaine-thuronis/): Languedoc
+- [JC Garnier](https://lolovins-check.pages.dev/makers/jc-garnier/): Loire
+- [Le Pelut](https://lolovins-check.pages.dev/makers/le-pelut/): Languedoc
+- [Les Chants Jumeaux](https://lolovins-check.pages.dev/makers/les-chants-jumeaux/): Loire
+- [Maxime Stolz](https://lolovins-check.pages.dev/makers/maxime-stolz/): Elzas
+- [Parel van Goeree](https://lolovins-check.pages.dev/makers/parel-van-goeree/): Goeree-Overflakkee
+- [Pierre Guillon](https://lolovins-check.pages.dev/makers/pierre-guillon/): Languedoc
+- [Raphaël Beysang](https://lolovins-check.pages.dev/makers/raphael-beysang/): Beaujolais
+- [Steeve Zaegel](https://lolovins-check.pages.dev/makers/steeve-zaegel/): Elzas
+- [Sébastien Morin](https://lolovins-check.pages.dev/makers/sebastien-morin/): Beaujolais
+- [Thierry Beclair](https://lolovins-check.pages.dev/makers/thierry-beclair/): Loire
+
+## Wijnen en bier
+- [Chenin Faisant Jaune 2023](https://lolovins-check.pages.dev/wijn/chenin-faisant-jaune/): Thierry Beclair, wit, chenin (late harvest), € 41,50
+- [Chenin Faisant Bleu 2023](https://lolovins-check.pages.dev/wijn/chenin-faisant-bleu/): Thierry Beclair, wit, chenin, € 41,50
+- [Coelacanthe 2025](https://lolovins-check.pages.dev/wijn/coelacanthe/): JC Garnier, wit, folle blanche, melon, chenin, € 15,50
+- [Rouchefert 2024](https://lolovins-check.pages.dev/wijn/rouchefert/): JC Garnier, wit, chenin, € 23,00
+- [Les Nouettes 2025](https://lolovins-check.pages.dev/wijn/les-nouettes/): JC Garnier, rood, grolleau, pineau d’aunis, € 21,00
+- [Trempette 2024](https://lolovins-check.pages.dev/wijn/trempette-wit/): Boris Loy, wit, riesling, muscat ottonel, € 28,50
+- [Trempette 2023](https://lolovins-check.pages.dev/wijn/trempette-rood/): Boris Loy, rood, grolleau gris, cabernet franc, € 24,50
+- [Bourdon 2024](https://lolovins-check.pages.dev/wijn/bourdon/): Boris Loy, rood, grolleau noir, muscat d’Alsace, € 32,00
+- [L’Oiseau Lyre 2024](https://lolovins-check.pages.dev/wijn/l-oiseau-lyre/): Boris Loy, rood, grolleau, grenache, syrah, muscat, € 32,00
+- [Kerlibido 2023](https://lolovins-check.pages.dev/wijn/kerlibido/): Boris Loy, rood, cabernet franc, € 28,50
+- [Coteau des Cerfs 2025](https://lolovins-check.pages.dev/wijn/coteau-des-cerfs/): Maxime Stolz, wit, riesling, € 32,00
+- [Murmuration oranje 2025](https://lolovins-check.pages.dev/wijn/murmuration-oranje/): Maxime Stolz, oranje, sylvaner, auxerrois, € 32,00
+- [Bachla 2025](https://lolovins-check.pages.dev/wijn/bachla/): Maxime Stolz, wit, riesling, auxerrois, gewurztraminer, € 22,00
+- [Murmuration rood 2025](https://lolovins-check.pages.dev/wijn/murmuration-rood/): Maxime Stolz, rood, pinot noir, pinot gris, € 32,00
+- [Mimi Ale Blouge 2025](https://lolovins-check.pages.dev/wijn/mimi-ale-blouge/): Steeve Zaegel, rood, pinot noir, pinot gris, pinot blanc, auxerrois, muscat, € 24,50
+- [Mimi Boit Rouge 2025](https://lolovins-check.pages.dev/wijn/mimi-boit-rouge/): Steeve Zaegel, rood, pinot noir, € 24,50
+- [V’gétal Motor 2025](https://lolovins-check.pages.dev/wijn/v-getal-motor/): Célia Immelé, oranje, gewurztraminer, pinot gris, € 22,00
+- [Pièce Montée 2023](https://lolovins-check.pages.dev/wijn/piece-montee/): Sébastien Morin, rood, gamay, chardonnay, € 28,00
+- [Azimut 2023](https://lolovins-check.pages.dev/wijn/azimut/): Le Pelut, wit, mauzac, € 19,50
+- [Facétie 2023](https://lolovins-check.pages.dev/wijn/facetie/): Le Pelut, rood, pinot noir, cabernet sauvignon, € 19,50
+- [Ribote 2023](https://lolovins-check.pages.dev/wijn/ribote/): Le Pelut, rood, merlot, € 19,50
+- [Diptyque #1 2024](https://lolovins-check.pages.dev/wijn/diptyque-1/): Pierre Guillon, rood, arinarnoa, cabernet franc, € 21,00
+- [Diptyque #2 2024](https://lolovins-check.pages.dev/wijn/diptyque-2/): Pierre Guillon, rood, pinot noir, merlot, € 21,50
+- [Esprit Vendangeur Ambré 2023](https://lolovins-check.pages.dev/wijn/esprit-vendangeur-ambre/): Domaine Thuronis, oranje, sauvignon blanc, € 24,50
+- [Rabarber champagne 2025](https://lolovins-check.pages.dev/wijn/rabarber-champagne/): Parel van Goeree, bubbels, rhubarb, € 25,00
+- [Bière vivante de la Roche de Mûrs 2025](https://lolovins-check.pages.dev/bier/biere-vivante-de-la-roche-de-murs/): Brasserie des Voirons, bier, bier, € 21,00
+- [Bière vivante Figuier & Burlat 2025](https://lolovins-check.pages.dev/bier/biere-vivante-figuier-burlat/): Brasserie des Voirons, bier, bier, € 20,50
+- [Bière vivante de Terre 2025](https://lolovins-check.pages.dev/bier/biere-vivante-de-terre/): Brasserie des Voirons, bier, bier, € 20,50
+- [Bière vivante Pinot Noir 2025](https://lolovins-check.pages.dev/bier/biere-vivante-pinot-noir/): Brasserie des Voirons, bier, bier, € 21,00
+- [Château Gei’SPO 2024](https://lolovins-check.pages.dev/bier/chateau-gei-spo/): Brasserie SPO, bier, bier, gerijpt met de druiven van Steeve Zaegel, € 32,00
+
+## Boxen
+- [Wijnabonnement](https://lolovins-check.pages.dev/box/wijnabonnement/)
+- [Herfstbox · Kennismaking](https://lolovins-check.pages.dev/box/herfstbox-kennismaking/): € 90,00
+- [Herfstbox · Ontdekking](https://lolovins-check.pages.dev/box/herfstbox-ontdekking/): € 120,00
+- [Herfstbox · Bijzonder](https://lolovins-check.pages.dev/box/herfstbox-bijzonder/): € 150,00
+
+## Contact
+- Webshop: shop@lolovins.club
+- Horeca: info@lolovins.nl
+- Instagram: https://www.instagram.com/lolo.vins/
+- KvK 86052268 · btw NL004183160B49
+
+## English
+Lolo Vins is a natural wine importer from Rotterdam, founded in 2022, bringing wine from small French growers to private customers across the Netherlands. Free delivery from € 125 By bike in Rotterdam € 7.50, or free pick-up Across the Netherlands € 9.95, with PostNL or DPD Age check at the door: have your ID ready 18+ only. Shop: https://lolovins-check.pages.dev/#shop

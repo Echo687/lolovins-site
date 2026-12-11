@@ -1,0 +1,4 @@
+Contact: mailto:shop@lolovins.club
+Expires: 2027-12-06T00:07:52.000Z
+Preferred-Languages: nl, en
+Canonical: https://lolovins-check.pages.dev/.well-known/security.txt
