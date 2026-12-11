@@ -1,0 +1,138 @@
+// Lolo Vins — eigen webadressen per wijn, box, bier en maker.
+//
+// Maakt van index.html een kopie per adres, met eigen <title>, beschrijving,
+// canonical, og-tags, JSON-LD en een <noscript>-versie van de inhoud:
+//   /wijn/<slug>/  /box/<slug>/  /bier/<slug>/  /makers/<slug>/  en /sitemap.xml
+// Het <script> in elke kopie is precies dat van index.html, dus dezelfde CSP-hash.
+//
+// LET OP: draai dit na ELKE wijziging aan index.html (en zet daarna de hash in _headers),
+// anders tonen de kopieën oude tekst of blokkeert de browser hun script.
+//
+// Gebruik (vanuit de map van de repo, met een lokale server op deze map):
+//   python3 /home/claude/perf/serve3.py <repo> 8094 <repo>/_headers &
+//   node tools/build_pages.cjs
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const PUP = process.env.PUPPETEER || '/home/claude/perf/lh13/node_modules/puppeteer-core';
+const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
+const LOCAL = process.env.LOCAL || 'http://localhost:8094';
+const ROOT = path.resolve(__dirname, '..');
+const SEGS = ['wijn', 'box', 'bier', 'makers'];
+
+const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const SITE = src.match(/<meta property="og:url" content="([^"]+)">/)[1].replace(/\/$/, '');
+const script = src.match(/<script>([\s\S]*?)<\/script>/)[1];
+const hash = crypto.createHash('sha256').update(script, 'utf8').digest('base64');
+const headers = fs.readFileSync(path.join(ROOT, '_headers'), 'utf8');
+if (!headers.includes(`'sha256-${hash}'`)) { console.error(`STOP: _headers heeft niet de hash van index.html (sha256-${hash}).`); process.exit(1); }
+
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const eur = n => '€ ' + Number(n).toFixed(2).replace('.', ',');
+const cut = (s, n = 155) => { s = String(s || '').trim(); if (s.length <= n) return s; const i = s.lastIndexOf(' ', n - 1); return s.slice(0, i > 60 ? i : n - 1).replace(/[,;:.\s]+$/, '') + '…'; };
+function sub(h, re, to) { if (!re.test(h)) throw new Error('niet gevonden in index.html: ' + re); return h.replace(re, to); }
+
+function page({ url, title, desc, ogType, img, imgAlt, ld, body }) {
+  let h = src;
+  h = sub(h, /<meta charset="utf-8">/, '<meta charset="utf-8">\n<base href="/">');
+  h = sub(h, /<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
+  h = sub(h, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`);
+  h = sub(h, /<meta property="og:type" content="[^"]*">/, `<meta property="og:type" content="${ogType}">`);
+  h = sub(h, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">`);
+  h = sub(h, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`);
+  h = sub(h, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${SITE + url}">`);
+  h = sub(h, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${SITE + url}">`);
+  if (img) {
+    h = sub(h, /<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${SITE}/${img}">`);
+    h = h.replace(/<meta property="og:image:width" content="[^"]*">\n?/, '').replace(/<meta property="og:image:height" content="[^"]*">\n?/, '');
+    h = sub(h, /<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${esc(imgAlt)}">`);
+  }
+  h = sub(h, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`);
+  h = sub(h, /<\/head>\s*<body>/, () => `</head>\n<body>\n<noscript><main class="ssr" style="max-width:640px;margin:40px auto;padding:0 20px">${body}</main></noscript>`);
+  const out = path.join(ROOT, url, 'index.html');
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, h);
+}
+
+(async () => {
+  const puppeteer = require(PUP);
+  const b = await puppeteer.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
+  const pg = await b.newPage();
+  await pg.evaluateOnNewDocument(() => { try { sessionStorage.setItem('lolo-splash', '1'); localStorage.setItem('lolo-lang', 'nl') } catch (e) {} });
+  await pg.goto(LOCAL + '/', { waitUntil: 'networkidle0' });
+  const D = await pg.evaluate(() => {
+    const N = v => v && typeof v === 'object' ? v.nl : v;
+    const txt = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const pic = k => !k ? null : (IMG[k] || k);
+    const mk = allMakers();
+    const prods = P.map(p => ({
+      id: p.id, url: purl(p), seg: pseg(p), name: N(p.name), vint: p.vint || '', maker: N(p.prod),
+      makerUrl: mk[N(p.prod)] !== undefined ? murl(N(p.prod)) : null, region: p.region ? REG.nl[p.region] : '', regionKey: p.region || '',
+      type: T.nl.types[p.type] || p.type, grapes: N(p.grapes) || '', price: p.price, note: txt(N(p.note)), cls: N(p.cls) || '',
+      abv: p.abv || '', size: N(p.size) || '75 cl', sub: !!p.sub, img: pic(p.img)
+    }));
+    const makers = Object.keys(mk).sort().map(n => {
+      const own = P.filter(p => N(p.prod) === n);
+      const hvp = (makerHarvests(n).find(x => x.pics.length) || { pics: [] }).pics[0];
+      const img = [MAKER_IMG[n], ...(MAKER_GAL[n] || []), hvp].find(x => x && !String(x).endsWith('.mp4')) || null;
+      return {
+        name: n, url: murl(n), region: mk[n] ? REG.nl[mk[n]] : '', regionKey: mk[n] || '', subreg: SUBREG[n] || '',
+        story: N(STORY[n]) || '', img, beer: own.length > 0 && own.every(p => p.type === 'Beer'),
+        wines: own.map(p => ({ name: N(p.name), vint: p.vint || '', url: purl(p), type: T.nl.types[p.type] || p.type, price: p.price }))
+      };
+    });
+    const L = T.nl;
+    return { prods, makers, lab: { maker: L.maker, vintage: L.vintage, grapes: L.grapes, region: L.region, sulphur: L.sulphur, none: L.noneadded, size: L.size, cls: L.cls, abv: L.abv } };
+  });
+  await b.close();
+
+  for (const s of SEGS) fs.rmSync(path.join(ROOT, s), { recursive: true, force: true });
+  const lab = D.lab, home = SITE + '/', urls = ['/'];
+  const crumb = items => ({ '@type': 'BreadcrumbList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], item: x[1] })) });
+  const makerImg = n => (D.makers.find(m => m.name === n) || {}).img;
+
+  for (const p of D.prods) {
+    const nameV = p.name + (p.vint ? ' ' + p.vint : '');
+    const isWine = p.seg !== 'box';
+    const desc = cut(p.note || (isWine
+      ? `${nameV} van ${p.maker}${p.region ? ' (' + p.region + ')' : ''}: ${p.type.toLowerCase()}${p.grapes ? ' van ' + p.grapes : ''}, geen toegevoegde zwavel. ${p.price != null ? eur(p.price) + ' bij Lolo Vins' : 'Bij Lolo Vins'}, bezorgd in heel Nederland.`
+      : `${p.name} van Lolo Vins: natuurwijn van kleine Franse wijnmakers, bezorgd in heel Nederland.`));
+    const title = isWine ? `${nameV} · ${p.maker} | Lolo Vins` : `${p.name} | Lolo Vins`;
+    const img = p.img || (isWine ? makerImg(p.maker) : null);
+    const U = SITE + p.url;
+    const prod = { '@type': 'Product', '@id': U + '#product', name: nameV, description: desc, url: U, category: p.type };
+    if (isWine) prod.brand = { '@type': 'Brand', name: p.maker };
+    if (img) prod.image = [SITE + '/' + img];
+    if (p.price != null) prod.offers = { '@type': 'Offer', url: U, priceCurrency: 'EUR', price: Number(p.price).toFixed(2), availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: 'Lolo Vins', url: home } };
+    const trail = [['Lolo Vins', home]]; if (isWine && p.makerUrl) trail.push([p.maker, SITE + p.makerUrl]); trail.push([nameV, U]);
+    const facts = [
+      isWine && p.makerUrl ? [lab.maker, `<a href="${p.makerUrl}">${esc(p.maker)}</a>`] : null,
+      p.vint ? [lab.vintage, p.vint] : null, p.grapes ? [lab.grapes, esc(p.grapes)] : null, p.region ? [lab.region, esc(p.region)] : null,
+      p.cls ? [lab.cls, esc(p.cls)] : null, p.abv ? [lab.abv, p.abv + '%'] : null, isWine ? [lab.sulphur, lab.none] : null, isWine ? [lab.size, esc(p.size)] : null
+    ].filter(Boolean);
+    const body = `<p><a href="/">Lolo Vins</a> · <a href="/#shop">Winkel</a></p><h1>${esc(nameV)}</h1>`
+      + (isWine ? `<p>${esc(p.maker)}${p.region ? ' · ' + esc(p.region) : ''} · ${esc(p.type)}</p>` : '')
+      + (p.price != null ? `<p>${eur(p.price)}</p>` : '') + (p.note ? `<p>${esc(p.note)}</p>` : '')
+      + (facts.length ? `<dl>${facts.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl>` : '')
+      + `<p>Zet JavaScript aan om te bestellen, of ga naar <a href="/#shop">de winkel</a>.</p>`;
+    page({ url: p.url, title, desc, ogType: 'product', img, imgAlt: nameV, ld: { '@context': 'https://schema.org', '@graph': [prod, crumb(trail)] }, body });
+    urls.push(p.url);
+  }
+
+  for (const m of D.makers) {
+    const where = [m.subreg, m.region].filter(Boolean).join(', ');
+    const storyTxt = m.story.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const desc = cut(storyTxt || `${m.name}${where ? ', ' + where : ''}. Natuurwijn bij Lolo Vins.`);
+    const title = `${m.name}${m.region ? ', ' + m.region : ''} | Lolo Vins`;
+    const U = SITE + m.url;
+    const about = { '@type': m.beer ? 'Brewery' : 'Winery', name: m.name, address: { '@type': 'PostalAddress', addressRegion: where || undefined, addressCountry: m.regionKey === 'Netherlands' ? 'NL' : 'FR' } };
+    if (m.img) about.image = SITE + '/' + m.img;
+    const story = m.story.replace(/<(img|video|source|figure|picture)\b[^>]*>(<\/\1>)?/gi, '');
+    const body = `<p><a href="/">Lolo Vins</a> · <a href="/#winemakers">Wijnmakers</a></p><h1>${esc(m.name)}</h1>${where ? `<p>${esc(where)}</p>` : ''}${story}`
+      + (m.wines.length ? `<h2>Bij Lolo Vins</h2><ul>${m.wines.map(w => `<li><a href="${w.url}">${esc(w.name + (w.vint ? ' ' + w.vint : ''))}</a> · ${esc(w.type)}${w.price != null ? ' · ' + eur(w.price) : ''}</li>`).join('')}</ul>` : '');
+    page({ url: m.url, title, desc, ogType: 'website', img: m.img, imgAlt: m.name, ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', '@id': U, url: U, name: title, description: desc, inLanguage: 'nl', about }, crumb([['Lolo Vins', home], [m.name, U]])] }, body });
+    urls.push(m.url);
+  }
+
+  const day = new Date().toISOString().slice(0, 10);
+  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE + u}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+  console.log(`${D.prods.length} producten, ${D.makers.length} makers, sitemap met ${urls.length} adressen. Basis: ${SITE}. Hash: sha256-${hash}`);
+})().catch(e => { console.error(e); process.exit(1); });
