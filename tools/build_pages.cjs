@@ -31,11 +31,17 @@ const cut = (s, n = 155) => { s = String(s || '').trim(); if (s.length <= n) ret
 function sub(h, re, to) { if (!re.test(h)) throw new Error('niet gevonden in index.html: ' + re); return h.replace(re, to); }
 
 let base = src, PRE = null;
-function page({ url, title, desc, ogType, img, imgAlt, ld, body, shop }) {
+function page({ url, title, desc, ogType, img, imgAlt, ld, body, shop, h1 }) {
   let h = base;
+  // de noscript-inhoud telt niet mee als koppen; de view krijgt de h1, net als vt() in de app doet
+  body = body.replace(/<h2>/g, '<h3>').replace(/<\/h2>/g, '</h3>').replace(/<h1>/g, '<h2>').replace(/<\/h1>/g, '</h2>');
   if (shop) { // wijn-, bier- en boxpagina's: de winkel staat zonder JavaScript al zichtbaar in de HTML
     h = sub(h, /<div class="view" data-view="shop">/, '<div class="view on" data-view="shop">');
     h = sub(h, /<div class="grid" id="grid"><\/div>/, () => `<div class="grid" id="grid"><!--p-->${PRE.grid}<!--/p--></div>`);
+  }
+  if (shop) h = sub(h, /<h2 class="vt" data-t="nav_shop">([\s\S]*?)<\/h2>/, (m, x) => `<h1 class="vt" data-t="nav_shop">${x}</h1>`);
+  else { // makerpagina: de makerview staat aan met de naam als h1; renderMaker() vervangt de inhoud
+    h = sub(h, /<div class="view" data-view="maker">\s*<div class="wrap page maker" id="maker"><\/div>/, () => `<div class="view on" data-view="maker">\n    <div class="wrap page maker" id="maker"><h1 class="vt">${esc(h1)}</h1></div>`);
   }
   h = sub(h, /<div class="view on" data-view="home"><h1 class="vh vt" data-t="home_h1">([\s\S]*?)<\/h1>/, (m, x) => `<div class="view" data-view="home"><h2 class="vh vt" data-t="home_h1">${x}</h2>`);
   h = sub(h, /<meta charset="utf-8">/, '<meta charset="utf-8">\n<base href="/">');
@@ -123,10 +129,12 @@ function page({ url, title, desc, ogType, img, imgAlt, ld, body, shop }) {
     const desc = cut(p.note || (isWine
       ? `${nameV} van ${p.maker}${p.region ? ' (' + p.region + ')' : ''}: ${p.type.toLowerCase()}${p.grapes ? ' van ' + p.grapes : ''}, geen toegevoegde zwavel. ${p.price != null ? eur(p.price) + ' bij Lolo Vins' : 'Bij Lolo Vins'}, bezorgd in heel Nederland.`
       : `${p.name} van Lolo Vins: natuurwijn van kleine Franse wijnmakers, bezorgd in heel Nederland.`));
-    const title = isWine ? `${nameV} · ${p.maker} | Lolo Vins` : `${p.name} | Lolo Vins`;
+    const descU = isWine ? desc : cut(`${p.name}${p.price != null ? ', ' + eur(p.price) : ''}. ${p.note || 'Natuurwijn van kleine Franse wijnmakers.'}`);
+    let title = isWine ? `${nameV} · ${p.maker} | Lolo Vins` : `${p.name} | Lolo Vins`;
+    if (title.length > 70) title = `${nameV} | Lolo Vins`;
     const img = p.img || (isWine ? makerImg(p.maker) : null);
     const U = SITE + p.url;
-    const prod = { '@type': 'Product', '@id': U + '#product', name: nameV, description: desc, url: U, category: p.type };
+    const prod = { '@type': 'Product', '@id': U + '#product', name: nameV, description: descU, url: U, category: p.type };
     if (isWine) prod.brand = { '@type': 'Brand', name: p.maker };
     if (img) prod.image = [SITE + '/' + img];
     if (p.price != null) prod.offers = { '@type': 'Offer', url: U, priceCurrency: 'EUR', price: Number(p.price).toFixed(2), availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: 'Lolo Vins', url: home } };
@@ -141,7 +149,7 @@ function page({ url, title, desc, ogType, img, imgAlt, ld, body, shop }) {
       + (p.price != null ? `<p>${eur(p.price)}</p>` : '') + (p.note ? `<p>${esc(p.note)}</p>` : '')
       + (facts.length ? `<dl>${facts.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl>` : '')
       + `<p>Zet JavaScript aan om te bestellen, of ga naar <a href="/#shop">de winkel</a>.</p>`;
-    page({ shop: true, url: p.url, title, desc, ogType: 'product', img, imgAlt: nameV, ld: { '@context': 'https://schema.org', '@graph': [prod, crumb(trail)] }, body });
+    page({ shop: true, h1: nameV, url: p.url, title, desc: descU, ogType: 'product', img, imgAlt: nameV, ld: { '@context': 'https://schema.org', '@graph': [prod, crumb(trail)] }, body });
     urls.push(p.url);
   }
 
@@ -156,7 +164,7 @@ function page({ url, title, desc, ogType, img, imgAlt, ld, body, shop }) {
     const story = m.story.replace(/<(img|video|source|figure|picture)\b[^>]*>(<\/\1>)?/gi, '');
     const body = `<p><a href="/">Lolo Vins</a> · <a href="/#winemakers">Wijnmakers</a></p><h1>${esc(m.name)}</h1>${where ? `<p>${esc(where)}</p>` : ''}${story}`
       + (m.wines.length ? `<h2>Bij Lolo Vins</h2><ul>${m.wines.map(w => `<li><a href="${w.url}">${esc(w.name + (w.vint ? ' ' + w.vint : ''))}</a> · ${esc(w.type)}${w.price != null ? ' · ' + eur(w.price) : ''}</li>`).join('')}</ul>` : '');
-    page({ url: m.url, title, desc, ogType: 'website', img: m.img, imgAlt: m.name, ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', '@id': U, url: U, name: title, description: desc, inLanguage: 'nl', about }, crumb([['Lolo Vins', home], [m.name, U]])] }, body });
+    page({ h1: m.name, url: m.url, title, desc, ogType: 'website', img: m.img, imgAlt: m.name, ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', '@id': U, url: U, name: title, description: desc, inLanguage: 'nl', about }, crumb([['Lolo Vins', home], [m.name, U]])] }, body });
     urls.push(m.url);
   }
 
