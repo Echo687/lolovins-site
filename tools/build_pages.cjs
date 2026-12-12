@@ -212,6 +212,9 @@ Lolo Vins is a natural wine importer from Rotterdam, founded in 2022, bringing w
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE + u}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`);
   { // catalogus voor de betaalserver: één bron (index.html), bedragen in centen
     const S = D.shop, c = n => Math.round(Number(n) * 100);
+    // bedrijfsgegevens voor de mails, uit de JSON-LD van index.html (Store)
+    const ldStore = JSON.parse(src.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(x => x['@type'] === 'Store');
+    const shopInfo = { name: ldStore.name, email: ldStore.email, street: ldStore.address.streetAddress, postal: ldStore.address.postalCode, city: ldStore.address.addressLocality, vat: ldStore.vatID, kvk: ldStore.identifier && ldStore.identifier.value };
     const prods = {};
     for (const p of S.prods) if (p.price != null && isFinite(p.price) && p.price > 0) prods[p.id] = { name: p.name + (p.box ? '' : ' · ' + p.maker), box: p.box, cents: c(p.price) };
     const codes = {};
@@ -222,7 +225,8 @@ Lolo Vins is a natural wine importer from Rotterdam, founded in 2022, bringing w
       + `export const PRODUCTS = ${JSON.stringify(prods, null, 1)};\n`
       + `export const SHIP_CENTS = ${JSON.stringify(ship)};\n`
       + `export const FREE_FROM_CENTS = ${c(S.free)};\n`
-      + `export const CODES = ${JSON.stringify(codes)};\n`;
+      + `export const CODES = ${JSON.stringify(codes)};\n`
+      + `export const SHOP = ${JSON.stringify(shopInfo)};\n`;
     fs.mkdirSync(path.join(ROOT, 'functions', 'api'), { recursive: true });
     fs.writeFileSync(path.join(ROOT, 'functions', 'api', '_catalog.js'), out);
   }

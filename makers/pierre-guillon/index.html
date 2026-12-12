@@ -761,7 +761,7 @@ nl:{
   pay_open:'Je betaling is nog niet afgerond. Heb je net betaald? Dan verschijnt de bevestiging hier vanzelf. Zo niet, dan staat je mandje nog klaar.', pay_late:'Je betaling is nog niet bevestigd. Ververs deze pagina over een minuut, of mail <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.',
   pay_cancel:'Je hebt de betaling afgebroken. Er is niets afgeschreven en je mandje staat nog klaar.', pay_fail:'De betaling is niet gelukt. Er is niets afgeschreven en je mandje staat nog klaar.',
   pay_expired:'De betaling is verlopen. Er is niets afgeschreven en je mandje staat nog klaar.', pay_err:'Ik kan je betaling nu niet controleren. Ververs deze pagina, of mail <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.',
-  pay_retry:'Opnieuw afrekenen', pay_test:'(Testbetaling: er is niets afgeschreven.)',
+  pay_mail:'Je krijgt ook een bevestiging per mail.', pay_retry:'Opnieuw afrekenen', pay_test:'(Testbetaling: er is niets afgeschreven.)',
   e_notready:'Betalen staat op deze testsite nog niet aan. Er is niets afgeschreven.', e_total:'De prijs is intussen veranderd. Herlaad de pagina en kijk het totaal na.',
   e_pay:'Het starten van de betaling lukte niet. Probeer het opnieuw, of mail <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.', close:'Sluiten',
   yr:'jaar —', todo:'Een paar regels over deze oogst — nog in te vullen.', theirwines:'Hun wijnen →',
@@ -838,7 +838,7 @@ en:{
   pay_open:'Your payment isn\'t completed yet. Just paid? The confirmation will appear here by itself. If not, your cart is still here.', pay_late:'Your payment isn\'t confirmed yet. Refresh this page in a minute, or email <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.',
   pay_cancel:'You cancelled the payment. Nothing was charged and your cart is still here.', pay_fail:'The payment didn\'t go through. Nothing was charged and your cart is still here.',
   pay_expired:'The payment expired. Nothing was charged and your cart is still here.', pay_err:'I can\'t check your payment right now. Refresh this page, or email <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.',
-  pay_retry:'Check out again', pay_test:'(Test payment: nothing was charged.)',
+  pay_mail:'You\'ll also get a confirmation by email.', pay_retry:'Check out again', pay_test:'(Test payment: nothing was charged.)',
   e_notready:'Payments aren\'t switched on yet on this test site. Nothing was charged.', e_total:'The price has changed in the meantime. Reload the page and check the total.',
   e_pay:'The payment couldn\'t be started. Please try again, or email <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.', close:'Close',
   yr:'year —', todo:'A few lines about this harvest — to fill in.', theirwines:'Their wines →',
@@ -1320,7 +1320,7 @@ function renderPay(){
     if(run!==payRun||!document.body.classList.contains('co-mode'))return;
     if(!j||!j.ok)return box(t('pay_h'),`<p>${t('pay_err')}</p>`);
     const tn=j.test?`<p class="small" style="margin-top:14px">${t('pay_test')}</p>`:'';
-    if(j.status==='paid'||j.status==='authorized'){cart={};disc=null;save();done();return box('Merci!',`<p>${t('pay_ok')(String(j.order).replace(/[^A-Za-z0-9-]/g,''),eur(Number(j.amount)))}</p>${tn}`)}
+    if(j.status==='paid'||j.status==='authorized'){cart={};disc=null;save();done();return box('Merci!',`<p>${t('pay_ok')(String(j.order).replace(/[^A-Za-z0-9-]/g,''),eur(Number(j.amount)))}${j.mail?' '+t('pay_mail'):''}</p>${tn}`)}
     if(j.status==='open'||j.status==='pending'){if(++n<10){box(t('pay_h'),`<p>${t('pay_open')}</p>${tn}`,true);return setTimeout(ask,3000)}return box(t('pay_h'),`<p>${t('pay_late')}</p>`,true)}
     done();box(t('pay_h_no'),`<p>${t(j.status==='canceled'?'pay_cancel':j.status==='expired'?'pay_expired':'pay_fail')}</p>${tn}`,true)
   }).catch(()=>box(t('pay_h'),`<p>${t('pay_err')}</p>`));

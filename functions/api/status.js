@@ -1,6 +1,7 @@
 // GET /api/status?id=tr_... — status van een betaling, rechtstreeks bij Mollie opgevraagd.
 // Geeft alleen status, bestelnummer en bedrag terug: geen persoonsgegevens.
 import { mollieKey, json, fail, mollie } from './_mollie.js';
+import { mailReady } from './_mail.js';
 
 export async function onRequestGet({ request, env }) {
   const id = new URL(request.url).searchParams.get('id') || '';
@@ -11,5 +12,5 @@ export async function onRequestGet({ request, env }) {
   if (r.status === 404) return fail('notfound', 404);
   if (!r.ok || !r.data) { console.error('mollie status failed', r.status); return fail('payment', 502); }
   const m = r.data.metadata || {};
-  return json({ ok: true, status: r.data.status, order: typeof m.order === 'string' ? m.order : '', amount: r.data.amount ? r.data.amount.value : '', test: r.data.mode === 'test' });
+  return json({ ok: true, status: r.data.status, order: typeof m.order === 'string' ? m.order : '', amount: r.data.amount ? r.data.amount.value : '', test: r.data.mode === 'test', mail: mailReady(env) });
 }

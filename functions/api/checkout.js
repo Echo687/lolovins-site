@@ -104,12 +104,20 @@ export async function onRequestPost({ request, env }) {
     const ph = a.tel && e164(a.tel); if (ph) o.phone = ph;
     return o;
   };
-  const meta = { order, bezorging: ship, code: code || '', nieuwsbrief: b.newsletter === true ? 'ja' : 'nee', leeftijd18: 'bevestigd' };
-  if (!e164(cu.tel)) meta.telefoon = cu.tel; // anders staat het nummer al in het factuuradres
+  // metadata: alles wat de mails na betaling nodig hebben (webhook.js); Mollie staat maximaal ongeveer 1 kB toe
+  const dest = ship === 'pickup' ? '' : (to ? `${to.first} ${to.last}, ` : '') + (() => { const a = to || cu; return `${a.street} ${a.no}${a.suffix ? ' ' + a.suffix : ''}, ${zipFmt(a.zip)} ${a.city}`; })();
+  const meta = {
+    order, bezorging: ship, code: code || '', nieuwsbrief: b.newsletter === true ? 'ja' : 'nee', leeftijd18: 'bevestigd', taal: en ? 'en' : 'nl',
+    voornaam: cu.first, naam: `${cu.first} ${cu.last}`, email: cu.email, tel: to && to.tel ? `${cu.tel} (bezorging: ${to.tel})` : cu.tel, adres: dest,
+    items: lines.map(l => `${l.id}:${l.q}`).join(','), bedragen: `${subtotal}/${disc}/${shipC}/${total}`,
+  };
+  while (JSON.stringify(meta).length > 960 && meta.adres.length > 40) meta.adres = meta.adres.slice(0, -10);
+  if (JSON.stringify(meta).length > 960) return fail('cart');
   const body = {
     amount: money(total),
     description: `Lolo Vins ${order}`,
     redirectUrl: `${origin}/?betaling=wacht#checkout`,
+    webhookUrl: `${origin}/api/webhook`,
     locale: en ? 'en_US' : 'nl_NL',
     metadata: meta,
     lines: mLines,
@@ -122,7 +130,6 @@ export async function onRequestPost({ request, env }) {
     // Mollie keurt regels of adres af: log het en probeer zonder, met de gegevens in metadata
     console.error('mollie 422', r.data && r.data.field, r.data && r.data.detail);
     const rest = { ...body }; delete rest.lines; delete rest.billingAddress; delete rest.shippingAddress;
-    rest.metadata = { ...meta, klant: `${cu.first} ${cu.last} <${cu.email}>`, adres: ship === 'pickup' ? 'ophalen' : (to ? `${to.first} ${to.last}, ${to.street} ${to.no}${to.suffix ? ' ' + to.suffix : ''}, ${zipFmt(to.zip)} ${to.city}` : `${cu.street} ${cu.no}${cu.suffix ? ' ' + cu.suffix : ''}, ${zipFmt(cu.zip)} ${cu.city}`), artikelen: lines.map(l => `${l.q}x ${l.id}`).join(', ') };
     r = await mollie(env, key, 'POST', '/payments', rest);
   }
   if (!r.ok || !r.data || !r.data.id || !r.data._links || !r.data._links.checkout) {
