@@ -98,7 +98,10 @@ function page({ url, title, desc, ogType, img, imgAlt, ld, body, shop, h1 }) {
       };
     });
     const L = T.nl;
-    return { prods, makers, del: (L.h_del || []).map(txt), delEn: (T.en.h_del || []).map(txt), lab: { maker: L.maker, vintage: L.vintage, grapes: L.grapes, region: L.region, sulphur: L.sulphur, none: L.noneadded, size: L.size, cls: L.cls, abv: L.abv } };
+    // prijzen, verzendkosten en kortingscodes voor de server (functions/api/_catalog.js): de server rekent zelf na
+    const shop = { prods: P.map(p => ({ id: p.id, name: N(p.name) + (p.vint ? ' ' + p.vint : ''), maker: N(p.prod) || '', box: p.type === 'Box', price: p.price })),
+      ship: Object.fromEntries(SHIP.map(x => [x.id, x.p()])), free: FREE_EUR, codes: CODES };
+    return { shop, prods, makers, del: (L.h_del || []).map(txt), delEn: (T.en.h_del || []).map(txt), lab: { maker: L.maker, vintage: L.vintage, grapes: L.grapes, region: L.region, sulphur: L.sulphur, none: L.noneadded, size: L.size, cls: L.cls, abv: L.abv } };
   });
   await b.close();
 
@@ -207,5 +210,21 @@ Lolo Vins is a natural wine importer from Rotterdam, founded in 2022, bringing w
 
   const day = new Date().toISOString().slice(0, 10);
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE + u}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+  { // catalogus voor de betaalserver: één bron (index.html), bedragen in centen
+    const S = D.shop, c = n => Math.round(Number(n) * 100);
+    const prods = {};
+    for (const p of S.prods) if (p.price != null && isFinite(p.price) && p.price > 0) prods[p.id] = { name: p.name + (p.box ? '' : ' · ' + p.maker), box: p.box, cents: c(p.price) };
+    const codes = {};
+    for (const [k, v] of Object.entries(S.codes)) codes[k] = { pct: v.pct || 0, eurCents: v.eur ? c(v.eur) : 0, bottlesOnly: !!v.bottlesOnly };
+    const ship = Object.fromEntries(Object.entries(S.ship).map(([k, v]) => [k, c(v)]));
+    const out = `// GEMAAKT DOOR tools/build_pages.cjs uit index.html — niet met de hand aanpassen.\n`
+      + `// De betaalserver rekent hiermee prijzen, korting en verzendkosten na; wat de browser stuurt, telt niet.\n`
+      + `export const PRODUCTS = ${JSON.stringify(prods, null, 1)};\n`
+      + `export const SHIP_CENTS = ${JSON.stringify(ship)};\n`
+      + `export const FREE_FROM_CENTS = ${c(S.free)};\n`
+      + `export const CODES = ${JSON.stringify(codes)};\n`;
+    fs.mkdirSync(path.join(ROOT, 'functions', 'api'), { recursive: true });
+    fs.writeFileSync(path.join(ROOT, 'functions', 'api', '_catalog.js'), out);
+  }
   console.log(`${D.prods.length} producten, ${D.makers.length} makers, sitemap met ${urls.length} adressen. Basis: ${SITE}. Hash: sha256-${hash}`);
 })().catch(e => { console.error(e); process.exit(1); });

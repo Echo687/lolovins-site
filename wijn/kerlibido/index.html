@@ -892,7 +892,14 @@ nl:{
   dob:'Geboortedatum', ageconf:'Ik bevestig dat ik 18 jaar of ouder ben en wettelijk alcohol mag kopen.', agenote:'De leeftijd van degene die de bestelling ontvangt, wordt bij aflevering gecontroleerd.', termsconf:'Ik ga akkoord met de <a href="#terms">algemene voorwaarden</a> en het <a href="#privacy">privacybeleid</a>.', e_terms:'Ga akkoord met de algemene voorwaarden.',
   shipping:'Bezorging', total:'Totaal (incl. btw)', pay:'Bestel en betaal', secure:'Veilig betalen via Mollie: iDEAL, creditcard, Apple Pay, Google Pay, PayPal, Bancontact of Pay by Bank', back:'Terug naar mandje', havecode:'Heb je een kortingscode?', code:'Kortingscode', apply:'Toepassen', discount:'Korting', code_ok:'Code toegepast.', code_bottles:'Code toegepast op de losse flessen.', code_onlybottles:'Deze code geldt alleen voor losse flessen, niet voor boxen.', code_bad:'Deze code is niet geldig.', backshop:'Winkel', editcart:'Mandje aanpassen', backhome:'Verder kijken',
   e_name:'Vul je naam, telefoonnummer en een geldig e-mailadres in.', e_addr:'Vul je adres volledig in.', e_dob:'Vul je geboortedatum in.', e_minor:'Sorry — ik verkoop alleen alcohol aan mensen van 18 jaar en ouder.', e_conf:'Bevestig dat je 18 jaar of ouder bent.',
-  thanks:'Bedankt', paid:t=>`Op de echte site ga je nu naar Mollie om <b>${t}</b> te betalen, en kom je daarna hier terug met een orderbevestiging per mail.`, nopay:'(Concept — er is niets betaald.)', close:'Sluiten',
+  thanks:'Bedankt', paying:'Even geduld…', pay_h:'Je betaling', pay_h_no:'Niet betaald', pay_wait:'Ik controleer je betaling…',
+  pay_ok:(o,a)=>`Je betaling van <b>${a}</b> is gelukt. Je bestelnummer is <b>${o}</b>. Je hoort van me zodra je bestelling onderweg is of klaarstaat.`,
+  pay_open:'Je betaling wordt nog verwerkt. Dit duurt soms even.', pay_late:'Je betaling is nog niet bevestigd. Ververs deze pagina over een minuut, of mail <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.',
+  pay_cancel:'Je hebt de betaling afgebroken. Er is niets afgeschreven en je mandje staat nog klaar.', pay_fail:'De betaling is niet gelukt. Er is niets afgeschreven en je mandje staat nog klaar.',
+  pay_expired:'De betaling is verlopen. Er is niets afgeschreven en je mandje staat nog klaar.', pay_err:'Ik kan je betaling nu niet controleren. Ververs deze pagina, of mail <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.',
+  pay_retry:'Opnieuw afrekenen', pay_test:'(Testbetaling: er is niets afgeschreven.)',
+  e_notready:'Betalen staat op deze testsite nog niet aan. Er is niets afgeschreven.', e_total:'De prijs is intussen veranderd. Herlaad de pagina en kijk het totaal na.',
+  e_pay:'Het starten van de betaling lukte niet. Probeer het opnieuw, of mail <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.', close:'Sluiten',
   yr:'jaar —', todo:'Een paar regels over deze oogst — nog in te vullen.', theirwines:'Hun wijnen →',
   caps:['Oude stok','Ochtend in de wijngaard','Suiker meten','De binnenplaats','Herfstblad','Patrick Desplats tussen zijn stokken','Regenboog boven de stokken','Aan de rand van de wijngaard','Plukken bij het busje','Kisten vol druiven','Most','De pers van Patrick Desplats','Patrick Desplats','Onder de bomen','Amforen bij JC Garnier','Kisten in de zon','Gisting','De most meten','In de kelder','Proeven uit de tank bij JC Garnier','Dozen zoeken','’s Avonds laat','Le Chemin']
 },
@@ -962,7 +969,14 @@ en:{
   dob:'Date of birth', ageconf:'I confirm I am 18 years or older and legally allowed to purchase alcohol.', agenote:'The age of the person receiving this order will be verified upon delivery.', termsconf:'I agree to the <a href="#terms">terms and conditions</a> and the <a href="#privacy">privacy policy</a>.', e_terms:'Please agree to the terms and conditions.',
   shipping:'Delivery', total:'Total (incl. VAT)', pay:'Order and pay', secure:'Secure payment via Mollie: iDEAL, credit card, Apple Pay, Google Pay, PayPal, Bancontact or Pay by Bank', back:'Back to cart', havecode:'Have a discount code?', code:'Discount code', apply:'Apply', discount:'Discount', code_ok:'Code applied.', code_bottles:'Code applied to the single bottles.', code_onlybottles:'This code only applies to single bottles, not to boxes.', code_bad:'This code isn\'t valid.', backshop:'Shop', editcart:'Edit cart', backhome:'Keep browsing',
   e_name:'Please fill in your name, phone and a valid email.', e_addr:'Please fill in your full address.', e_dob:'Please fill in your date of birth.', e_minor:'Sorry — I can only sell alcohol to people aged 18 and over.', e_conf:'Please confirm you are 18 or older.',
-  thanks:'Thank you', paid:t=>`On the live site you'd now go to Mollie to pay <b>${t}</b>, then land back here with an order confirmation by email.`, nopay:'(Concept — no payment was made.)', close:'Close',
+  thanks:'Thank you', paying:'One moment…', pay_h:'Your payment', pay_h_no:'Not paid', pay_wait:'Checking your payment…',
+  pay_ok:(o,a)=>`Your payment of <b>${a}</b> went through. Your order number is <b>${o}</b>. You'll hear from me as soon as your order is on its way or ready.`,
+  pay_open:'Your payment is still being processed. This can take a moment.', pay_late:'Your payment isn\'t confirmed yet. Refresh this page in a minute, or email <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.',
+  pay_cancel:'You cancelled the payment. Nothing was charged and your cart is still here.', pay_fail:'The payment didn\'t go through. Nothing was charged and your cart is still here.',
+  pay_expired:'The payment expired. Nothing was charged and your cart is still here.', pay_err:'I can\'t check your payment right now. Refresh this page, or email <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.',
+  pay_retry:'Check out again', pay_test:'(Test payment: nothing was charged.)',
+  e_notready:'Payments aren\'t switched on yet on this test site. Nothing was charged.', e_total:'The price has changed in the meantime. Reload the page and check the total.',
+  e_pay:'The payment couldn\'t be started. Please try again, or email <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.', close:'Close',
   yr:'year —', todo:'A few lines about this harvest — to fill in.', theirwines:'Their wines →',
   caps:['Old vine','Morning in the vineyard','Checking the sugar','The courtyard','Autumn leaf','Patrick Desplats among his vines','Rainbow over the vines','At the edge of the vineyard','Picking by the van','Crates full of grapes','Must','Patrick Desplats’ press','Patrick Desplats','Under the trees','Amphorae at JC Garnier','Crates in the sun','Fermenting','Measuring the must','In the cellar','Tasting from the tank at JC Garnier','Looking for boxes','Late at night','Le Chemin']
 }};
@@ -1140,6 +1154,7 @@ const ph=(k,alt)=>k?`<img src="${IMG[k]}" alt="${alt||''}" loading="lazy">`:`<sp
 const $=s=>document.querySelector(s);
 const eur=n=>n==null?(lang==='nl'?'4× per jaar · vanaf € 90':'4× a year · from € 90'):'€ '+n.toFixed(2).replace('.',',');
 let cart={}; try{cart=JSON.parse(localStorage.getItem('lolo-cart')||'{}')}catch(e){}
+const PAYQ=(location.search.match(/[?&]betaling=([A-Za-z0-9_]{1,48})/)||[])[1]||null;let payId=null;   // terug van Mollie: /?betaling=tr_…#checkout
 const save=()=>{try{localStorage.setItem('lolo-cart',JSON.stringify(cart))}catch(e){} $('#cartN').textContent=Object.values(cart).reduce((a,b)=>a+b,0)};
 let filter='All', producer=null, ship='pickup', drawerMode='cart', pdpId=null;
 
@@ -1431,8 +1446,25 @@ $('#dBody').addEventListener('click',e=>{
 // PLACEHOLDER codes — on the live site these are checked on the server, never in the page
 const CODES={'LOLO687':{pct:15} /* Echo staff */,'WELKOM10':{pct:10,bottlesOnly:true} /* first order, via the newsletter; single bottles only, not boxes; once per customer is checked on the server */};let disc=null;
 const discBase=c=>c.bottlesOnly?lines().filter(l=>l.p.type!=='Box').reduce((a,l)=>a+l.p.price*l.q,0):subtotal(); const discAmt=()=>{const c=disc&&CODES[disc];if(!c)return 0;const b=discBase(c);return Math.min(b,c.pct?Math.round(b*c.pct)/100:c.eur)};
+// terug van Mollie: status bij de server opvragen (die vraagt het aan Mollie), nooit uit de URL afleiden
+function renderPay(){
+  coDone=true;const id=payId;payId=null;let n=0;
+  const box=(h,body,retry)=>{$('#coBody').innerHTML=`<div class="done" style="padding:20px" role="status"><h2>${h}</h2>${body}${retry?`<button type="button" class="btn" id="payRetry" style="margin-top:22px">${t('pay_retry')}</button>`:''}<a class="btn ghost" href="#shop" style="margin-top:22px">${t('backhome')}</a></div>`;const b=$('#payRetry');if(b)b.onclick=()=>{coDone=false;renderCheckout()}};
+  const done=()=>{try{sessionStorage.removeItem('lolo-pay')}catch(e){}};
+  const ask=()=>fetch('/api/status?id='+encodeURIComponent(id),{cache:'no-store'}).then(r=>r.json()).then(j=>{
+    if(!document.body.classList.contains('co-mode'))return;
+    if(!j||!j.ok)return box(t('pay_h'),`<p>${t('pay_err')}</p>`);
+    const tn=j.test?`<p class="small" style="margin-top:14px">${t('pay_test')}</p>`:'';
+    if(j.status==='paid'||j.status==='authorized'){cart={};disc=null;save();done();return box('Merci!',`<p>${t('pay_ok')(String(j.order).replace(/[^A-Za-z0-9-]/g,''),eur(Number(j.amount)))}</p>${tn}`)}
+    if(j.status==='open'||j.status==='pending'){if(++n<10){box(t('pay_wait'),`<p>${t('pay_open')}</p>`);return setTimeout(ask,3000)}return box(t('pay_h'),`<p>${t('pay_late')}</p>`)}
+    done();box(t('pay_h_no'),`<p>${t(j.status==='canceled'?'pay_cancel':j.status==='expired'?'pay_expired':'pay_fail')}</p>${tn}`,true)
+  }).catch(()=>box(t('pay_h'),`<p>${t('pay_err')}</p>`));
+  if(!id)return box(t('pay_h'),`<p>${t('pay_err')}</p>`);
+  box(t('pay_wait'),'');ask();
+}
 function renderCheckout(){
   if(coDone)return;
+  if(payId){renderPay();return}
   const ls=lines();
   if(!ls.length){$('#coBody').innerHTML=`<div class="empty" style="padding:30px 20px">${t('empty')}<br><a class="btn ghost" href="#shop" style="margin-top:18px">${t('browse')}</a></div>`;return}
   $('#coBody').innerHTML=`
@@ -1496,17 +1528,22 @@ function renderCheckout(){
     [z,n].forEach(i=>i.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(go,400)}))};
   pc('');pc('s_');
   const toCart=()=>{go('#shop');openCart()};$('#back').onclick=toCart;$('#editCart').onclick=toCart;
-  f.onsubmit=e=>{
+  f.onsubmit=async e=>{
     e.preventDefault();const d=new FormData(f),err=$('#err');
     if(!d.get('first')||!d.get('last')||!/\S+@\S+\.\S+/.test(d.get('email')||'')||!d.get('tel'))return err.textContent=t('e_name');
     if(!d.get('street')||!d.get('no')||!d.get('zip')||!d.get('city'))return err.textContent=t('e_addr');
     if(ship!=='pickup'&&d.get('other')&&(!d.get('s_first')||!d.get('s_street')||!d.get('s_no')||!d.get('s_zip')||!d.get('s_city')))return err.textContent=t('e_addr');
     if(!d.get('adult'))return err.textContent=t('e_conf');
-    const total=subtotal()-discAmt()+shipCost(ship);
-    // LIVE: POST cart + customer to /api/checkout → server creates Mollie payment → redirect to Mollie checkout URL
-    coDone=true;scrollTo(0,0);
-    $('#coBody').innerHTML=`<div class="done" style="padding:20px"><h2>Merci!</h2><p>${t('paid')(eur(total))}</p><p class="small" style="margin-top:14px">${t('nopay')}</p><a class="btn ghost" href="#shop" style="margin-top:22px">${t('backhome')}</a></div>`;
-    cart={};disc=null;save();
+    const g=k=>String(d.get(k)||'').trim(),sp=(no,sf)=>{const m=g(no).match(/^(\d+)\s*-?\s*(.*)$/);return m?[m[1],(m[2]+' '+g(sf)).trim()]:[g(no),g(sf)]};
+    const [no,suffix]=sp('no','suffix'),[sno,ssuffix]=sp('s_no','s_suffix');
+    const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent=t('paying');err.textContent='';
+    const body={items:Object.fromEntries(lines().map(l=>[l.p.id,l.q])),ship,code:disc||'',adult:true,newsletter:!!d.get('newsletter'),lang,total:Math.round((subtotal()-discAmt()+shipCost(ship))*100),
+      customer:{first:g('first'),last:g('last'),email:g('email'),tel:g('tel'),country:g('country')||'NL',zip:g('zip'),no,suffix,street:g('street'),city:g('city')},
+      other:ship!=='pickup'&&!!d.get('other'),shipTo:{first:g('s_first'),last:g('s_last'),tel:g('s_tel'),zip:g('s_zip'),no:sno,suffix:ssuffix,street:g('s_street'),city:g('s_city')}};
+    let r=null;try{const x=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});r=x.status===404?{error:'notready'}:await x.json()}catch(e){}
+    if(r&&r.ok&&r.url){try{sessionStorage.setItem('lolo-pay',r.id)}catch(e){}location.href=r.url;return}
+    btn.disabled=false;btn.textContent=t('pay');
+    const k=r&&r.error;err.innerHTML=t({notready:'e_notready',total:'e_total',code:'code_bad',code_onlybottles:'code_onlybottles',name:'e_name',addr:'e_addr',adult:'e_conf'}[k]||'e_pay');
   };
 }
 
@@ -1558,8 +1595,9 @@ $('#menu').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]')
 function renderAll(){applyStatic();if(location.hash==='#withdraw')renderWithdraw();renderMsub();renderSignup();renderSub();if(currentMaker)renderMaker();{const h=location.hash.slice(1);const v=h.startsWith('maker-')?'maker':h; if(TITLE[v])$('#ptitle').textContent=t(TITLE[v]);}renderHome();renderHomeBlocks();renderChips();renderGrid();renderDir();renderHarvest();renderHrForm();if($('#pdp').classList.contains('on'))renderPdp();if($('#drawer').classList.contains('on'))renderDrawer();vt(curV)}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('lolo-lang',lang)}catch(e){}renderAll()});
 
+if(PAYQ){payId=/^tr_/.test(PAYQ)?PAYQ:(()=>{try{return sessionStorage.getItem('lolo-pay')}catch(e){return null}})();try{history.replaceState(null,'',location.pathname+'#checkout')}catch(e){}}
 renderAll();save();route();
-(()=>{const sp=$('#splash');let seen=false;try{seen=sessionStorage.getItem('lolo-splash')}catch(e){}if(location.hash==='#intro'){seen=false;try{history.replaceState(null,'',location.pathname)}catch(e){}}if(RM||DEEP.test(location.pathname)||/^#(wijn|box|bier|maker)-/.test(location.hash))seen=true;if(seen){sp.remove();return}try{sessionStorage.setItem('lolo-splash','1')}catch(e){}
+(()=>{const sp=$('#splash');let seen=false;try{seen=sessionStorage.getItem('lolo-splash')}catch(e){}if(location.hash==='#intro'){seen=false;try{history.replaceState(null,'',location.pathname)}catch(e){}}if(RM||PAYQ||DEEP.test(location.pathname)||/^#(wijn|box|bier|maker)-/.test(location.hash))seen=true;if(seen){sp.remove();return}try{sessionStorage.setItem('lolo-splash','1')}catch(e){}
   const v=sp.querySelector('video');let done=false;const go=()=>{if(done)return;done=true;sp.classList.add('gone');setTimeout(()=>sp.remove(),900)};
   sp.addEventListener('click',go);addEventListener('keydown',go,{once:true});
   if(matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)').matches){setTimeout(go,3000)}
