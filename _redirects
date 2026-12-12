@@ -1,2 +1,6 @@
 # ontwikkelbestanden niet online tonen
 /tools/* / 301
+
+# adressen van de oude landingspagina
+/privacy.html /#privacy 301
+/privacy /#privacy 301
