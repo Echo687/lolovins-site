@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Beheer · Lolo Vins</title>
+<link rel="icon" href="/img/Lolo_logo_groen.svg">
+<style>
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/eb-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/eb-garamond-latin-500-normal.woff2) format('woff2')}
+:root{--ink:#163531;--paper:#fdfcf9;--line:#d9d4ca;--muted:#6b665e;--warn:#fff3cd;--ok:#e3efe6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 'EB Garamond',Georgia,serif}
+a{color:var(--ink)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.top img{width:44px;height:auto;display:block}
+.top h1{font-weight:500;font-size:22px;margin:0;flex:1}
+.top a{font-size:15px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px}
+.tabs button{font:inherit;font-size:15px;background:none;border:1px solid var(--line);padding:6px 12px;cursor:pointer;color:var(--ink);min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#msg{margin:0 18px;padding:0}
+#msg:not(:empty){padding:10px 12px;background:var(--warn);margin-bottom:10px}
+main{padding:0 18px 40px;max-width:760px}
+.order{border:1px solid var(--line);padding:14px 16px;margin:0 0 14px;background:#fff}
+.order h2{font-size:20px;font-weight:500;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.badge{font-size:13px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);padding:1px 7px}
+.badge.betaald{background:var(--warn)} .badge.afgerond{background:var(--ok)} .badge.test{border-style:dashed}
+.meta{color:var(--muted);font-size:15px;margin:0 0 8px}
+.order p{margin:6px 0}
+.order ul{margin:6px 0;padding-left:20px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.btn{font:inherit;font-size:16px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:9px 14px;cursor:pointer;min-height:44px}
+.btn.ghost{background:none;color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+label{font-size:15px;color:var(--muted);display:block;margin-top:8px}
+textarea,input,select{font:inherit;font-size:16px;border:1px solid var(--line);padding:8px;background:#fff;color:var(--ink);width:100%;max-width:100%}
+textarea{min-height:64px}
+.ship{display:grid;grid-template-columns:120px 1fr;gap:8px}
+details{margin-top:10px;font-size:15px;color:var(--muted)}
+.empty{color:var(--muted);padding:20px 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="/img/mail-logo.png" alt="Lolo Vins">
+  <h1>Bestellingen</h1>
+  <a href="/cdn-cgi/access/logout">Uitloggen</a>
+</header>
+<nav class="tabs" aria-label="Filter">
+  <button type="button" data-f="todo" aria-pressed="true">Te doen</button>
+  <button type="button" data-f="busy" aria-pressed="false">Klaar of onderweg</button>
+  <button type="button" data-f="done" aria-pressed="false">Afgerond</button>
+  <button type="button" data-f="all" aria-pressed="false">Alles</button>
+</nav>
+<p id="msg" role="status" aria-live="polite"></p>
+<main id="list" aria-live="polite"><p class="empty">Bestellingen laden…</p></main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=c=>'€ '+(Number(c||0)/100).toFixed(2).replace('.',',');
+const dt=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Amsterdam'})};
+const SHIP={pickup:'Ophalen',bike:'Bezorgen in Rotterdam (fiets)',post:'Verzenden'};
+const STATUS={betaald:'Betaald',klaar:'Ligt klaar',onderweg:'Onderweg',verzonden:'Verzonden',afgerond:'Afgerond'};
+const ERR={auth:'Je bent niet (meer) ingelogd. Herlaad de pagina.',forbidden:'Dit account heeft geen toegang tot het beheer.',notready:'Het beheer is nog niet ingesteld in Cloudflare (Access).',nodb:'De database is nog niet gekoppeld in Cloudflare.',mail_notready:'Mail is nog niet ingesteld (Lettermint). Er is niets verstuurd.',mail:'De mail kon niet verstuurd worden. Probeer het zo nog eens.',tracking:'Kies de vervoerder en vul een geldige track & trace-code in.',noemail:'Van deze klant is geen e-mailadres bekend.',notfound:'Deze bestelling bestaat niet (meer).'};
+let orders=[],filter='todo',mailOn=false;
+const msg=t=>{$('#msg').textContent=t||''};
+const visible=o=>filter==='all'||(filter==='todo'&&o.status==='betaald')||(filter==='busy'&&['klaar','onderweg','verzonden'].includes(o.status))||(filter==='done'&&o.status==='afgerond');
+function card(o){
+  const items=(o.items||[]).map(i=>`<li>${esc(i.q)}× ${esc(i.name)} <span class="meta">${eur(i.cents*i.q)}</span></li>`).join('');
+  const hist=(o.history||[]).map(h=>`<div>${esc(dt(h.at))} · ${esc(STATUS[h.status]||h.status)}${h.mail?' · mail verstuurd':''}${h.tracking?` · ${esc((h.carrier||'').toUpperCase())} ${esc(h.tracking)}`:''}${h.note?` · “${esc(h.note)}”`:''}</div>`).join('');
+  const act=o.status==='afgerond'?'':`
+    <label for="n-${esc(o.order)}">Bericht aan de klant (optioneel)</label>
+    <textarea id="n-${esc(o.order)}" data-note maxlength="1000" placeholder="${o.ship==='pickup'?'Bijvoorbeeld: ophalen kan dinsdag na 17:00 op …':'Bijvoorbeeld: ik kom tussen 18:00 en 20:00'}"></textarea>
+    ${o.ship==='post'?`<div class="ship" style="margin-top:8px"><div><label for="c-${esc(o.order)}" class="vh">Vervoerder</label><select id="c-${esc(o.order)}" data-carrier><option value="postnl"${o.carrier==='dpd'?'':' selected'}>PostNL</option><option value="dpd"${o.carrier==='dpd'?' selected':''}>DPD</option></select></div><div><label for="t-${esc(o.order)}" class="vh">Track &amp; trace-code</label><input id="t-${esc(o.order)}" data-track autocomplete="off" spellcheck="false" placeholder="Track & trace-code" value="${esc(o.tracking)}"></div></div>`:''}
+    <div class="row">
+      ${o.ship==='pickup'?'<button class="btn" data-set="klaar">Ligt klaar · mail klant</button>':''}
+      ${o.ship==='bike'?'<button class="btn" data-set="onderweg">Onderweg · mail klant</button>':''}
+      ${o.ship==='post'?'<button class="btn" data-set="verzonden">Verzonden · mail klant</button>':''}
+      <button class="btn ghost" data-set="afgerond">Afgerond (geen mail)</button>
+    </div>`;
+  return `<article class="order" data-o="${esc(o.order)}">
+    <h2>${esc(o.order)} <span class="badge ${esc(o.status)}">${esc(STATUS[o.status]||o.status)}</span>${o.test?'<span class="badge test">test</span>':''}</h2>
+    <p class="meta">${esc(dt(o.paidAt))} · ${eur(o.total)}${o.method?' · '+esc(o.method):''}</p>
+    <p><b>${esc(SHIP[o.ship]||o.ship)}</b></p>
+    <p>${esc(o.name)} · <a href="tel:${esc(String(o.tel).replace(/[^\d+]/g,''))}">${esc(o.tel)}</a> · <a href="mailto:${esc(o.email)}">${esc(o.email)}</a></p>
+    ${o.ship!=='pickup'&&o.address?`<p>${esc(o.address)} <button class="btn ghost" data-copy style="min-height:36px;padding:4px 10px;font-size:15px">Kopieer adres</button></p>`:''}
+    <ul>${items}</ul>
+    <p class="meta">${o.code?'Code '+esc(o.code)+' · ':''}${o.disc?'korting '+eur(o.disc)+' · ':''}bezorging ${o.shipC?eur(o.shipC):'gratis'} · nieuwsbrief ${o.newsletter?'<b>ja</b>':'nee'}</p>
+    ${act}
+    <details><summary>Geschiedenis</summary>${hist}</details>
+  </article>`;
+}
+function render(){
+  for(const b of document.querySelectorAll('.tabs button')){const f=b.dataset.f,n=orders.filter(o=>f==='all'||(f==='todo'&&o.status==='betaald')||(f==='busy'&&['klaar','onderweg','verzonden'].includes(o.status))||(f==='done'&&o.status==='afgerond')).length;b.textContent=b.textContent.replace(/ \(\d+\)$/,'')+` (${n})`;b.setAttribute('aria-pressed',String(f===filter))}
+  const v=orders.filter(visible);
+  $('#list').innerHTML=v.length?v.map(card).join(''):'<p class="empty">Geen bestellingen in deze lijst.</p>';
+}
+async function load(){
+  try{
+    const r=await fetch('/api/beheer/orders',{cache:'no-store',credentials:'same-origin'});const j=await r.json().catch(()=>null);
+    if(!j||!j.ok){msg(ERR[j&&j.error]||'De bestellingen konden niet geladen worden.');$('#list').innerHTML='';return}
+    orders=j.orders;mailOn=j.mail;msg(mailOn?'':ERR.mail_notready.replace(' Er is niets verstuurd.',' Statusmails kunnen nog niet verstuurd worden.'));render();
+  }catch(e){msg('Geen verbinding. Probeer het opnieuw.')}
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;render()});
+const armed=new WeakMap();
+$('#list').addEventListener('click',async e=>{
+  const art=e.target.closest('.order');if(!art)return;const o=orders.find(x=>x.order===art.dataset.o);if(!o)return;
+  if(e.target.closest('[data-copy]')){const a=String(o.address).split(', ');const txt=(a.length>2?a:[o.name,...a]).join('\n');try{await navigator.clipboard.writeText(txt);msg('Adres gekopieerd.')}catch(err){msg('Kopiëren lukte niet: '+txt.replace(/\n/g,', '))}return}
+  const b=e.target.closest('[data-set]');if(!b)return;
+  if(!armed.get(b)){armed.set(b,b.textContent);b.textContent='Zeker weten? Klik nog eens';setTimeout(()=>{if(armed.get(b)){b.textContent=armed.get(b);armed.delete(b)}},4000);return}
+  const label=armed.get(b);armed.delete(b);
+  const body={order:o.order,status:b.dataset.set,note:(art.querySelector('[data-note]')||{}).value||''};
+  if(body.status==='verzonden'){body.carrier=art.querySelector('[data-carrier]').value;body.tracking=art.querySelector('[data-track]').value}
+  art.querySelectorAll('button').forEach(x=>x.disabled=true);b.textContent='Bezig…';
+  try{
+    const r=await fetch('/api/beheer/status',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(body)});const j=await r.json().catch(()=>null);
+    if(j&&j.ok){orders=orders.map(x=>x.order===o.order?j.order:x);msg(`${o.order}: ${STATUS[j.order.status]}${body.status==='afgerond'?'':', mail verstuurd'}.`);render();return}
+    msg(ERR[j&&j.error]||'Dat lukte niet. Probeer het opnieuw.');
+  }catch(err){msg('Geen verbinding. Probeer het opnieuw.')}
+  art.querySelectorAll('button').forEach(x=>x.disabled=false);b.textContent=label;
+});
+load();
+})();
+</script>
+</body>
+</html>

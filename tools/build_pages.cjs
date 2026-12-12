@@ -218,7 +218,7 @@ Lolo Vins is a natural wine importer from Rotterdam, founded in 2022, bringing w
     const prods = {};
     for (const p of S.prods) if (p.price != null && isFinite(p.price) && p.price > 0) prods[p.id] = { name: p.name + (p.box ? '' : ' · ' + p.maker), box: p.box, cents: c(p.price) };
     const codes = {};
-    for (const [k, v] of Object.entries(S.codes)) codes[k] = { pct: v.pct || 0, eurCents: v.eur ? c(v.eur) : 0, bottlesOnly: !!v.bottlesOnly };
+    for (const [k, v] of Object.entries(S.codes)) codes[k] = { pct: v.pct || 0, eurCents: v.eur ? c(v.eur) : 0, bottlesOnly: !!v.bottlesOnly, once: !!v.once };
     const ship = Object.fromEntries(Object.entries(S.ship).map(([k, v]) => [k, c(v)]));
     const out = `// GEMAAKT DOOR tools/build_pages.cjs uit index.html — niet met de hand aanpassen.\n`
       + `// De betaalserver rekent hiermee prijzen, korting en verzendkosten na; wat de browser stuurt, telt niet.\n`

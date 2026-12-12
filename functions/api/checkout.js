@@ -3,6 +3,7 @@
 // bedragen uit de browser worden alleen vergeleken, nooit gebruikt.
 import { PRODUCTS, SHIP_CENTS, FREE_FROM_CENTS, CODES } from './_catalog.js';
 import { mollieKey, isTestKey, json, fail, mollie, money, round } from './_mollie.js';
+import { hasDb, codeUsed } from './_db.js';
 
 const MAX_BODY = 8000, MAX_LINES = 30, MAX_QTY = 48, VAT = 21;
 const SHIP_TXT = { bike: 'Bezorgen in Rotterdam (fiets)', post: 'Verzenden in Nederland' };
@@ -83,6 +84,7 @@ export async function onRequestPost({ request, env }) {
     if (!k) return fail('code');
     const base = k.bottlesOnly ? lines.filter(l => !l.p.box).reduce((a, l) => a + l.p.cents * l.q, 0) : subtotal;
     if (!base) return fail('code_onlybottles');
+    if (k.once && hasDb(env) && await codeUsed(env, code, cu.email)) return fail('code_used');
     // WELKOM10: "één keer per klant" kan pas gecontroleerd worden als er een bestellingenopslag is
     disc = Math.min(base, k.pct ? Math.round(base * k.pct / 100) : k.eurCents);
   }

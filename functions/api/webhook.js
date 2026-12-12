@@ -5,6 +5,7 @@
 // Lettermint krijgt bovendien per mail een vaste Idempotency-Key.
 import { mollieKey, mollie } from './_mollie.js';
 import { mailReady, sendMail, orderFrom, customerMail, shopMail } from './_mail.js';
+import { hasDb, saveOrder } from './_db.js';
 
 const say = (txt, status = 200) => new Response(txt, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
 
@@ -23,6 +24,10 @@ export async function onRequestPost({ request, env }) {
   // mail nog niet ingesteld: 503, dan probeert Mollie het later opnieuw (tot ongeveer een dag)
   if (!mailReady(env)) { console.error('webhook: LETTERMINT_TOKEN ontbreekt'); return say('mail not ready', 503); }
   const o = orderFrom(p);
+  // bestelling vastleggen voor de beheerpagina (eerst, zodat een mislukte opslag opnieuw geprobeerd wordt vóór er gemaild is)
+  if (hasDb(env)) {
+    try { await saveOrder(env, o); } catch (e) { console.error('webhook: save failed', e && e.message); return say('retry', 502); }
+  }
   const origin = new URL(request.url).origin;
   const mails = [shopMail(o, env)];
   if (o.email) mails.unshift(customerMail(o, origin));

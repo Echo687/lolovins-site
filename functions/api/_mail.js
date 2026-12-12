@@ -170,3 +170,61 @@ export function shopMail(o, env) {
   ].join('\n');
   return { to: env.SHOP_EMAIL || SHOP.email, replyTo: o.email || SHOP.email, subject, html, text, key: `${o.id}-shop`, tag: 'bestelmelding' };
 }
+
+// ---------- statusmails vanuit de beheerpagina ----------
+const S = {
+  nl: {
+    klaar: { subject: o => `Je bestelling ligt klaar (${o})`, lead: o => `Je bestelling ${o} ligt klaar om op te halen in Rotterdam.`, how: 'Ophalen gaat op afspraak. Beantwoord deze mail als we nog geen moment hebben afgesproken.', age: 'Neem je ID mee: bij het ophalen controleer ik je leeftijd.' },
+    onderweg: { subject: o => `Je bestelling komt eraan (${o})`, lead: o => `Je bestelling ${o} is onderweg: ik breng hem zelf langs.`, how: '', age: 'Houd je ID bij de hand: bij de bezorging controleer ik je leeftijd.' },
+    verzonden: { subject: o => `Je bestelling is verzonden (${o})`, lead: (o, c) => `Je bestelling ${o} is onderweg met ${c}.`, how: '', age: 'De bezorger controleert je leeftijd aan de deur. Afleveren bij de buren kan daarom niet.' },
+    track: 'Volg je pakket', code: 'Track & trace-code', note: 'Bericht van Laurens', items: 'In je bestelling', address: 'Bezorgadres',
+    questions: 'Vragen? Beantwoord gewoon deze mail.',
+  },
+  en: {
+    klaar: { subject: o => `Your order is ready (${o})`, lead: o => `Your order ${o} is ready for pick-up in Rotterdam.`, how: 'Pick-up is by appointment. Just reply to this email if we haven\'t agreed on a time yet.', age: 'Please bring your ID: I check your age at pick-up.' },
+    onderweg: { subject: o => `Your order is on its way (${o})`, lead: o => `Your order ${o} is on its way: I'm bringing it round myself.`, how: '', age: 'Please have your ID ready: I check your age on delivery.' },
+    verzonden: { subject: o => `Your order has shipped (${o})`, lead: (o, c) => `Your order ${o} is on its way with ${c}.`, how: '', age: 'The courier checks your age at the door, so the parcel cannot be left with neighbours.' },
+    track: 'Track your parcel', code: 'Tracking code', note: 'A note from Laurens', items: 'In your order', address: 'Delivery address',
+    questions: 'Questions? Just reply to this email.',
+  },
+};
+export const CARRIERS = { postnl: 'PostNL', dpd: 'DPD' };
+export function trackUrl(carrier, code, postcode, lang) {
+  const c = encodeURIComponent(code);
+  if (carrier === 'postnl') return `https://postnl.nl/tracktrace/?B=${c}&P=${encodeURIComponent(postcode || '')}&D=NL&T=C&L=${lang === 'en' ? 'EN' : 'NL'}`;
+  if (carrier === 'dpd') return `https://www.dpdgroup.com/nl/mydpd/my-parcels/search?lang=${lang === 'en' ? 'en' : 'nl'}&parcelNumber=${c}`;
+  return '';
+}
+const shortHash = s => { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) | 0; return (h >>> 0).toString(36); };
+
+export function statusMail(o, status, { carrier = '', tracking = '', note = '' } = {}, origin) {
+  const t = S[o.lang === 'en' ? 'en' : 'nl'], k = t[status], tn = T[o.lang === 'en' ? 'en' : 'nl'];
+  const cname = CARRIERS[carrier] || carrier;
+  const url = status === 'verzonden' ? trackUrl(carrier, tracking, o.postcode, o.lang) : '';
+  const items = o.items.map(i => `${i.q}× ${i.name}`);
+  const html = wrap(
+    (o.test ? `<p style="background:#fff3cd;padding:8px 12px;">${esc(tn.test)}</p>` : '')
+    + `<p>${esc(tn.hi(o.first))}</p><p>${esc(k.lead(o.order, cname))}</p>`
+    + (url ? `<p style="margin:22px 0;"><a href="${esc(url)}" style="display:inline-block;background:#163531;color:#fdfcf9;text-decoration:none;padding:12px 22px;letter-spacing:.06em;">${esc(t.track)}</a></p><p style="font-size:14px;">${esc(t.code)}: ${esc(tracking)}</p>` : '')
+    + (note ? `<p style="border-left:3px solid #d9d4ca;padding-left:12px;"><b>${esc(t.note)}:</b><br>${esc(note).replace(/\n/g, '<br>')}</p>` : '')
+    + (k.how ? `<p>${esc(k.how)}</p>` : '')
+    + `<p>${esc(k.age)}</p>`
+    + (status !== 'klaar' && o.address ? `<p><b>${esc(t.address)}:</b> ${esc(o.address)}</p>` : '')
+    + `<p><b>${esc(t.items)}:</b><br>${items.map(esc).join('<br>')}</p>`
+    + `<p>${esc(t.questions)}</p>`
+    + `<p style="margin-top:24px;">${esc(tn.bye)}<br>Laurens van der Linden<br>${esc(SHOP.name)}</p>`
+    + footer(),
+    origin
+  );
+  const text = [
+    ...(o.test ? [tn.test, ''] : []), tn.hi(o.first), '', k.lead(o.order, cname),
+    ...(url ? ['', `${t.track}: ${url}`, `${t.code}: ${tracking}`] : []),
+    ...(note ? ['', `${t.note}:`, note] : []),
+    ...(k.how ? ['', k.how] : []), '', k.age,
+    ...(status !== 'klaar' && o.address ? ['', `${t.address}: ${o.address}`] : []),
+    '', `${t.items}:`, ...items, '', t.questions, '', tn.bye, 'Laurens van der Linden', SHOP.name, '',
+    `${SHOP.name} · ${SHOP.street}, ${SHOP.postal} ${SHOP.city} · KvK ${SHOP.kvk} · btw ${SHOP.vat} · ${SHOP.email}`,
+  ].join('\n');
+  return { to: o.email, replyTo: SHOP.email, subject: (o.test ? '[TEST] ' : '') + k.subject(o.order), html, text,
+    key: `${o.order}-${status}-${tracking || ''}-${shortHash(note)}`, tag: 'status-' + status };
+}

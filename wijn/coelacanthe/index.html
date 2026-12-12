@@ -890,7 +890,7 @@ nl:{
   free:'gratis', agecheck:'Leeftijdscheck',
   agetxt:'Ik mag alleen alcohol verkopen aan mensen van 18 jaar en ouder. Je leeftijd wordt <b>opnieuw gecontroleerd bij bezorging of ophalen</b> — houd je ID bij de hand.',
   dob:'Geboortedatum', ageconf:'Ik bevestig dat ik 18 jaar of ouder ben en wettelijk alcohol mag kopen.', agenote:'De leeftijd van degene die de bestelling ontvangt, wordt bij aflevering gecontroleerd.', termsconf:'Ik ga akkoord met de <a href="#terms">algemene voorwaarden</a> en het <a href="#privacy">privacybeleid</a>.', e_terms:'Ga akkoord met de algemene voorwaarden.',
-  shipping:'Bezorging', total:'Totaal (incl. btw)', pay:'Bestel en betaal', secure:'Veilig betalen via Mollie: iDEAL, creditcard, Apple Pay, Google Pay, PayPal, Bancontact of Pay by Bank', back:'Terug naar mandje', havecode:'Heb je een kortingscode?', code:'Kortingscode', apply:'Toepassen', discount:'Korting', code_ok:'Code toegepast.', code_bottles:'Code toegepast op de losse flessen.', code_onlybottles:'Deze code geldt alleen voor losse flessen, niet voor boxen.', code_bad:'Deze code is niet geldig.', backshop:'Winkel', editcart:'Mandje aanpassen', backhome:'Verder kijken',
+  shipping:'Bezorging', total:'Totaal (incl. btw)', pay:'Bestel en betaal', secure:'Veilig betalen via Mollie: iDEAL, creditcard, Apple Pay, Google Pay, PayPal, Bancontact of Pay by Bank', back:'Terug naar mandje', havecode:'Heb je een kortingscode?', code:'Kortingscode', apply:'Toepassen', discount:'Korting', code_ok:'Code toegepast.', code_bottles:'Code toegepast op de losse flessen.', code_onlybottles:'Deze code geldt alleen voor losse flessen, niet voor boxen.', code_used:'Deze welkomstcode is al eens gebruikt met dit e-mailadres.', code_bad:'Deze code is niet geldig.', backshop:'Winkel', editcart:'Mandje aanpassen', backhome:'Verder kijken',
   e_name:'Vul je naam, telefoonnummer en een geldig e-mailadres in.', e_addr:'Vul je adres volledig in.', e_dob:'Vul je geboortedatum in.', e_minor:'Sorry — ik verkoop alleen alcohol aan mensen van 18 jaar en ouder.', e_conf:'Bevestig dat je 18 jaar of ouder bent.',
   thanks:'Bedankt', paying:'Even geduld…', pay_h:'Je betaling', pay_h_no:'Niet betaald', pay_wait:'Ik controleer je betaling…',
   pay_ok:(o,a)=>`Je betaling van <b>${a}</b> is gelukt. Je bestelnummer is <b>${o}</b>. Je hoort van me zodra je bestelling onderweg is of klaarstaat.`,
@@ -967,7 +967,7 @@ en:{
   free:'free', agecheck:'Age check',
   agetxt:'I may only sell alcohol to people aged 18 and over. Your age will be checked <b>again at delivery or pick-up</b> — have your ID ready.',
   dob:'Date of birth', ageconf:'I confirm I am 18 years or older and legally allowed to purchase alcohol.', agenote:'The age of the person receiving this order will be verified upon delivery.', termsconf:'I agree to the <a href="#terms">terms and conditions</a> and the <a href="#privacy">privacy policy</a>.', e_terms:'Please agree to the terms and conditions.',
-  shipping:'Delivery', total:'Total (incl. VAT)', pay:'Order and pay', secure:'Secure payment via Mollie: iDEAL, credit card, Apple Pay, Google Pay, PayPal, Bancontact or Pay by Bank', back:'Back to cart', havecode:'Have a discount code?', code:'Discount code', apply:'Apply', discount:'Discount', code_ok:'Code applied.', code_bottles:'Code applied to the single bottles.', code_onlybottles:'This code only applies to single bottles, not to boxes.', code_bad:'This code isn\'t valid.', backshop:'Shop', editcart:'Edit cart', backhome:'Keep browsing',
+  shipping:'Delivery', total:'Total (incl. VAT)', pay:'Order and pay', secure:'Secure payment via Mollie: iDEAL, credit card, Apple Pay, Google Pay, PayPal, Bancontact or Pay by Bank', back:'Back to cart', havecode:'Have a discount code?', code:'Discount code', apply:'Apply', discount:'Discount', code_ok:'Code applied.', code_bottles:'Code applied to the single bottles.', code_onlybottles:'This code only applies to single bottles, not to boxes.', code_used:'This welcome code has already been used with this email address.', code_bad:'This code isn\'t valid.', backshop:'Shop', editcart:'Edit cart', backhome:'Keep browsing',
   e_name:'Please fill in your name, phone and a valid email.', e_addr:'Please fill in your full address.', e_dob:'Please fill in your date of birth.', e_minor:'Sorry — I can only sell alcohol to people aged 18 and over.', e_conf:'Please confirm you are 18 or older.',
   thanks:'Thank you', paying:'One moment…', pay_h:'Your payment', pay_h_no:'Not paid', pay_wait:'Checking your payment…',
   pay_ok:(o,a)=>`Your payment of <b>${a}</b> went through. Your order number is <b>${o}</b>. You'll hear from me as soon as your order is on its way or ready.`,
@@ -1444,7 +1444,7 @@ $('#dBody').addEventListener('click',e=>{
 
 /* ---------- checkout ---------- */
 // PLACEHOLDER codes — on the live site these are checked on the server, never in the page
-const CODES={'LOLO687':{pct:15} /* Echo staff */,'WELKOM10':{pct:10,bottlesOnly:true} /* first order, via the newsletter; single bottles only, not boxes; once per customer is checked on the server */};let disc=null;
+const CODES={'LOLO687':{pct:15} /* Echo staff */,'WELKOM10':{pct:10,bottlesOnly:true,once:true} /* first order, via the newsletter; single bottles only, not boxes; once per customer is checked on the server */};let disc=null;
 const discBase=c=>c.bottlesOnly?lines().filter(l=>l.p.type!=='Box').reduce((a,l)=>a+l.p.price*l.q,0):subtotal(); const discAmt=()=>{const c=disc&&CODES[disc];if(!c)return 0;const b=discBase(c);return Math.min(b,c.pct?Math.round(b*c.pct)/100:c.eur)};
 // terug van Mollie: status bij de server opvragen (die vraagt het aan Mollie), nooit uit de URL afleiden
 let payRun=0;
@@ -1544,7 +1544,7 @@ function renderCheckout(){
     let r=null;try{const x=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});r=x.status===404?{error:'notready'}:await x.json()}catch(e){}
     if(r&&r.ok&&r.url){try{sessionStorage.setItem('lolo-pay',r.id)}catch(e){}location.href=r.url;return}
     btn.disabled=false;btn.textContent=t('pay');
-    const k=r&&r.error;err.innerHTML=t({notready:'e_notready',total:'e_total',code:'code_bad',code_onlybottles:'code_onlybottles',name:'e_name',addr:'e_addr',adult:'e_conf'}[k]||'e_pay');
+    const k=r&&r.error;err.innerHTML=t({notready:'e_notready',total:'e_total',code:'code_bad',code_onlybottles:'code_onlybottles',code_used:'code_used',name:'e_name',addr:'e_addr',adult:'e_conf'}[k]||'e_pay');
   };
 }
 
