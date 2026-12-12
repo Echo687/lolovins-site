@@ -19,6 +19,9 @@ export async function sendMail(env, m) {
   return { ok: r.ok, status: r.status };
 }
 
+const METHOD = { ideal: 'iDEAL', creditcard: 'creditcard', applepay: 'Apple Pay', googlepay: 'Google Pay', paypal: 'PayPal', bancontact: 'Bancontact', paybybank: 'Pay by Bank' };
+const methodName = m => METHOD[m] || m || '';
+const dateOf = (iso, lang) => { const d = new Date(iso); return isNaN(d) ? '' : new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Amsterdam' }).format(d); };
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const eur = c => '€ ' + (c / 100).toFixed(2).replace('.', ',');
 
@@ -27,7 +30,7 @@ const T = {
     subject: o => `Je bestelling bij Lolo Vins (${o})`,
     hi: n => `Hoi ${n},`,
     thanks: a => `Dank je wel voor je bestelling. Je betaling van ${a} is binnen.`,
-    order: 'Bestelnummer', subtotal: 'Subtotaal', discount: c => `Korting (${c})`, shipping: 'Bezorging', free: 'gratis',
+    order: 'Bestelnummer', date: 'Besteld op', paidWith: 'Betaald met', subtotal: 'Subtotaal', discount: c => `Korting (${c})`, shipping: 'Bezorging', free: 'gratis',
     total: 'Totaal (incl. btw)', vat: 'waarvan 21% btw',
     ship: {
       pickup: 'Ophalen in Rotterdam, op afspraak. Ik neem contact met je op om een moment af te spreken.',
@@ -44,7 +47,7 @@ const T = {
     subject: o => `Your Lolo Vins order (${o})`,
     hi: n => `Hi ${n},`,
     thanks: a => `Thank you for your order. Your payment of ${a} has come through.`,
-    order: 'Order number', subtotal: 'Subtotal', discount: c => `Discount (${c})`, shipping: 'Delivery', free: 'free',
+    order: 'Order number', date: 'Order date', paidWith: 'Paid with', subtotal: 'Subtotal', discount: c => `Discount (${c})`, shipping: 'Delivery', free: 'free',
     total: 'Total (incl. VAT)', vat: 'of which 21% VAT',
     ship: {
       pickup: 'Pick-up in Rotterdam, by appointment. I will get in touch to arrange a time.',
@@ -82,7 +85,7 @@ export function orderFrom(p) {
     return { id, q: Number(q) || 0, name: pr ? pr.name : id, cents: pr ? pr.cents : 0 };
   });
   return {
-    id: p.id, test: p.mode === 'test', method: p.method || '', paidAt: p.paidAt || '',
+    id: p.id, test: p.mode === 'test', method: p.method || '', paidAt: p.paidAt || p.createdAt || '',
     order: String(m.order || ''), lang: m.taal === 'en' ? 'en' : 'nl', ship: m.bezorging || 'pickup', code: m.code || '',
     newsletter: m.nieuwsbrief === 'ja', email: m.email || '', name: m.naam || '', first: m.voornaam || m.naam || '', tel: m.tel || m.telefoon || '', address: m.adres || '',
     items, subtotal: subtotal || 0, disc: disc || 0, shipC: ship || 0, total: Number.isFinite(total) ? total : Math.round(Number(p.amount && p.amount.value) * 100),
@@ -90,7 +93,7 @@ export function orderFrom(p) {
 }
 
 const row = (a, b, strong) => `<tr><td style="padding:6px 0;${strong ? 'font-weight:bold;' : ''}">${a}</td><td style="padding:6px 0;text-align:right;white-space:nowrap;${strong ? 'font-weight:bold;' : ''}">${b}</td></tr>`;
-const wrap = inner => `<!doctype html><html><body style="margin:0;background:#fdfcf9;"><div style="max-width:560px;margin:0 auto;padding:28px 20px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.55;color:#163531;">${inner}</div></body></html>`;
+const wrap = (inner, origin) => `<!doctype html><html><body style="margin:0;background:#fdfcf9;"><div style="max-width:560px;margin:0 auto;padding:28px 20px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.55;color:#163531;">${origin ? `<p style="text-align:center;margin:0 0 24px;"><img src="${esc(origin)}/img/mail-logo.png" width="96" height="82" alt="Lolo Vins" style="display:inline-block;border:0;"></p>` : ''}${inner}</div></body></html>`;
 const footer = () => `<p style="margin-top:28px;font-size:13px;color:#6b665e;">${esc(SHOP.name)} · ${esc(SHOP.street)}, ${esc(SHOP.postal)} ${esc(SHOP.city)} · KvK ${esc(SHOP.kvk)} · btw ${esc(SHOP.vat)} · <a href="mailto:${esc(SHOP.email)}" style="color:#163531;">${esc(SHOP.email)}</a></p>`;
 
 function amounts(o, t) {
@@ -113,7 +116,7 @@ export function customerMail(o, origin) {
   const html = wrap(
     (o.test ? `<p style="background:#fff3cd;padding:8px 12px;">${esc(t.test)}</p>` : '')
     + `<p>${esc(t.hi(o.first))}</p><p>${esc(t.thanks(eur(o.total)))}</p>`
-    + `<p><b>${esc(t.order)}:</b> ${esc(o.order)}</p>`
+    + `<p><b>${esc(t.order)}:</b> ${esc(o.order)}${o.paidAt ? `<br><b>${esc(t.date)}:</b> ${esc(dateOf(o.paidAt, o.lang))}` : ''}${o.method ? `<br><b>${esc(t.paidWith)}:</b> ${esc(methodName(o.method))}` : ''}</p>`
     + `<table style="width:100%;border-collapse:collapse;border-top:1px solid #d9d4ca;border-bottom:1px solid #d9d4ca;margin:16px 0;">${lines.map(l => row(esc(l[0]), esc(l[1]))).join('')}</table>`
     + `<table style="width:100%;border-collapse:collapse;">${sums.map(s => row(esc(s[0]), esc(s[1]), s[2])).join('')}</table>`
     + `<p style="margin-top:20px;"><b>${esc(t.shipping)}:</b> ${esc(shipTxt)}</p>`
@@ -123,11 +126,12 @@ export function customerMail(o, origin) {
     + `<p>${esc(t.links)}: <a href="${esc(origin)}/#terms" style="color:#163531;">${esc(origin)}/#terms</a> · <a href="${esc(origin)}/#privacy" style="color:#163531;">${esc(origin)}/#privacy</a></p>`
     + `<p style="margin-top:24px;">${esc(t.bye)}<br>Laurens van der Linden<br>${esc(SHOP.name)}</p>`
     + footer()
-    + `<div style="margin-top:28px;padding:14px;border:1px solid #d9d4ca;font-size:13px;">${modelForm().map(l => `<p style="margin:4px 0;">${esc(l)}</p>`).join('')}</div>`
+    + `<div style="margin-top:28px;padding:14px;border:1px solid #d9d4ca;font-size:13px;">${modelForm().map(l => `<p style="margin:4px 0;">${esc(l)}</p>`).join('')}</div>`,
+    origin
   );
   const text = [
     ...(o.test ? [t.test, ''] : []),
-    t.hi(o.first), '', t.thanks(eur(o.total)), '', `${t.order}: ${o.order}`, '',
+    t.hi(o.first), '', t.thanks(eur(o.total)), '', `${t.order}: ${o.order}`, ...(o.paidAt ? [`${t.date}: ${dateOf(o.paidAt, o.lang)}`] : []), ...(o.method ? [`${t.paidWith}: ${methodName(o.method)}`] : []), '',
     ...lines.map(l => `${l[0]}  ${l[1]}`), '',
     ...sums.map(s => `${s[0]}: ${s[1]}`), '',
     `${t.shipping}: ${shipTxt}`,
@@ -147,7 +151,7 @@ export function shopMail(o, env) {
     ['Klant', o.name], ['E-mail', o.email], ['Telefoon', o.tel],
     ['Bezorging', SHIP_NL[o.ship] || o.ship], ...(o.ship !== 'pickup' ? [['Adres', o.address]] : []),
     ['Kortingscode', o.code || '—'], ['Nieuwsbrief', o.newsletter ? 'ja, graag aanmelden' : 'nee'],
-    ['Taal', o.lang === 'en' ? 'Engels' : 'Nederlands'], ['Mollie', `${o.id}${o.method ? ' · ' + o.method : ''}`],
+    ['Taal', o.lang === 'en' ? 'Engels' : 'Nederlands'], ['Betaald met', methodName(o.method) || '—'], ['Mollie', o.id],
   ];
   const lines = o.items.map(i => [`${i.q}× ${i.name}`, eur(i.cents * i.q)]);
   const sums = amounts(o, t);
