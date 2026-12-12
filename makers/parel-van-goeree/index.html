@@ -1357,7 +1357,7 @@ function renderCheckout(){
       </div>
     </fieldset>
     <div class="promo"><button type="button" class="ptog" id="ptog">${t('havecode')}</button>
-      <div class="prow" id="prow" hidden><input type="text" id="pcode" placeholder="${t('code')}" autocomplete="off" autocapitalize="characters"><button type="button" class="btn ghost" id="papply">${t('apply')}</button></div>
+      <div class="prow" id="prow" hidden><input type="text" id="korting" placeholder="${t('code')}" autocomplete="off" autocapitalize="characters"><button type="button" class="btn ghost" id="papply">${t('apply')}</button></div>
       <p class="small pmsg" id="pmsg" role="status"></p></div>
     <div class="sum" style="padding:0">
       <div class="r"><span>${t('subtotal')}</span><span>${eur(subtotal())}</span></div>
@@ -1377,11 +1377,11 @@ function renderCheckout(){
   </form>`;
   const f=$('#co');
   const upd=()=>{const c=shipCost(ship),dv=discAmt();$('#shipP').textContent=c?eur(c):t('free');$('#discR').hidden=!dv;if(dv){$('#discL').textContent=t('discount')+' ('+disc+')';$('#discV').textContent='− '+eur(dv)}$('#tot').textContent=eur(subtotal()-dv+c)};upd();
-  if(disc){$('#prow').hidden=false;$('#pcode').value=disc;$('#ptog').hidden=true}
-  $('#ptog').onclick=()=>{$('#prow').hidden=false;$('#ptog').hidden=true;$('#pcode').focus()};
-  const applyCode=()=>{const c=$('#pcode').value.trim().toUpperCase();if(!c){disc=null;$('#pmsg').textContent='';return upd()}
+  if(disc){$('#prow').hidden=false;$('#korting').value=disc;$('#ptog').hidden=true}
+  $('#ptog').onclick=()=>{$('#prow').hidden=false;$('#ptog').hidden=true;$('#korting').focus()};
+  const applyCode=()=>{const c=$('#korting').value.trim().toUpperCase();if(!c){disc=null;$('#pmsg').textContent='';return upd()}
     if(CODES[c]&&CODES[c].bottlesOnly&&!discBase(CODES[c])){disc=null;$('#pmsg').textContent=t('code_onlybottles');$('#pmsg').className='small pmsg bad'}else if(CODES[c]){disc=c;$('#pmsg').textContent=t(CODES[c].bottlesOnly&&discBase(CODES[c])<subtotal()?'code_bottles':'code_ok');$('#pmsg').className='small pmsg ok'}else{disc=null;$('#pmsg').textContent=t('code_bad');$('#pmsg').className='small pmsg bad'}upd()};
-  $('#papply').onclick=applyCode;$('#pcode').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();applyCode()}};
+  $('#papply').onclick=applyCode;$('#korting').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();applyCode()}};
   f.querySelectorAll('input[name=ship]').forEach(r=>r.onchange=()=>{ship=r.value;f.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',o.querySelector('input').checked));$('#addrWrap').hidden=ship==='pickup';upd()});
   $('#otherCk').onchange=e=>{$('#addr').hidden=!e.target.checked};
   const pc=pre=>{const z=f.elements[pre+'zip'],n=f.elements[pre+'no'],st=f.elements[pre+'street'],c=f.elements[pre+'city'];let tm;
@@ -1450,7 +1450,9 @@ function route(){
   curV=v;vt(v);
   if(pd&&!soon)openPdp(pd.id);else if($('#pdp').classList.contains('on'))close();
 }
-addEventListener('hashchange',route);addEventListener('popstate',route);
+addEventListener('hashchange',route);
+// terug met de knop 'Vorige pagina' van Mollie: de browser toont de bewaarde pagina, dus de betaalknop weer bruikbaar maken
+addEventListener('pageshow',e=>{if(!e.persisted)return;const b=document.querySelector('#co button[type=submit]');if(b&&b.disabled){b.disabled=false;b.textContent=t('pay')}});addEventListener('popstate',route);
 // menu links: navigate in script so the menu always closes and the page always renders
 const go=h=>{try{if(location.hash!==h)history.pushState(null,'',h)}catch(e){location.hash=h} route()};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(!a)return;const m=a.getAttribute('href').match(DEEP);if(!m)return;if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey){e.stopPropagation();return}e.preventDefault();if(a.dataset.id)return;if(m[1]==='makers')go('#maker-'+m[2]);else{const p=P.find(x=>pseg(x)===m[1]&&PSL[x.id]===m[2]);if(p)openPdp(p.id)}},true);
