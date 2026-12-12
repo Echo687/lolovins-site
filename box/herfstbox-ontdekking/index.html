@@ -896,7 +896,7 @@ nl:{
   e_name:'Vul je naam, telefoonnummer en een geldig e-mailadres in.', e_addr:'Vul je adres volledig in.', e_dob:'Vul je geboortedatum in.', e_minor:'Sorry — ik verkoop alleen alcohol aan mensen van 18 jaar en ouder.', e_conf:'Bevestig dat je 18 jaar of ouder bent.',
   thanks:'Bedankt', paying:'Even geduld…', pay_h:'Je betaling', pay_h_no:'Niet betaald', pay_wait:'Ik controleer je betaling…',
   pay_ok:(o,a)=>`Je betaling van <b>${a}</b> is gelukt. Je bestelnummer is <b>${o}</b>. Je hoort van me zodra je bestelling onderweg is of klaarstaat.`,
-  pay_open:'Je betaling wordt nog verwerkt. Dit duurt soms even.', pay_late:'Je betaling is nog niet bevestigd. Ververs deze pagina over een minuut, of mail <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.',
+  pay_open:'Je betaling is nog niet afgerond. Heb je net betaald? Dan verschijnt de bevestiging hier vanzelf. Zo niet, dan staat je mandje nog klaar.', pay_late:'Je betaling is nog niet bevestigd. Ververs deze pagina over een minuut, of mail <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.',
   pay_cancel:'Je hebt de betaling afgebroken. Er is niets afgeschreven en je mandje staat nog klaar.', pay_fail:'De betaling is niet gelukt. Er is niets afgeschreven en je mandje staat nog klaar.',
   pay_expired:'De betaling is verlopen. Er is niets afgeschreven en je mandje staat nog klaar.', pay_err:'Ik kan je betaling nu niet controleren. Ververs deze pagina, of mail <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.',
   pay_retry:'Opnieuw afrekenen', pay_test:'(Testbetaling: er is niets afgeschreven.)',
@@ -973,7 +973,7 @@ en:{
   e_name:'Please fill in your name, phone and a valid email.', e_addr:'Please fill in your full address.', e_dob:'Please fill in your date of birth.', e_minor:'Sorry — I can only sell alcohol to people aged 18 and over.', e_conf:'Please confirm you are 18 or older.',
   thanks:'Thank you', paying:'One moment…', pay_h:'Your payment', pay_h_no:'Not paid', pay_wait:'Checking your payment…',
   pay_ok:(o,a)=>`Your payment of <b>${a}</b> went through. Your order number is <b>${o}</b>. You'll hear from me as soon as your order is on its way or ready.`,
-  pay_open:'Your payment is still being processed. This can take a moment.', pay_late:'Your payment isn\'t confirmed yet. Refresh this page in a minute, or email <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.',
+  pay_open:'Your payment isn\'t completed yet. Just paid? The confirmation will appear here by itself. If not, your cart is still here.', pay_late:'Your payment isn\'t confirmed yet. Refresh this page in a minute, or email <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.',
   pay_cancel:'You cancelled the payment. Nothing was charged and your cart is still here.', pay_fail:'The payment didn\'t go through. Nothing was charged and your cart is still here.',
   pay_expired:'The payment expired. Nothing was charged and your cart is still here.', pay_err:'I can\'t check your payment right now. Refresh this page, or email <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.',
   pay_retry:'Check out again', pay_test:'(Test payment: nothing was charged.)',
@@ -1449,16 +1449,17 @@ $('#dBody').addEventListener('click',e=>{
 const CODES={'LOLO687':{pct:15} /* Echo staff */,'WELKOM10':{pct:10,bottlesOnly:true} /* first order, via the newsletter; single bottles only, not boxes; once per customer is checked on the server */};let disc=null;
 const discBase=c=>c.bottlesOnly?lines().filter(l=>l.p.type!=='Box').reduce((a,l)=>a+l.p.price*l.q,0):subtotal(); const discAmt=()=>{const c=disc&&CODES[disc];if(!c)return 0;const b=discBase(c);return Math.min(b,c.pct?Math.round(b*c.pct)/100:c.eur)};
 // terug van Mollie: status bij de server opvragen (die vraagt het aan Mollie), nooit uit de URL afleiden
+let payRun=0;
 function renderPay(){
-  coDone=true;const id=payId;payId=null;let n=0;
-  const box=(h,body,retry)=>{$('#coBody').innerHTML=`<div class="done" style="padding:20px" role="status"><h2>${h}</h2>${body}${retry?`<button type="button" class="btn" id="payRetry" style="margin-top:22px">${t('pay_retry')}</button>`:''}<a class="btn ghost" href="#shop" style="margin-top:22px">${t('backhome')}</a></div>`;const b=$('#payRetry');if(b)b.onclick=()=>{coDone=false;renderCheckout()}};
+  coDone=true;const id=payId;payId=null;let n=0;const run=++payRun;
+  const box=(h,body,retry)=>{$('#coBody').innerHTML=`<div class="done" style="padding:20px" role="status"><h2>${h}</h2>${body}${retry?`<button type="button" class="btn" id="payRetry" style="margin-top:22px">${t('pay_retry')}</button>`:''}<a class="btn ghost" href="#shop" style="margin-top:22px">${t('backhome')}</a></div>`;const b=$('#payRetry');if(b)b.onclick=()=>{payRun++;coDone=false;renderCheckout()}};
   const done=()=>{try{sessionStorage.removeItem('lolo-pay')}catch(e){}};
   const ask=()=>fetch('/api/status?id='+encodeURIComponent(id),{cache:'no-store'}).then(r=>r.json()).then(j=>{
-    if(!document.body.classList.contains('co-mode'))return;
+    if(run!==payRun||!document.body.classList.contains('co-mode'))return;
     if(!j||!j.ok)return box(t('pay_h'),`<p>${t('pay_err')}</p>`);
     const tn=j.test?`<p class="small" style="margin-top:14px">${t('pay_test')}</p>`:'';
     if(j.status==='paid'||j.status==='authorized'){cart={};disc=null;save();done();return box('Merci!',`<p>${t('pay_ok')(String(j.order).replace(/[^A-Za-z0-9-]/g,''),eur(Number(j.amount)))}</p>${tn}`)}
-    if(j.status==='open'||j.status==='pending'){if(++n<10){box(t('pay_wait'),`<p>${t('pay_open')}</p>`);return setTimeout(ask,3000)}return box(t('pay_h'),`<p>${t('pay_late')}</p>`)}
+    if(j.status==='open'||j.status==='pending'){if(++n<10){box(t('pay_h'),`<p>${t('pay_open')}</p>${tn}`,true);return setTimeout(ask,3000)}return box(t('pay_h'),`<p>${t('pay_late')}</p>`,true)}
     done();box(t('pay_h_no'),`<p>${t(j.status==='canceled'?'pay_cancel':j.status==='expired'?'pay_expired':'pay_fail')}</p>${tn}`,true)
   }).catch(()=>box(t('pay_h'),`<p>${t('pay_err')}</p>`));
   if(!id)return box(t('pay_h'),`<p>${t('pay_err')}</p>`);
