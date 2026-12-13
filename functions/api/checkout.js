@@ -12,6 +12,8 @@ const SHIP_TXT = { bike: 'Bezorgen in Rotterdam (fiets)', post: 'Verzenden in Ne
 const str = (v, max) => typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '';
 const zipOk = z => /^\d{4} ?[A-Za-z]{2}$/.test(z);
 const zipFmt = z => z.replace(/\s/g, '').toUpperCase().replace(/^(\d{4})/, '$1 ');
+// per fiets bezorgen alleen in Rotterdam: postcode 3011 t/m 3089
+const rdam = z => { const n = parseInt(String(z).slice(0, 4), 10); return n >= 3011 && n <= 3089; };
 // Nederlands nummer → +31…; anders laten we het veld weg (Mollie wil E.164)
 function e164(tel) {
   let t = tel.replace(/[\s().\-\/]/g, '');
@@ -74,6 +76,7 @@ export async function onRequestPost({ request, env }) {
     to = { first: str(s.first, 60), last: str(s.last, 60), tel: str(s.tel, 25), zip: str(s.zip, 8), no: str(s.no, 6), suffix: str(s.suffix, 10), street: str(s.street, 100), city: str(s.city, 60) };
     if (!to.first || !to.street || !/^\d{1,5}$/.test(to.no) || !zipOk(to.zip) || !to.city) return fail('addr');
   }
+  if (ship === 'bike' && !rdam((to || cu).zip)) return fail('bike_zip');
 
   // --- bedragen (centen) ---
   const subtotal = lines.reduce((a, l) => a + l.p.cents * l.q, 0);
