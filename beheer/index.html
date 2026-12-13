@@ -61,6 +61,7 @@ details{margin-top:10px;font-size:15px;color:var(--muted)}
 <script>
 (()=>{
 const $=s=>document.querySelector(s);
+const METHOD={ideal:'iDEAL',creditcard:'creditcard',applepay:'Apple Pay',googlepay:'Google Pay',paypal:'PayPal',bancontact:'Bancontact',paybybank:'Pay by Bank'};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=c=>'€ '+(Number(c||0)/100).toFixed(2).replace('.',',');
 const dt=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Amsterdam'})};
@@ -85,7 +86,7 @@ function card(o){
     </div>`;
   return `<article class="order" data-o="${esc(o.order)}">
     <h2>${esc(o.order)} <span class="badge ${esc(o.status)}">${esc(STATUS[o.status]||o.status)}</span>${o.test?'<span class="badge test">test</span>':''}</h2>
-    <p class="meta">${esc(dt(o.paidAt))} · ${eur(o.total)}${o.method?' · '+esc(o.method):''}</p>
+    <p class="meta">${esc(dt(o.paidAt))} · ${eur(o.total)}${o.method?' · '+esc(METHOD[o.method]||o.method):''}</p>
     <p><b>${esc(SHIP[o.ship]||o.ship)}</b></p>
     <p>${esc(o.name)} · <a href="tel:${esc(String(o.tel).replace(/[^\d+]/g,''))}">${esc(o.tel)}</a> · <a href="mailto:${esc(o.email)}">${esc(o.email)}</a></p>
     ${o.ship!=='pickup'&&o.address?`<p>${esc(o.address)} <button class="btn ghost" data-copy style="min-height:36px;padding:4px 10px;font-size:15px">Kopieer adres</button></p>`:''}
