@@ -167,7 +167,7 @@ export const PRODUCTS = {
   "cents": 15000
  }
 };
-export const SHIP_CENTS = {"pickup":0,"bike":750,"post":995};
-export const FREE_FROM_CENTS = 12500;
+export const SHIP_CENTS = {"pickup":0,"bike":750,"post":1000};
+export const FREE_FROM_CENTS = {"pickup":0,"bike":10000,"post":12500};
 export const CODES = {"LOLO687":{"pct":15,"eurCents":0,"bottlesOnly":false,"once":false},"WELKOM10":{"pct":10,"eurCents":0,"bottlesOnly":true,"once":true}};
 export const SHOP = {"name":"Lolo Vins","email":"shop@lolovins.club","street":"Oostzeedijk 46B","postal":"3063 BD","city":"Rotterdam","vat":"NL004183160B49","kvk":"86052268"};

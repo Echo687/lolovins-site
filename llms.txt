@@ -4,8 +4,8 @@
 
 ## Bestellen
 - Gratis bezorgd vanaf € 125
-- In Rotterdam per fiets € 7,50, of gratis ophalen
-- In heel Nederland € 9,95, met PostNL of DPD
+- In Rotterdam per fiets € 7,50, gratis vanaf € 100, of gratis ophalen
+- In heel Nederland € 10, met PostNL of DPD
 - Leeftijdscheck aan de deur: houd je ID bij de hand
 - Alleen voor 18 jaar en ouder: leeftijdscheck bij het afrekenen en bij de bezorging.
 - Prijzen in euro, inclusief btw.
@@ -73,4 +73,4 @@
 - KvK 86052268 · btw NL004183160B49
 
 ## English
-Lolo Vins is a natural wine importer from Rotterdam, founded in 2022, bringing wine from small French growers to private customers across the Netherlands. Free delivery from € 125 By bike in Rotterdam € 7.50, or free pick-up Across the Netherlands € 9.95, with PostNL or DPD Age check at the door: have your ID ready 18+ only. Shop: https://lolovins-check.pages.dev/#shop
+Lolo Vins is a natural wine importer from Rotterdam, founded in 2022, bringing wine from small French growers to private customers across the Netherlands. Free delivery from € 125 By bike in Rotterdam € 7.50, free from € 100, or free pick-up Across the Netherlands € 10, with PostNL or DPD Age check at the door: have your ID ready 18+ only. Shop: https://lolovins-check.pages.dev/#shop

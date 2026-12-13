@@ -100,7 +100,7 @@ function page({ url, title, desc, ogType, img, imgAlt, ld, body, shop, h1 }) {
     const L = T.nl;
     // prijzen, verzendkosten en kortingscodes voor de server (functions/api/_catalog.js): de server rekent zelf na
     const shop = { prods: P.map(p => ({ id: p.id, name: N(p.name) + (p.vint ? ' ' + p.vint : ''), maker: N(p.prod) || '', box: p.type === 'Box', price: p.price })),
-      ship: Object.fromEntries(SHIP.map(x => [x.id, x.p()])), free: FREE_EUR, codes: CODES };
+      ship: Object.fromEntries(SHIP.map(x => [x.id, x.p()])), free: Object.fromEntries(SHIP.map(x => [x.id, x.f])), codes: CODES };
     return { shop, prods, makers, del: (L.h_del || []).map(txt), delEn: (T.en.h_del || []).map(txt), lab: { maker: L.maker, vintage: L.vintage, grapes: L.grapes, region: L.region, sulphur: L.sulphur, none: L.noneadded, size: L.size, cls: L.cls, abv: L.abv } };
   });
   await b.close();
@@ -224,7 +224,7 @@ Lolo Vins is a natural wine importer from Rotterdam, founded in 2022, bringing w
       + `// De betaalserver rekent hiermee prijzen, korting en verzendkosten na; wat de browser stuurt, telt niet.\n`
       + `export const PRODUCTS = ${JSON.stringify(prods, null, 1)};\n`
       + `export const SHIP_CENTS = ${JSON.stringify(ship)};\n`
-      + `export const FREE_FROM_CENTS = ${c(S.free)};\n`
+      + `export const FREE_FROM_CENTS = ${JSON.stringify(Object.fromEntries(Object.entries(S.free).map(([k, v]) => [k, c(v)])))};\n`
       + `export const CODES = ${JSON.stringify(codes)};\n`
       + `export const SHOP = ${JSON.stringify(shopInfo)};\n`;
     fs.mkdirSync(path.join(ROOT, 'functions', 'api'), { recursive: true });

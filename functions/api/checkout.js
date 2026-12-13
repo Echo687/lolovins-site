@@ -88,7 +88,7 @@ export async function onRequestPost({ request, env }) {
     // WELKOM10: "één keer per klant" kan pas gecontroleerd worden als er een bestellingenopslag is
     disc = Math.min(base, k.pct ? Math.round(base * k.pct / 100) : k.eurCents);
   }
-  const shipC = subtotal >= FREE_FROM_CENTS ? 0 : SHIP_CENTS[ship];
+  const shipC = subtotal >= FREE_FROM_CENTS[ship] ? 0 : SHIP_CENTS[ship];
   const total = subtotal - disc + shipC;
   if (total < 100) return fail('cart');
   // toont de browser een ander totaal (oude pagina)? Dan niet stilletjes iets anders afschrijven.
