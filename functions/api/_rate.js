@@ -1,6 +1,7 @@
 // Limiet op het aantal verzoeken per bezoeker (Launch-Check SEC-018).
 // We bewaren geen IP-adres: alleen een HMAC (sleutel = geheime Mollie-sleutel) van soort verzoek,
-// tijdvak en IP, met een teller. Een regel verloopt na het tijdvak en wordt daarna opgeruimd.
+// tijdvak en IP, met een teller. Een regel verloopt na het tijdvak (hooguit 10 minuten) en wordt bij het
+// volgende verzoek en bij de dagelijkse opruiming (purgeOld) gewist.
 // Zonder database of bij een databasefout laten we het verzoek door (de winkel blijft werken).
 const enc = new TextEncoder();
 let tableReady = null;
@@ -28,7 +29,8 @@ export async function tooMany(env, request, kind, max, windowSec) {
     const k = await mac(env.MOLLIE_API_KEY || '', `${kind}|${slot}|${ip}`);
     const row = await env.DB.prepare('INSERT INTO rate_limits (k, n, exp) VALUES (?1, 1, ?2) ON CONFLICT(k) DO UPDATE SET n = n + 1 RETURNING n')
       .bind(k, (slot + 1) * windowSec).first();
-    if (Math.random() < 0.05) await env.DB.prepare('DELETE FROM rate_limits WHERE exp < ?1').bind(now).run();
+    // Verlopen tellers direct wissen (de privacyverklaring belooft: verloopt na 10 minuten en wordt daarna gewist).
+    await env.DB.prepare('DELETE FROM rate_limits WHERE exp < ?1').bind(now).run();
     return !!row && row.n > max;
   } catch (e) {
     tableReady = null;

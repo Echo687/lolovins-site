@@ -127,6 +127,8 @@ export async function purgeOld(env, asOf = Date.now()) {
     env.DB.prepare("DELETE FROM forms WHERE kind = 'withdraw' AND at < ?1").bind(cut(RETENTION_DAYS.withdraw)),
     env.DB.prepare("DELETE FROM forms WHERE kind IN ('subscription', 'horeca') AND at < ?1").bind(cut(RETENTION_DAYS.requests)),
     env.DB.prepare('DELETE FROM code_uses WHERE at < ?1').bind(cut(RETENTION_DAYS.codes)),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS rate_limits (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INTEGER NOT NULL)'),
+    env.DB.prepare('DELETE FROM rate_limits WHERE exp < ?1').bind(Math.floor(asOf / 1000)),
     env.DB.prepare("INSERT INTO meta (k, v) VALUES ('purged_at', ?1) ON CONFLICT(k) DO UPDATE SET v = ?1").bind(new Date().toISOString()),
   ]);
   const n = i => (r[i] && r[i].meta && r[i].meta.changes) || 0;
