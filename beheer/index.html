@@ -69,11 +69,11 @@ const dt=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('nl-NL'
 const SHIP={pickup:'Ophalen',bike:'Bezorgen in Rotterdam (fiets)',post:'Verzenden'};
 const STATUS={betaald:'Betaald',klaar:'Ligt klaar',onderweg:'Onderweg',verzonden:'Verzonden',afgerond:'Afgerond'};
 const ERR={auth:'Je bent niet (meer) ingelogd. Herlaad de pagina.',forbidden:'Dit account heeft geen toegang tot het beheer.',notready:'Het beheer is nog niet ingesteld in Cloudflare (Access).',nodb:'De database is nog niet gekoppeld in Cloudflare.',mail_notready:'Mail is nog niet ingesteld (Lettermint). Er is niets verstuurd.',mail:'De mail kon niet verstuurd worden. Probeer het zo nog eens.',tracking:'Kies de vervoerder en vul een geldige track & trace-code in.',noemail:'Van deze klant is geen e-mailadres bekend.',notfound:'Deze bestelling bestaat niet (meer).'};
-let orders=[],forms=[],filter='todo',mailOn=false;
+let orders=[],forms=[],unsubs=[],purgedAt=null,filter='todo',mailOn=false;
 const KIND={newsletter:'Nieuwsbrief',subscription:'Wijnabonnement',horeca:'Horeca',withdraw:'Annulering'};
 const FLD={name:'Naam',city:'Plaats',box:'Box',pref:'Voorkeur',note:'Opmerking',venue:'Zaak',tel:'Telefoon',interests:'Interesse',order:'Bestelnummer',items:'Welke wijnen'};
 function formCard(f){const d=f.data||{};const rows=Object.keys(FLD).filter(k=>d[k]&&(!Array.isArray(d[k])||d[k].length)).map(k=>`<div><b>${FLD[k]}:</b> ${esc(Array.isArray(d[k])?d[k].join(', '):d[k])}</div>`).join('');
-  return `<article class="order"><h2>${esc(KIND[f.kind]||f.kind)}${f.kind==='withdraw'?' <span class="badge betaald">actie nodig</span>':''}</h2><p class="meta">${esc(dt(f.at))} · ${esc(f.id)}${f.lang==='en'?' · Engels':''}</p><p><a href="mailto:${esc(f.email)}">${esc(f.email)}</a></p>${rows}</article>`}
+  return `<article class="order"><h2>${esc(KIND[f.kind]||f.kind)}${f.kind==='withdraw'?' <span class="badge betaald">actie nodig</span>':''}</h2><p class="meta">${esc(dt(f.at))} · ${esc(f.id)}${f.lang==='en'?' · Engels':''}</p><p><a href="mailto:${esc(f.email)}">${esc(f.email)}</a></p>${rows}${f.kind==='newsletter'?`<div class="row"><button type="button" class="btn ghost" data-unsub="${esc(f.email)}">Afmelden</button></div>`:''}</article>`}
 const msg=t=>{$('#msg').textContent=t||''};
 const visible=o=>filter==='all'||(filter==='todo'&&o.status==='betaald')||(filter==='busy'&&['klaar','onderweg','verzonden'].includes(o.status))||(filter==='done'&&o.status==='afgerond');
 function card(o){
@@ -103,7 +103,7 @@ function card(o){
 }
 function render(){
   for(const b of document.querySelectorAll('.tabs button')){const f=b.dataset.f,n=f==='forms'?forms.length:orders.filter(o=>f==='all'||(f==='todo'&&o.status==='betaald')||(f==='busy'&&['klaar','onderweg','verzonden'].includes(o.status))||(f==='done'&&o.status==='afgerond')).length;b.textContent=b.textContent.replace(/ \(\d+\)$/,'')+` (${n})`;b.setAttribute('aria-pressed',String(f===filter))}
-  if(filter==='forms'){$('#list').innerHTML=forms.length?forms.map(formCard).join(''):'<p class="empty">Nog geen formulieren ingevuld.</p>';return}
+  if(filter==='forms'){const info=`<p class="meta">Bewaartermijnen: bestellingen en annuleringen 7 jaar, aanvragen en welkomstcode 2 jaar, nieuwsbrief tot afmelden. Oudere gegevens worden vanzelf verwijderd${purgedAt?` (laatst gecontroleerd: ${esc(dt(purgedAt))})`:''}.</p>`+(unsubs.length?`<details class="order"><summary>Afmeldlijst nieuwsbrief (${unsubs.length})</summary>${unsubs.map(u=>`<div>${esc(u.email)} <span class="meta">· ${esc(dt(u.at))}</span></div>`).join('')}</details>`:'');$('#list').innerHTML=info+(forms.length?forms.map(formCard).join(''):'<p class="empty">Nog geen formulieren ingevuld.</p>');return}
   const v=orders.filter(visible);
   $('#list').innerHTML=v.length?v.map(card).join(''):'<p class="empty">Geen bestellingen in deze lijst.</p>';
 }
@@ -112,11 +112,18 @@ async function load(){
     const r=await fetch('/api/beheer/orders',{cache:'no-store',credentials:'same-origin'});const j=await r.json().catch(()=>null);
     if(!j||!j.ok){msg(ERR[j&&j.error]||'De bestellingen konden niet geladen worden.');$('#list').innerHTML='';return}
     orders=j.orders;mailOn=j.mail;
-    try{const fr=await fetch('/api/beheer/forms',{cache:'no-store',credentials:'same-origin'});const fj=await fr.json();forms=fj&&fj.ok?fj.forms:[]}catch(e){forms=[]}msg(mailOn?'':ERR.mail_notready.replace(' Er is niets verstuurd.',' Statusmails kunnen nog niet verstuurd worden.'));render();
+    try{const fr=await fetch('/api/beheer/forms',{cache:'no-store',credentials:'same-origin'});const fj=await fr.json();forms=fj&&fj.ok?fj.forms:[];unsubs=fj&&fj.ok?(fj.unsubscribes||[]):[];purgedAt=fj&&fj.ok?fj.purgedAt:null}catch(e){forms=[]}msg(mailOn?'':ERR.mail_notready.replace(' Er is niets verstuurd.',' Statusmails kunnen nog niet verstuurd worden.'));render();
   }catch(e){msg('Geen verbinding. Probeer het opnieuw.')}
 }
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;render()});
 const armed=new WeakMap();
+$('#list').addEventListener('click',async e=>{const b=e.target.closest('[data-unsub]');if(!b)return;e.stopPropagation();
+  if(!armed.get(b)){armed.set(b,b.textContent);b.textContent='Zeker weten? Klik nog eens';setTimeout(()=>{if(armed.get(b)){b.textContent=armed.get(b);armed.delete(b)}},4000);return}
+  const label=armed.get(b);armed.delete(b);b.disabled=true;b.textContent='Bezig…';
+  try{const r=await fetch('/api/beheer/unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({email:b.dataset.unsub})});const j=await r.json().catch(()=>null);
+    if(j&&j.ok){forms=forms.filter(f=>!(f.kind==='newsletter'&&String(f.email).toLowerCase()===j.email));unsubs=[{email:j.email,at:new Date().toISOString()}].concat(unsubs.filter(u=>u.email!==j.email));msg(`${j.email} is afgemeld voor de nieuwsbrief.`);render();return}
+    msg(ERR[j&&j.error]||'Dat lukte niet. Probeer het opnieuw.')}catch(err){msg('Geen verbinding. Probeer het opnieuw.')}
+  b.disabled=false;b.textContent=label},true);
 $('#list').addEventListener('click',async e=>{
   const art=e.target.closest('.order');if(!art)return;const o=orders.find(x=>x.order===art.dataset.o);if(!o)return;
   if(e.target.closest('[data-copy]')){const a=String(o.address).split(', ');const txt=(a.length>2?a:[o.name,...a]).join('\n');try{await navigator.clipboard.writeText(txt);msg('Adres gekopieerd.')}catch(err){msg('Kopiëren lukte niet: '+txt.replace(/\n/g,', '))}return}

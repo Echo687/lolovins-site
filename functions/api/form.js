@@ -3,7 +3,8 @@
 // en een melding naar Lolo Vins. Zonder database én zonder mail: 503 "notready" (de site valt dan terug op een mailtje).
 import { json, fail } from './_mollie.js';
 import { tooMany } from './_rate.js';
-import { hasDb, saveForm, getOrder, normEmail } from './_db.js';
+import { hasDb, saveForm, getOrder, normEmail, resubscribe, maybePurge } from './_db.js';
+import { unsubUrl } from './_unsub.js';
 import { mailReady, sendMail } from './_mail.js';
 import { KINDS, customerFormMail, shopFormMail } from './_forms.js';
 
@@ -13,7 +14,7 @@ const okEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.length <= 120;
 const rnd = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return [...a].map(b => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b % 31]).join(''); };
 async function sha(s) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(d)].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join(''); }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   const origin = new URL(request.url).origin;
   if (request.headers.get('Origin') !== origin) return fail('origin', 403);
   if (!(request.headers.get('Content-Type') || '').includes('application/json')) return fail('type', 415);
@@ -54,6 +55,11 @@ export async function onRequestPost({ request, env }) {
   if (db) {
     try { await saveForm(env, f); saved = true; } catch (e) { console.error('form save failed', e && e.message); }
   }
+  if (db && kind === 'newsletter') {
+    // nieuwe aanmelding = nieuwe toestemming: van de afmeldlijst af, en een afmeldlink in de welkomstmail
+    try { await resubscribe(env, email); f.unsubUrl = await unsubUrl(env, origin, email, lang); } catch (e) { console.error('unsub link failed', e && e.message); }
+  }
+  if (db && waitUntil) waitUntil(maybePurge(env));
   // annulering: kijken of de bestelling bekend is (alleen voor de melding aan Lolo Vins, niet voor de klant)
   const extra = [];
   if (kind === 'withdraw' && db) {

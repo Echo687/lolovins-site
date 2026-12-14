@@ -38,7 +38,8 @@ export async function saveOrder(env, o) {
   if (o.code && o.email) {
     await env.DB.prepare('INSERT OR IGNORE INTO code_uses (code, email, order_no, at) VALUES (?,?,?,?)')
       .bind(o.code, normEmail(o.email), o.order, now()).run();
-  }
+  }  // nieuwsbrief aangevinkt bij het afrekenen = nieuwe toestemming
+  if (o.newsletter && o.email) await resubscribe(env, o.email);
 }
 
 // Is deze code al eens gebruikt bij een betaalde bestelling met dit e-mailadres?
@@ -102,4 +103,91 @@ export async function listForms(env, limit = 200) {
     try { data = JSON.parse(x.data || '{}'); } catch (e) { /* oude of kapotte regel */ }
     return { id: x.id, kind: x.kind, at: x.at, lang: x.lang, email: x.email, name: x.name, order: x.order_no, data };
   });
+}
+
+// ---------- bewaartermijnen, afmeldlijst en sleutels (zie privacyverklaring) ----------
+// Bestellingen, facturen, leeftijdsbevestiging en annuleringen 7 jaar; welkomstcode-gebruik en
+// aanvragen voor abonnement/horeca 2 jaar; nieuwsbrief tot afmelden (daarna alleen het adres op de afmeldlijst).
+export const RETENTION_DAYS = { orders: 7 * 365 + 2, withdraw: 7 * 365 + 2, codes: 2 * 365 + 1, requests: 2 * 365 + 1 };
+let metaReady = null;
+function metaSchema(env) {
+  if (!metaReady) metaReady = env.DB.batch([
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS unsubscribes (email TEXT PRIMARY KEY, at TEXT NOT NULL)'),
+  ]).catch(e => { metaReady = null; throw e; });
+  return metaReady;
+}
+
+// Ruimt op wat over de bewaartermijn is. asOf = "vandaag" (alleen anders in tests).
+export async function purgeOld(env, asOf = Date.now()) {
+  await schema(env); await formsSchema(env); await metaSchema(env);
+  const cut = d => new Date(asOf - d * 86400000).toISOString();
+  const r = await env.DB.batch([
+    env.DB.prepare('DELETE FROM orders WHERE paid_at < ?1').bind(cut(RETENTION_DAYS.orders)),
+    env.DB.prepare("DELETE FROM forms WHERE kind = 'withdraw' AND at < ?1").bind(cut(RETENTION_DAYS.withdraw)),
+    env.DB.prepare("DELETE FROM forms WHERE kind IN ('subscription', 'horeca') AND at < ?1").bind(cut(RETENTION_DAYS.requests)),
+    env.DB.prepare('DELETE FROM code_uses WHERE at < ?1').bind(cut(RETENTION_DAYS.codes)),
+    env.DB.prepare("INSERT INTO meta (k, v) VALUES ('purged_at', ?1) ON CONFLICT(k) DO UPDATE SET v = ?1").bind(new Date().toISOString()),
+  ]);
+  const n = i => (r[i] && r[i].meta && r[i].meta.changes) || 0;
+  return { orders: n(0), withdraw: n(1), requests: n(2), codes: n(3) };
+}
+
+// Hooguit één keer per dag opruimen; wordt aangeroepen bij gewone verzoeken (Pages heeft geen geplande taken).
+export async function maybePurge(env) {
+  try {
+    if (!hasDb(env)) return null;
+    await metaSchema(env);
+    const today = new Date().toISOString().slice(0, 10);
+    const r = await env.DB.prepare("INSERT INTO meta (k, v) VALUES ('purge_day', ?1) ON CONFLICT(k) DO UPDATE SET v = ?1 WHERE v <> ?1 RETURNING v").bind(today).first();
+    if (!r) return null;
+    return await purgeOld(env);
+  } catch (e) { console.error('purge failed', e && e.message); return null; }
+}
+
+export async function purgeInfo(env) {
+  await metaSchema(env);
+  const r = await env.DB.prepare("SELECT v FROM meta WHERE k = 'purged_at'").first();
+  return { purgedAt: r ? r.v : null, retentionDays: RETENTION_DAYS };
+}
+
+// Geheime sleutel voor afmeldlinks: één keer willekeurig gemaakt en in de database bewaard.
+export async function secretKey(env, name = 'unsub_key') {
+  await metaSchema(env);
+  const get = () => env.DB.prepare('SELECT v FROM meta WHERE k = ?1').bind(name).first();
+  let r = await get();
+  if (r) return r.v;
+  const a = new Uint8Array(32); crypto.getRandomValues(a);
+  await env.DB.prepare('INSERT OR IGNORE INTO meta (k, v) VALUES (?1, ?2)').bind(name, [...a].map(b => b.toString(16).padStart(2, '0')).join('')).run();
+  r = await get();
+  return r.v;
+}
+
+// Afmelden: adres op de afmeldlijst, aanmeldingen weg, vinkje bij bestellingen uit.
+export async function unsubscribe(env, email) {
+  const e = normEmail(email);
+  await schema(env); await formsSchema(env); await metaSchema(env);
+  const r = await env.DB.batch([
+    env.DB.prepare('INSERT INTO unsubscribes (email, at) VALUES (?1, ?2) ON CONFLICT(email) DO UPDATE SET at = ?2').bind(e, now()),
+    env.DB.prepare("DELETE FROM forms WHERE kind = 'newsletter' AND lower(email) = ?1").bind(e),
+    env.DB.prepare('UPDATE orders SET newsletter = 0 WHERE lower(email) = ?1 AND newsletter = 1').bind(e),
+  ]);
+  return { signups: (r[1].meta && r[1].meta.changes) || 0, orders: (r[2].meta && r[2].meta.changes) || 0 };
+}
+
+// Opnieuw aanmelden (nieuwe toestemming): van de afmeldlijst af.
+export async function resubscribe(env, email) {
+  await metaSchema(env);
+  await env.DB.prepare('DELETE FROM unsubscribes WHERE email = ?1').bind(normEmail(email)).run();
+}
+
+export async function isUnsubscribed(env, email) {
+  await metaSchema(env);
+  return !!(await env.DB.prepare('SELECT 1 FROM unsubscribes WHERE email = ?1').bind(normEmail(email)).first());
+}
+
+export async function listUnsubscribes(env, limit = 500) {
+  await metaSchema(env);
+  const r = await env.DB.prepare('SELECT email, at FROM unsubscribes ORDER BY at DESC LIMIT ?1').bind(limit).all();
+  return r.results || [];
 }

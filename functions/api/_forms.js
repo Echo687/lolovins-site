@@ -19,7 +19,8 @@ const L = {
     nlBody: 'Leuk dat je je hebt aangemeld. Een paar keer per jaar mail ik over nieuwe wijnen, nieuwe makers, proeverijen en de oogst.',
     nlCode: (c, p) => `Als welkom krijg je ${p}% korting op de losse flessen in je eerste bestelling, met de code <b>${c}</b>. Vul hem in bij het afrekenen; je kunt hem één keer gebruiken.`,
     nlCodeTxt: (c, p) => `Als welkom krijg je ${p}% korting op de losse flessen in je eerste bestelling, met de code ${c}. Vul hem in bij het afrekenen; je kunt hem één keer gebruiken.`,
-    nlOff: 'Wil je geen mails meer? Beantwoord deze mail met "afmelden", dan haal ik je van de lijst.',
+    nlOff: 'Wil je geen mails meer? Beantwoord deze mail met "afmelden", dan halen we je van de lijst.',
+    nlOffLink: u => [`Wil je geen mails meer? <a href="${esc(u)}" style="color:#163531;">Meld je hier af</a>, of beantwoord deze mail met "afmelden".`, `Wil je geen mails meer? Meld je af via ${u}, of beantwoord deze mail met "afmelden".`],
     subSubject: 'Je aanmelding voor het wijnabonnement',
     subBody: 'Dank je wel voor je aanmelding. Ik neem binnen een paar dagen contact met je op om de eerste box af te spreken. Je hebt nog niets betaald en zit nergens aan vast.',
     hrSubject: 'Je aanvraag bij Lolo Vins',
@@ -40,7 +41,8 @@ const L = {
     nlBody: 'Thanks for signing up. A few times a year I write about new wines, new growers, tastings and the harvest.',
     nlCode: (c, p) => `As a welcome you get ${p}% off the single bottles in your first order with the code <b>${c}</b>. Enter it at checkout; it can be used once.`,
     nlCodeTxt: (c, p) => `As a welcome you get ${p}% off the single bottles in your first order with the code ${c}. Enter it at checkout; it can be used once.`,
-    nlOff: 'No longer want these emails? Reply "unsubscribe" and I will take you off the list.',
+    nlOff: 'No longer want these emails? Reply "unsubscribe" and we will take you off the list.',
+    nlOffLink: u => [`No longer want these emails? <a href="${esc(u)}" style="color:#163531;">Unsubscribe here</a>, or reply "unsubscribe" to this email.`, `No longer want these emails? Unsubscribe at ${u}, or reply "unsubscribe" to this email.`],
     subSubject: 'Your wine subscription sign-up',
     subBody: 'Thank you for signing up. I will be in touch within a few days to arrange your first box. You have not paid anything and are not committed to anything.',
     hrSubject: 'Your request to Lolo Vins',
@@ -73,7 +75,7 @@ export function customerFormMail(f, origin) {
   if (f.kind === 'newsletter') {
     const c = CODES.WELKOM10;
     subject = t.nlSubject;
-    paras = [t.nlBody, ...(c ? [[t.nlCode('WELKOM10', c.pct), t.nlCodeTxt('WELKOM10', c.pct)]] : []), t.nlOff];
+    paras = [t.nlBody, ...(c ? [[t.nlCode('WELKOM10', c.pct), t.nlCodeTxt('WELKOM10', c.pct)]] : []), f.unsubUrl ? t.nlOffLink(f.unsubUrl) : t.nlOff];
   } else if (f.kind === 'subscription') { subject = t.subSubject; paras = [t.subBody]; }
   else if (f.kind === 'horeca') { subject = t.hrSubject; paras = [t.hrBody]; }
   else { subject = t.wdSubject(f.data.order); paras = [t.wdBody(when(f.at, lang)), t.wdNext, t.wdMoney, t.wdReply]; }

@@ -5,12 +5,13 @@
 // Lettermint krijgt bovendien per mail een vaste Idempotency-Key.
 import { mollieKey, mollie } from './_mollie.js';
 import { mailReady, sendMail, orderFrom, customerMail, shopMail } from './_mail.js';
-import { hasDb, saveOrder } from './_db.js';
+import { hasDb, saveOrder, maybePurge } from './_db.js';
 import { tooMany, LIMITS } from './_rate.js';
 
 const say = (txt, status = 200) => new Response(txt, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
+  if (waitUntil && hasDb(env)) waitUntil(maybePurge(env));
   let id = '';
   try { const f = await request.formData(); id = String(f.get('id') || ''); } catch (e) { /* geen formulier */ }
   if (!/^tr_[A-Za-z0-9]{4,40}$/.test(id)) return say('ok');
