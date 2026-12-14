@@ -1528,7 +1528,7 @@ function renderCheckout(){
       </div>
     </fieldset>
     <div class="promo"><button type="button" class="ptog" id="ptog">${t('havecode')}</button>
-      <div class="prow" id="prow" hidden><input type="text" id="korting" placeholder="${t('code')}" autocomplete="off" autocapitalize="characters"><button type="button" class="btn ghost" id="papply">${t('apply')}</button></div>
+      <div class="prow" id="prow" hidden><input type="text" id="korting" placeholder="${t('code')}" aria-label="${t('code')}" autocomplete="off" autocapitalize="characters"><button type="button" class="btn ghost" id="papply">${t('apply')}</button></div>
       <p class="small pmsg" id="pmsg" role="status"></p></div>
     <div class="sum" style="padding:0">
       <div class="r"><span>${t('subtotal')}</span><span>${eur(subtotal())}</span></div>
