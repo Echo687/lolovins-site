@@ -40,7 +40,7 @@ const T = {
     address: 'Bezorgadres', age: 'Bij aflevering of ophalen wordt je leeftijd gecontroleerd. Houd je ID bij de hand.',
     withdrawH: 'Bedenktijd',
     withdraw: (u, e) => `Je hebt 14 dagen bedenktijd na ontvangst; alleen ongeopende en onbeschadigde flessen kun je terugsturen. Annuleren kan via ${u}, door te mailen naar ${e}, of met het modelformulier onderaan deze mail.`,
-    links: 'Voorwaarden en privacy', bye: 'Merci, en proost!',
+    links: 'Voorwaarden en privacy',
     test: 'Dit is een testbestelling: er is niets afgeschreven.',
   },
   en: {
@@ -57,7 +57,7 @@ const T = {
     address: 'Delivery address', age: 'Your age is checked on delivery or pick-up. Please have your ID ready.',
     withdrawH: 'Cooling-off period',
     withdraw: (u, e) => `You have 14 days to change your mind after receipt; only unopened, undamaged bottles can be returned. You can cancel via ${u}, by emailing ${e}, or with the model form at the bottom of this email.`,
-    links: 'Terms and privacy', bye: 'Merci, and cheers!',
+    links: 'Terms and privacy',
     test: 'This is a test order: nothing was charged.',
   },
 };
@@ -124,7 +124,7 @@ export function customerMail(o, origin) {
     + `<p>${esc(t.age)}</p>`
     + `<p><b>${esc(t.withdrawH)}:</b> ${esc(t.withdraw('__W__', SHOP.email)).replace('__W__', `<a href="${esc(withdrawUrl)}" style="color:#163531;">${esc(withdrawUrl)}</a>`)}</p>`
     + `<p>${esc(t.links)}: <a href="${esc(origin)}/#terms" style="color:#163531;">${esc(origin)}/#terms</a> · <a href="${esc(origin)}/#privacy" style="color:#163531;">${esc(origin)}/#privacy</a></p>`
-    + `<p style="margin-top:24px;">${esc(t.bye)}<br>Laurens van der Linden<br>${esc(SHOP.name)}</p>`
+    + `<p style="margin-top:24px;">${esc(SHOP.name)}</p>`
     + footer()
     + `<div style="margin-top:28px;padding:14px;border:1px solid #d9d4ca;font-size:13px;">${modelForm().map(l => `<p style="margin:4px 0;">${esc(l)}</p>`).join('')}</div>`,
     origin
@@ -137,7 +137,7 @@ export function customerMail(o, origin) {
     `${t.shipping}: ${shipTxt}`,
     ...(o.ship !== 'pickup' && o.address ? [`${t.address}: ${o.address}`] : []),
     t.age, '', `${t.withdrawH}: ${t.withdraw(withdrawUrl, SHOP.email)}`, `${t.links}: ${origin}/#terms · ${origin}/#privacy`, '',
-    t.bye, 'Laurens van der Linden', SHOP.name, '',
+    SHOP.name, '',
     `${SHOP.name} · ${SHOP.street}, ${SHOP.postal} ${SHOP.city} · KvK ${SHOP.kvk} · btw ${SHOP.vat} · ${SHOP.email}`, '',
     ...modelForm(),
   ].join('\n');
@@ -213,7 +213,7 @@ export function statusMail(o, status, { carrier = '', tracking = '', note = '' }
     + (status !== 'klaar' && o.address ? `<p><b>${esc(t.address)}:</b> ${esc(o.address)}</p>` : '')
     + `<p><b>${esc(t.items)}:</b><br>${items.map(esc).join('<br>')}</p>`
     + `<p>${esc(t.questions)}</p>`
-    + `<p style="margin-top:24px;">${esc(tn.bye)}<br>Laurens van der Linden<br>${esc(SHOP.name)}</p>`
+    + `<p style="margin-top:24px;">${esc(SHOP.name)}</p>`
     + footer(),
     origin
   );
@@ -223,7 +223,7 @@ export function statusMail(o, status, { carrier = '', tracking = '', note = '' }
     ...(note ? ['', `${t.note}:`, note] : []),
     ...(how ? ['', how] : []), '', k.age,
     ...(status !== 'klaar' && o.address ? ['', `${t.address}: ${o.address}`] : []),
-    '', `${t.items}:`, ...items, '', t.questions, '', tn.bye, 'Laurens van der Linden', SHOP.name, '',
+    '', `${t.items}:`, ...items, '', t.questions, '', SHOP.name, '',
     `${SHOP.name} · ${SHOP.street}, ${SHOP.postal} ${SHOP.city} · KvK ${SHOP.kvk} · btw ${SHOP.vat} · ${SHOP.email}`,
   ].join('\n');
   return { to: o.email, replyTo: SHOP.email, subject: (o.test ? '[TEST] ' : '') + k.subject(o.order), html, text,

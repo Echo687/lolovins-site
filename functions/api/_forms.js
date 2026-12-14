@@ -14,7 +14,7 @@ const L = {
     name: 'Naam', email: 'E-mail', city: 'Woonplaats', box: 'Box', pref: 'Voorkeur', note: 'Opmerking',
     venue: 'Zaak', venueCity: 'Plaats', tel: 'Telefoon', interest: 'Interesse in',
     order: 'Bestelnummer', items: 'Welke wijnen', at: 'Ontvangen op',
-    hi: n => n ? `Hoi ${n},` : 'Hoi,', bye: 'Merci, en proost!', sign: 'Laurens van der Linden',
+    hi: n => n ? `Hoi ${n},` : 'Hoi,',
     nlSubject: 'Welkom bij de nieuwsbrief van Lolo Vins',
     nlBody: 'Leuk dat je je hebt aangemeld. Een paar keer per jaar mail ik over nieuwe wijnen, nieuwe makers, proeverijen en de oogst.',
     nlCode: (c, p) => `Als welkom krijg je ${p}% korting op de losse flessen in je eerste bestelling, met de code <b>${c}</b>. Vul hem in bij het afrekenen; je kunt hem één keer gebruiken.`,
@@ -35,7 +35,7 @@ const L = {
     name: 'Name', email: 'Email', city: 'Town', box: 'Box', pref: 'Preference', note: 'Note',
     venue: 'Venue', venueCity: 'Town', tel: 'Phone', interest: 'Interested in',
     order: 'Order number', items: 'Which wines', at: 'Received on',
-    hi: n => n ? `Hi ${n},` : 'Hi,', bye: 'Merci, and cheers!', sign: 'Laurens van der Linden',
+    hi: n => n ? `Hi ${n},` : 'Hi,',
     nlSubject: 'Welcome to the Lolo Vins newsletter',
     nlBody: 'Thanks for signing up. A few times a year I write about new wines, new growers, tastings and the harvest.',
     nlCode: (c, p) => `As a welcome you get ${p}% off the single bottles in your first order with the code <b>${c}</b>. Enter it at checkout; it can be used once.`,
@@ -83,8 +83,8 @@ export function customerFormMail(f, origin) {
   const html = wrap(
     `<p>${esc(t.hi(first))}</p>` + paras.map(p => `<p>${htmlP(p)}</p>`).join('')
     + (rows.length ? `<p style="margin-top:20px;"><b>${esc(t.summary)}</b></p>` + table(rows) : '')
-    + `<p style="margin-top:20px;">${esc(t.bye)}<br>${esc(t.sign)}</p>` + footer(), origin);
-  const text = [t.hi(first), '', ...paras.map(textP).flatMap(p => [p, '']), ...(rows.length ? [t.summary, ...rows.map(r => `${r[0]}: ${r[1]}`), ''] : []), t.bye, t.sign,
+    + `<p style="margin-top:20px;">${esc(SHOP.name)}</p>` + footer(), origin);
+  const text = [t.hi(first), '', ...paras.map(textP).flatMap(p => [p, '']), ...(rows.length ? [t.summary, ...rows.map(r => `${r[0]}: ${r[1]}`), ''] : []), SHOP.name,
     '', `${SHOP.name} · ${SHOP.street}, ${SHOP.postal} ${SHOP.city} · ${SHOP.email}`].join('\n');
   // nieuwsbrief: één welkomstmail per adres (Lettermint ziet dezelfde sleutel als dubbel)
   const key = f.kind === 'newsletter' ? 'nieuwsbrief-' + f.emailKey : `${f.id}-${keyPart}`;
