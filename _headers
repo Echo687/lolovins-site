@@ -6,7 +6,7 @@
 # Lettertypen staan sinds fase 2 op de eigen site (fonts/), dus geen Google-domeinen meer.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'sha256-asEk6rTRb2kItKUh5Td/awDto1WyH3Tdjo3cleat9E4=' 'sha256-kzk6p/Pr8v7fwS3TNqu4Xml44SyU5CmYU8gkZbObom4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'sha256-/3unuSqiACUNUkTJBkWsU5Bs2KOW75BQko/dldiUqDI=' 'sha256-kzk6p/Pr8v7fwS3TNqu4Xml44SyU5CmYU8gkZbObom4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=()
   # Alleen voor de testsite: zoekmachines mogen niets indexeren. Bij de lancering weghalen.

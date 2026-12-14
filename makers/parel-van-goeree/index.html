@@ -921,7 +921,7 @@ function renderWithdraw(){
 let lang='nl'; try{lang=localStorage.getItem('lolo-lang')||'nl'}catch(e){}
 const t=k=>T[lang][k];
 // formulieren via de eigen server; null = geen server (concept): de site valt terug op een mailtje
-const sendForm=async(kind,data)=>{try{const r=await fetch('/api/form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,lang,...data})});if(r.status===404||r.status===405)return null;const j=await r.json().catch(()=>null);if(j&&j.error==='notready')return null;return j||{ok:false}}catch(e){return null}};
+const sendForm=async(kind,data)=>{try{const r=await fetch('/api/form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,lang,...data})});if(r.status===404||r.status===405)return null;const j=/json/.test(r.headers.get('content-type')||'')?await r.json().catch(()=>null):null;if(!j)return r.status>=500?{ok:false}:null;if(j.error==='notready')return null;return j}catch(e){return null}};
 const formErr=r=>t(r&&r.error==='busy'?'e_busy':'form_fail');
 const escH=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
