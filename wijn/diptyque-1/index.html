@@ -1595,7 +1595,7 @@ document.querySelectorAll('.sheet').forEach(x=>x.inert=true);$('#lb').inert=true
 $('#openCart').onclick=()=>openCart();
 $('#scrim').onclick=close;
 document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))close()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();document.body.classList.remove('menu-open','lock');$('#burger').setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const wasMenu=document.body.classList.contains('menu-open');close();document.body.classList.remove('menu-open','lock');$('#burger').setAttribute('aria-expanded','false');if(wasMenu){const m=$('#menu');if(m&&m.contains(document.activeElement)||document.activeElement===document.body)$('#burger').focus()}}});
 function toast(m){const x=$('#toast');x.textContent=m;x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('on'),1800)}
 addEventListener('scroll',()=>$('#hdr').classList.toggle('scrolled',scrollY>10),{passive:true});
 
