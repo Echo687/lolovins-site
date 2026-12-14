@@ -22,7 +22,7 @@ export async function sendMail(env, m) {
 const METHOD = { ideal: 'iDEAL', creditcard: 'creditcard', applepay: 'Apple Pay', googlepay: 'Google Pay', paypal: 'PayPal', bancontact: 'Bancontact', paybybank: 'Pay by Bank' };
 const methodName = m => METHOD[m] || m || '';
 const dateOf = (iso, lang) => { const d = new Date(iso); return isNaN(d) ? '' : new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Amsterdam' }).format(d); };
-const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const eur = c => '€ ' + (c / 100).toFixed(2).replace('.', ',');
 
 const T = {
@@ -92,9 +92,9 @@ export function orderFrom(p) {
   };
 }
 
-const row = (a, b, strong) => `<tr><td style="padding:6px 0;${strong ? 'font-weight:bold;' : ''}">${a}</td><td style="padding:6px 0;text-align:right;white-space:nowrap;${strong ? 'font-weight:bold;' : ''}">${b}</td></tr>`;
-const wrap = (inner, origin) => `<!doctype html><html><body style="margin:0;background:#fdfcf9;"><div style="max-width:560px;margin:0 auto;padding:28px 20px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.55;color:#163531;">${origin ? `<p style="text-align:center;margin:0 0 24px;"><img src="${esc(origin)}/img/mail-logo.png" width="96" height="82" alt="Lolo Vins" style="display:inline-block;border:0;"></p>` : ''}${inner}</div></body></html>`;
-const footer = () => `<p style="margin-top:28px;font-size:13px;color:#6b665e;">${esc(SHOP.name)} · ${esc(SHOP.street)}, ${esc(SHOP.postal)} ${esc(SHOP.city)} · KvK ${esc(SHOP.kvk)} · btw ${esc(SHOP.vat)} · <a href="mailto:${esc(SHOP.email)}" style="color:#163531;">${esc(SHOP.email)}</a></p>`;
+export const row = (a, b, strong) => `<tr><td style="padding:6px 0;${strong ? 'font-weight:bold;' : ''}">${a}</td><td style="padding:6px 0;text-align:right;white-space:nowrap;${strong ? 'font-weight:bold;' : ''}">${b}</td></tr>`;
+export const wrap = (inner, origin) => `<!doctype html><html><body style="margin:0;background:#fdfcf9;"><div style="max-width:560px;margin:0 auto;padding:28px 20px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.55;color:#163531;">${origin ? `<p style="text-align:center;margin:0 0 24px;"><img src="${esc(origin)}/img/mail-logo.png" width="96" height="82" alt="Lolo Vins" style="display:inline-block;border:0;"></p>` : ''}${inner}</div></body></html>`;
+export const footer = () => `<p style="margin-top:28px;font-size:13px;color:#6b665e;">${esc(SHOP.name)} · ${esc(SHOP.street)}, ${esc(SHOP.postal)} ${esc(SHOP.city)} · KvK ${esc(SHOP.kvk)} · btw ${esc(SHOP.vat)} · <a href="mailto:${esc(SHOP.email)}" style="color:#163531;">${esc(SHOP.email)}</a></p>`;
 
 function amounts(o, t) {
   const vat = Math.round(o.total * 21 / 121);

@@ -75,3 +75,31 @@ export async function setStatus(env, orderNo, status, { carrier = null, tracking
     .bind(status, carrier, tracking, now(), JSON.stringify(hist), orderNo).run();
   return getOrder(env, orderNo);
 }
+
+// ---------- formulieren (nieuwsbrief, abonnement, horeca, herroeping) ----------
+let formsReady = null;
+function formsSchema(env) {
+  if (!formsReady) formsReady = env.DB.batch([
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS forms (
+      id TEXT PRIMARY KEY, kind TEXT NOT NULL, at TEXT NOT NULL, lang TEXT,
+      email TEXT, name TEXT, data TEXT, order_no TEXT)`),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS forms_at ON forms (at)'),
+  ]).catch(e => { formsReady = null; throw e; });
+  return formsReady;
+}
+
+export async function saveForm(env, f) {
+  await formsSchema(env);
+  await env.DB.prepare('INSERT OR IGNORE INTO forms (id, kind, at, lang, email, name, data, order_no) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)')
+    .bind(f.id, f.kind, f.at, f.lang, f.email || null, f.name || null, JSON.stringify(f.data || {}), f.order || null).run();
+}
+
+export async function listForms(env, limit = 200) {
+  await formsSchema(env);
+  const r = await env.DB.prepare('SELECT * FROM forms ORDER BY at DESC LIMIT ?1').bind(limit).all();
+  return (r.results || []).map(x => {
+    let data = {};
+    try { data = JSON.parse(x.data || '{}'); } catch (e) { /* oude of kapotte regel */ }
+    return { id: x.id, kind: x.kind, at: x.at, lang: x.lang, email: x.email, name: x.name, order: x.order_no, data };
+  });
+}

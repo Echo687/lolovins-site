@@ -55,6 +55,7 @@ details{margin-top:10px;font-size:15px;color:var(--muted)}
   <button type="button" data-f="busy" aria-pressed="false">Klaar of onderweg</button>
   <button type="button" data-f="done" aria-pressed="false">Afgerond</button>
   <button type="button" data-f="all" aria-pressed="false">Alles</button>
+  <button type="button" data-f="forms" aria-pressed="false">Formulieren</button>
 </nav>
 <p id="msg" role="status" aria-live="polite"></p>
 <main id="list" aria-live="polite"><p class="empty">Bestellingen laden…</p></main>
@@ -68,7 +69,11 @@ const dt=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('nl-NL'
 const SHIP={pickup:'Ophalen',bike:'Bezorgen in Rotterdam (fiets)',post:'Verzenden'};
 const STATUS={betaald:'Betaald',klaar:'Ligt klaar',onderweg:'Onderweg',verzonden:'Verzonden',afgerond:'Afgerond'};
 const ERR={auth:'Je bent niet (meer) ingelogd. Herlaad de pagina.',forbidden:'Dit account heeft geen toegang tot het beheer.',notready:'Het beheer is nog niet ingesteld in Cloudflare (Access).',nodb:'De database is nog niet gekoppeld in Cloudflare.',mail_notready:'Mail is nog niet ingesteld (Lettermint). Er is niets verstuurd.',mail:'De mail kon niet verstuurd worden. Probeer het zo nog eens.',tracking:'Kies de vervoerder en vul een geldige track & trace-code in.',noemail:'Van deze klant is geen e-mailadres bekend.',notfound:'Deze bestelling bestaat niet (meer).'};
-let orders=[],filter='todo',mailOn=false;
+let orders=[],forms=[],filter='todo',mailOn=false;
+const KIND={newsletter:'Nieuwsbrief',subscription:'Wijnabonnement',horeca:'Horeca',withdraw:'Annulering'};
+const FLD={name:'Naam',city:'Plaats',box:'Box',pref:'Voorkeur',note:'Opmerking',venue:'Zaak',tel:'Telefoon',interests:'Interesse',order:'Bestelnummer',items:'Welke wijnen'};
+function formCard(f){const d=f.data||{};const rows=Object.keys(FLD).filter(k=>d[k]&&(!Array.isArray(d[k])||d[k].length)).map(k=>`<div><b>${FLD[k]}:</b> ${esc(Array.isArray(d[k])?d[k].join(', '):d[k])}</div>`).join('');
+  return `<article class="order"><h2>${esc(KIND[f.kind]||f.kind)}${f.kind==='withdraw'?' <span class="badge betaald">actie nodig</span>':''}</h2><p class="meta">${esc(dt(f.at))} · ${esc(f.id)}${f.lang==='en'?' · Engels':''}</p><p><a href="mailto:${esc(f.email)}">${esc(f.email)}</a></p>${rows}</article>`}
 const msg=t=>{$('#msg').textContent=t||''};
 const visible=o=>filter==='all'||(filter==='todo'&&o.status==='betaald')||(filter==='busy'&&['klaar','onderweg','verzonden'].includes(o.status))||(filter==='done'&&o.status==='afgerond');
 function card(o){
@@ -97,7 +102,8 @@ function card(o){
   </article>`;
 }
 function render(){
-  for(const b of document.querySelectorAll('.tabs button')){const f=b.dataset.f,n=orders.filter(o=>f==='all'||(f==='todo'&&o.status==='betaald')||(f==='busy'&&['klaar','onderweg','verzonden'].includes(o.status))||(f==='done'&&o.status==='afgerond')).length;b.textContent=b.textContent.replace(/ \(\d+\)$/,'')+` (${n})`;b.setAttribute('aria-pressed',String(f===filter))}
+  for(const b of document.querySelectorAll('.tabs button')){const f=b.dataset.f,n=f==='forms'?forms.length:orders.filter(o=>f==='all'||(f==='todo'&&o.status==='betaald')||(f==='busy'&&['klaar','onderweg','verzonden'].includes(o.status))||(f==='done'&&o.status==='afgerond')).length;b.textContent=b.textContent.replace(/ \(\d+\)$/,'')+` (${n})`;b.setAttribute('aria-pressed',String(f===filter))}
+  if(filter==='forms'){$('#list').innerHTML=forms.length?forms.map(formCard).join(''):'<p class="empty">Nog geen formulieren ingevuld.</p>';return}
   const v=orders.filter(visible);
   $('#list').innerHTML=v.length?v.map(card).join(''):'<p class="empty">Geen bestellingen in deze lijst.</p>';
 }
@@ -105,7 +111,8 @@ async function load(){
   try{
     const r=await fetch('/api/beheer/orders',{cache:'no-store',credentials:'same-origin'});const j=await r.json().catch(()=>null);
     if(!j||!j.ok){msg(ERR[j&&j.error]||'De bestellingen konden niet geladen worden.');$('#list').innerHTML='';return}
-    orders=j.orders;mailOn=j.mail;msg(mailOn?'':ERR.mail_notready.replace(' Er is niets verstuurd.',' Statusmails kunnen nog niet verstuurd worden.'));render();
+    orders=j.orders;mailOn=j.mail;
+    try{const fr=await fetch('/api/beheer/forms',{cache:'no-store',credentials:'same-origin'});const fj=await fr.json();forms=fj&&fj.ok?fj.forms:[]}catch(e){forms=[]}msg(mailOn?'':ERR.mail_notready.replace(' Er is niets verstuurd.',' Statusmails kunnen nog niet verstuurd worden.'));render();
   }catch(e){msg('Geen verbinding. Probeer het opnieuw.')}
 }
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;render()});
