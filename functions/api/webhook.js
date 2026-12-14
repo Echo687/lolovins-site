@@ -6,6 +6,7 @@
 import { mollieKey, mollie } from './_mollie.js';
 import { mailReady, sendMail, orderFrom, customerMail, shopMail } from './_mail.js';
 import { hasDb, saveOrder } from './_db.js';
+import { tooMany, LIMITS } from './_rate.js';
 
 const say = (txt, status = 200) => new Response(txt, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
 
@@ -15,6 +16,7 @@ export async function onRequestPost({ request, env }) {
   if (!/^tr_[A-Za-z0-9]{4,40}$/.test(id)) return say('ok');
   const key = mollieKey(env);
   if (!key) return say('not ready', 503);
+  if (await tooMany(env, request, 'webhook', ...LIMITS.webhook(env))) return say('busy', 429);
   const r = await mollie(env, key, 'GET', '/payments/' + id);
   if (r.status === 404) return say('ok');
   if (!r.ok || !r.data) { console.error('webhook: mollie get failed', r.status); return say('retry', 502); }

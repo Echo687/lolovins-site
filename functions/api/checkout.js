@@ -4,6 +4,7 @@
 import { PRODUCTS, SHIP_CENTS, FREE_FROM_CENTS, CODES } from './_catalog.js';
 import { mollieKey, isTestKey, json, fail, mollie, money, round } from './_mollie.js';
 import { hasDb, codeUsed } from './_db.js';
+import { tooMany, LIMITS } from './_rate.js';
 
 const MAX_BODY = 8000, MAX_LINES = 30, MAX_QTY = 48, VAT = 21;
 const SHIP_TXT = { bike: 'Bezorgen in Rotterdam (fiets)', post: 'Verzenden in Nederland' };
@@ -39,6 +40,7 @@ export async function onRequestPost({ request, env }) {
   if (!(request.headers.get('Content-Type') || '').includes('application/json')) return fail('type', 415);
   const key = mollieKey(env);
   if (!key) return fail('notready', 503);
+  if (await tooMany(env, request, 'checkout', ...LIMITS.checkout(env))) return fail('busy', 429);
 
   let b;
   try {

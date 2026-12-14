@@ -891,7 +891,7 @@ nl:{
   agetxt:'Ik mag alleen alcohol verkopen aan mensen van 18 jaar en ouder. Je leeftijd wordt <b>opnieuw gecontroleerd bij bezorging of ophalen</b> — houd je ID bij de hand.',
   dob:'Geboortedatum', ageconf:'Ik bevestig dat ik 18 jaar of ouder ben en wettelijk alcohol mag kopen.', agenote:'De leeftijd van degene die de bestelling ontvangt, wordt bij aflevering gecontroleerd.', termsconf:'Ik ga akkoord met de <a href="#terms">algemene voorwaarden</a> en het <a href="#privacy">privacybeleid</a>.', e_terms:'Ga akkoord met de algemene voorwaarden.',
   shipping:'Bezorging', total:'Totaal (incl. btw)', pay:'Bestel en betaal', secure:'Veilig betalen via Mollie: iDEAL, creditcard, Apple Pay, Google Pay, PayPal, Bancontact of Pay by Bank', back:'Terug naar mandje', havecode:'Heb je een kortingscode?', code:'Kortingscode', apply:'Toepassen', discount:'Korting', code_ok:'Code toegepast.', code_bottles:'Code toegepast op de losse flessen.', code_onlybottles:'Deze code geldt alleen voor losse flessen, niet voor boxen.', code_used:'Deze welkomstcode is al eens gebruikt met dit e-mailadres.', code_bad:'Deze code is niet geldig.', backshop:'Winkel', editcart:'Mandje aanpassen', backhome:'Verder kijken',
-  e_name:'Vul je naam, telefoonnummer en een geldig e-mailadres in.', e_addr:'Vul je adres volledig in.', e_bike:'Per fiets bezorg ik alleen in Rotterdam (postcode 3011 t/m 3089). Kies verzenden of ophalen.', e_dob:'Vul je geboortedatum in.', e_minor:'Sorry — ik verkoop alleen alcohol aan mensen van 18 jaar en ouder.', e_conf:'Bevestig dat je 18 jaar of ouder bent.',
+  e_name:'Vul je naam, telefoonnummer en een geldig e-mailadres in.', e_addr:'Vul je adres volledig in.', e_busy:'Te veel pogingen achter elkaar. Probeer het over een paar minuten opnieuw.', e_bike:'Per fiets bezorg ik alleen in Rotterdam (postcode 3011 t/m 3089). Kies verzenden of ophalen.', e_dob:'Vul je geboortedatum in.', e_minor:'Sorry — ik verkoop alleen alcohol aan mensen van 18 jaar en ouder.', e_conf:'Bevestig dat je 18 jaar of ouder bent.',
   thanks:'Bedankt', paying:'Even geduld…', pay_h:'Je betaling', pay_h_no:'Niet betaald', pay_wait:'Ik controleer je betaling…',
   pay_ok:(o,a)=>`Je betaling van <b>${a}</b> is gelukt. Je bestelnummer is <b>${o}</b>. Je hoort van me zodra je bestelling onderweg is of klaarstaat.`,
   pay_open:'Je betaling is nog niet afgerond. Heb je net betaald? Dan verschijnt de bevestiging hier vanzelf. Zo niet, dan staat je mandje nog klaar.', pay_late:'Je betaling is nog niet bevestigd. Ververs deze pagina over een minuut, of mail <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.',
@@ -968,7 +968,7 @@ en:{
   agetxt:'I may only sell alcohol to people aged 18 and over. Your age will be checked <b>again at delivery or pick-up</b> — have your ID ready.',
   dob:'Date of birth', ageconf:'I confirm I am 18 years or older and legally allowed to purchase alcohol.', agenote:'The age of the person receiving this order will be verified upon delivery.', termsconf:'I agree to the <a href="#terms">terms and conditions</a> and the <a href="#privacy">privacy policy</a>.', e_terms:'Please agree to the terms and conditions.',
   shipping:'Delivery', total:'Total (incl. VAT)', pay:'Order and pay', secure:'Secure payment via Mollie: iDEAL, credit card, Apple Pay, Google Pay, PayPal, Bancontact or Pay by Bank', back:'Back to cart', havecode:'Have a discount code?', code:'Discount code', apply:'Apply', discount:'Discount', code_ok:'Code applied.', code_bottles:'Code applied to the single bottles.', code_onlybottles:'This code only applies to single bottles, not to boxes.', code_used:'This welcome code has already been used with this email address.', code_bad:'This code isn\'t valid.', backshop:'Shop', editcart:'Edit cart', backhome:'Keep browsing',
-  e_name:'Please fill in your name, phone and a valid email.', e_addr:'Please fill in your full address.', e_bike:'I only deliver by bike in Rotterdam (postcodes 3011 to 3089). Please choose shipping or pick-up.', e_dob:'Please fill in your date of birth.', e_minor:'Sorry — I can only sell alcohol to people aged 18 and over.', e_conf:'Please confirm you are 18 or older.',
+  e_name:'Please fill in your name, phone and a valid email.', e_addr:'Please fill in your full address.', e_busy:'Too many attempts in a row. Please try again in a few minutes.', e_bike:'I only deliver by bike in Rotterdam (postcodes 3011 to 3089). Please choose shipping or pick-up.', e_dob:'Please fill in your date of birth.', e_minor:'Sorry — I can only sell alcohol to people aged 18 and over.', e_conf:'Please confirm you are 18 or older.',
   thanks:'Thank you', paying:'One moment…', pay_h:'Your payment', pay_h_no:'Not paid', pay_wait:'Checking your payment…',
   pay_ok:(o,a)=>`Your payment of <b>${a}</b> went through. Your order number is <b>${o}</b>. You'll hear from me as soon as your order is on its way or ready.`,
   pay_open:'Your payment isn\'t completed yet. Just paid? The confirmation will appear here by itself. If not, your cart is still here.', pay_late:'Your payment isn\'t confirmed yet. Refresh this page in a minute, or email <a href="mailto:shop@lolovins.club">shop@lolovins.club</a>.',
@@ -1456,6 +1456,7 @@ function renderPay(){
   const done=()=>{try{sessionStorage.removeItem('lolo-pay')}catch(e){}};
   const ask=()=>fetch('/api/status?id='+encodeURIComponent(id),{cache:'no-store'}).then(r=>r.json()).then(j=>{
     if(run!==payRun||!document.body.classList.contains('co-mode'))return;
+    if(j&&j.error==='busy'&&++n<10)return setTimeout(ask,3000);
     if(!j||!j.ok)return box(t('pay_h'),`<p>${t('pay_err')}</p>`);
     const tn=j.test?`<p class="small" style="margin-top:14px">${t('pay_test')}</p>`:'';
     if(j.status==='paid'||j.status==='authorized'){cart={};disc=null;save();done();return box('Merci!',`<p>${t('pay_ok')(String(j.order).replace(/[^A-Za-z0-9-]/g,''),eur(Number(j.amount)))}${j.mail?' '+t('pay_mail'):''}</p>${tn}`)}
@@ -1547,7 +1548,7 @@ function renderCheckout(){
     let r=null;try{const x=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});r=x.status===404?{error:'notready'}:await x.json()}catch(e){}
     if(r&&r.ok&&r.url){try{sessionStorage.setItem('lolo-pay',r.id)}catch(e){}location.href=r.url;return}
     btn.disabled=false;btn.textContent=t('pay');
-    const k=r&&r.error;err.innerHTML=t({notready:'e_notready',total:'e_total',code:'code_bad',code_onlybottles:'code_onlybottles',code_used:'code_used',name:'e_name',addr:'e_addr',bike_zip:'e_bike',adult:'e_conf'}[k]||'e_pay');
+    const k=r&&r.error;err.innerHTML=t({notready:'e_notready',total:'e_total',code:'code_bad',code_onlybottles:'code_onlybottles',code_used:'code_used',name:'e_name',addr:'e_addr',bike_zip:'e_bike',busy:'e_busy',adult:'e_conf'}[k]||'e_pay');
   };
 }
 
