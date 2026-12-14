@@ -349,7 +349,9 @@ body.dark footer{color:rgba(253,252,249,.6);border-color:rgba(253,252,249,.2)}
 .su input{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--paper);color:var(--paper);font:inherit;font-size:18px;padding:8px 0;margin:4px 0 30px;border-radius:0}
 .su input:focus{outline:none;border-bottom-width:2px}
 .su select{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--paper);color:var(--paper);font:inherit;font-size:18px;padding:8px 0;margin:4px 0 30px;border-radius:0;-webkit-appearance:none;appearance:none}
-.su select option{color:#163531}
+.su select option{color:#163531;background:#fdfcf9}
+.su select{cursor:pointer;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 14px) 52%,calc(100% - 7px) 52%;background-size:7px 7px,7px 7px;background-repeat:no-repeat}
+.su select:focus{outline:none;border-bottom-width:2px}.su select:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
 .su label.chk{display:flex;gap:10px;align-items:center;margin-bottom:26px}
 .su label.chk input{display:inline-block;width:18px;height:18px;margin:0;accent-color:var(--paper)}
 .su button{border:1px solid var(--paper);padding:8px 24px;text-transform:uppercase;letter-spacing:.04em;font-size:16px;color:var(--paper)}
