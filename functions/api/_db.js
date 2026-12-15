@@ -177,6 +177,18 @@ export async function unsubscribe(env, email) {
   return { signups: (r[1].meta && r[1].meta.changes) || 0, orders: (r[2].meta && r[2].meta.changes) || 0 };
 }
 
+// Een aanvraag (abonnement of horeca) wissen op verzoek van de klant (privacyverzoek).
+// Annuleringen blijven 7 jaar (wettelijke plicht); nieuwsbriefaanmeldingen gaan via unsubscribe().
+export const DELETABLE_KINDS = ['subscription', 'horeca'];
+export async function deleteForm(env, id) {
+  await formsSchema(env);
+  const row = await env.DB.prepare('SELECT kind FROM forms WHERE id = ?1').bind(id).first();
+  if (!row) return { deleted: 0, kind: null };
+  if (!DELETABLE_KINDS.includes(row.kind)) return { deleted: 0, kind: row.kind, refused: true };
+  const r = await env.DB.prepare("DELETE FROM forms WHERE id = ?1 AND kind IN ('subscription', 'horeca')").bind(id).run();
+  return { deleted: (r.meta && r.meta.changes) || 0, kind: row.kind };
+}
+
 // Opnieuw aanmelden (nieuwe toestemming): van de afmeldlijst af.
 export async function resubscribe(env, email) {
   await metaSchema(env);
