@@ -16,10 +16,13 @@ const zipFmt = z => z.replace(/\s/g, '').toUpperCase().replace(/^(\d{4})/, '$1 '
 // per fiets bezorgen alleen in Rotterdam: postcode 3011 t/m 3089
 const rdam = z => { const n = parseInt(String(z).slice(0, 4), 10); return n >= 3011 && n <= 3089; };
 // Nederlands nummer → +31…; anders laten we het veld weg (Mollie wil E.164)
-function e164(tel) {
+// EU-landen: klanten daarvandaan mogen bestellen (geoblocking-verordening); bezorgen alleen in Nederland of ophalen
+const EU = ['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GR','HR','HU','IE','IT','LT','LU','LV','MT','NL','PL','PT','RO','SE','SI','SK'];
+const zipAny = z => /^[A-Za-z0-9][A-Za-z0-9 -]{1,9}$/.test(z);
+function e164(tel, country = 'NL') {
   let t = tel.replace(/[\s().\-\/]/g, '');
   if (t.startsWith('00')) t = '+' + t.slice(2);
-  else if (/^0\d{9}$/.test(t)) t = '+31' + t.slice(1);
+  else if (country === 'NL' && /^0\d{9}$/.test(t)) t = '+31' + t.slice(1);
   return /^\+[1-9]\d{7,14}$/.test(t) ? t : null;
 }
 function orderId() {
@@ -70,14 +73,19 @@ export async function onRequestPost({ request, env }) {
     zip: str(c.zip, 8), no: str(c.no, 6), suffix: str(c.suffix, 10), street: str(c.street, 100), city: str(c.city, 60),
   };
   if (!cu.first || !cu.last || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cu.email) || cu.tel.replace(/\D/g, '').length < 6) return fail('name');
-  if (!cu.street || !/^\d{1,5}$/.test(cu.no) || !zipOk(cu.zip) || !cu.city) return fail('addr');
-  if ((c.country || 'NL') !== 'NL') return fail('addr');
+  cu.country = String(c.country || 'NL').toUpperCase();
+  if (!EU.includes(cu.country)) return fail('addr');
+  const nl = cu.country === 'NL';
+  if (!cu.street || !/^\d{1,5}$/.test(cu.no) || !(nl ? zipOk(cu.zip) : zipAny(cu.zip)) || !cu.city) return fail('addr');
+  // klant buiten Nederland: alleen ophalen, of bezorgen op een Nederlands adres
+  if (!nl && ship !== 'pickup' && b.other !== true) return fail('addr_nl');
   let to = null; // ander bezorgadres
   if (ship !== 'pickup' && b.other === true) {
     const s = b.shipTo || {};
     to = { first: str(s.first, 60), last: str(s.last, 60), tel: str(s.tel, 25), zip: str(s.zip, 8), no: str(s.no, 6), suffix: str(s.suffix, 10), street: str(s.street, 100), city: str(s.city, 60) };
     if (!to.first || !to.street || !/^\d{1,5}$/.test(to.no) || !zipOk(to.zip) || !to.city) return fail('addr');
   }
+  if (to) to.telCc = cu.country; // telefoonnummer zonder landcode: lees het volgens het land van de klant
   if (ship === 'bike' && !rdam((to || cu).zip)) return fail('bike_zip');
 
   // --- bedragen (centen) ---
@@ -106,9 +114,10 @@ export async function onRequestPost({ request, env }) {
   if (disc) mLines.push(line('discount', 'Korting ' + code, 1, -disc));
   if (shipC) mLines.push(line('shipping_fee', SHIP_TXT[ship], 1, shipC));
   const addr = (a, email) => {
-    const o = { givenName: a.first, familyName: a.last || a.first, streetAndNumber: `${a.street} ${a.no}${a.suffix ? ' ' + a.suffix : ''}`, postalCode: zipFmt(a.zip), city: a.city, country: 'NL' };
+    const cc = a.country || 'NL';
+    const o = { givenName: a.first, familyName: a.last || a.first, streetAndNumber: `${a.street} ${a.no}${a.suffix ? ' ' + a.suffix : ''}`, postalCode: cc === 'NL' ? zipFmt(a.zip) : a.zip, city: a.city, country: cc };
     if (email) o.email = email;
-    const ph = a.tel && e164(a.tel); if (ph) o.phone = ph;
+    const ph = a.tel && e164(a.tel, a.telCc || cc); if (ph) o.phone = ph;
     return o;
   };
   // metadata: alles wat de mails na betaling nodig hebben (webhook.js); Mollie staat maximaal ongeveer 1 kB toe

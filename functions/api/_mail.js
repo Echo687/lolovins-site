@@ -41,6 +41,7 @@ const T = {
     withdrawH: 'Bedenktijd',
     withdraw: (u, e) => `Je hebt 14 dagen bedenktijd na ontvangst; een fles die je hebt geopend of beschadigd, is voor jouw rekening. Annuleren kan via ${u}, door te mailen naar ${e}, of met het modelformulier onderaan deze mail.`,
     links: 'Voorwaarden en privacy',
+    termsPdf: 'voorwaarden-lolo-vins.pdf',
     test: 'Dit is een testbestelling: er is niets afgeschreven.',
   },
   en: {
@@ -58,6 +59,7 @@ const T = {
     withdrawH: 'Cooling-off period',
     withdraw: (u, e) => `You have 14 days to change your mind after receipt; a bottle you have opened or damaged is at your own cost. You can cancel via ${u}, by emailing ${e}, or with the model form at the bottom of this email.`,
     links: 'Terms and privacy',
+    termsPdf: 'terms-lolo-vins.pdf',
     test: 'This is a test order: nothing was charged.',
   },
 };
@@ -123,7 +125,7 @@ export function customerMail(o, origin) {
     + (o.ship !== 'pickup' && o.address ? `<p><b>${esc(t.address)}:</b> ${esc(o.address)}</p>` : '')
     + `<p>${esc(t.age)}</p>`
     + `<p><b>${esc(t.withdrawH)}:</b> ${esc(t.withdraw('__W__', SHOP.email)).replace('__W__', `<a href="${esc(withdrawUrl)}" style="color:#163531;">${esc(withdrawUrl)}</a>`)}</p>`
-    + `<p>${esc(t.links)}: <a href="${esc(origin)}/#terms" style="color:#163531;">${esc(origin)}/#terms</a> · <a href="${esc(origin)}/#privacy" style="color:#163531;">${esc(origin)}/#privacy</a></p>`
+    + `<p>${esc(t.links)}: <a href="${esc(origin)}/#terms" style="color:#163531;">${esc(origin)}/#terms</a> (<a href="${esc(origin)}/${t.termsPdf}" style="color:#163531;">pdf</a>) · <a href="${esc(origin)}/#privacy" style="color:#163531;">${esc(origin)}/#privacy</a></p>`
     + `<p style="margin-top:24px;">${esc(SHOP.name)}</p>`
     + footer()
     + `<div style="margin-top:28px;padding:14px;border:1px solid #d9d4ca;font-size:13px;">${modelForm().map(l => `<p style="margin:4px 0;">${esc(l)}</p>`).join('')}</div>`,
@@ -136,7 +138,7 @@ export function customerMail(o, origin) {
     ...sums.map(s => `${s[0]}: ${s[1]}`), '',
     `${t.shipping}: ${shipTxt}`,
     ...(o.ship !== 'pickup' && o.address ? [`${t.address}: ${o.address}`] : []),
-    t.age, '', `${t.withdrawH}: ${t.withdraw(withdrawUrl, SHOP.email)}`, `${t.links}: ${origin}/#terms · ${origin}/#privacy`, '',
+    t.age, '', `${t.withdrawH}: ${t.withdraw(withdrawUrl, SHOP.email)}`, `${t.links}: ${origin}/#terms (pdf: ${origin}/${t.termsPdf}) · ${origin}/#privacy`, '',
     SHOP.name, '',
     `${SHOP.name} · ${SHOP.street}, ${SHOP.postal} ${SHOP.city} · KvK ${SHOP.kvk} · btw ${SHOP.vat} · ${SHOP.email}`, '',
     ...modelForm(),
