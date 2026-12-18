@@ -22,7 +22,7 @@
 - [Les Chants Jumeaux](https://lolovins-check.pages.dev/makers/les-chants-jumeaux/): Loire
 - [Maxime Stolz](https://lolovins-check.pages.dev/makers/maxime-stolz/): Elzas
 - [Parel van Goeree](https://lolovins-check.pages.dev/makers/parel-van-goeree/): Goeree-Overflakkee
-- [Pierre Guillon](https://lolovins-check.pages.dev/makers/pierre-guillon/): Languedoc
+- [Pierre Guillon Peers](https://lolovins-check.pages.dev/makers/pierre-guillon-peers/): Languedoc
 - [Raphaël Beysang](https://lolovins-check.pages.dev/makers/raphael-beysang/): Beaujolais
 - [Steeve Zaegel](https://lolovins-check.pages.dev/makers/steeve-zaegel/): Elzas
 - [Sébastien Morin](https://lolovins-check.pages.dev/makers/sebastien-morin/): Beaujolais
@@ -50,8 +50,8 @@
 - [Azimut 2023](https://lolovins-check.pages.dev/wijn/azimut/): Le Pelut, wit, mauzac, € 19,50
 - [Facétie 2023](https://lolovins-check.pages.dev/wijn/facetie/): Le Pelut, rood, pinot noir, cabernet sauvignon, € 19,50
 - [Ribote 2023](https://lolovins-check.pages.dev/wijn/ribote/): Le Pelut, rood, merlot, € 19,50
-- [Diptyque #1 2024](https://lolovins-check.pages.dev/wijn/diptyque-1/): Pierre Guillon, rood, arinarnoa, cabernet franc, € 21,00
-- [Diptyque #2 2024](https://lolovins-check.pages.dev/wijn/diptyque-2/): Pierre Guillon, rood, pinot noir, merlot, € 21,50
+- [Diptyque #1 2024](https://lolovins-check.pages.dev/wijn/diptyque-1/): Pierre Guillon Peers, rood, arinarnoa, cabernet franc, € 21,00
+- [Diptyque #2 2024](https://lolovins-check.pages.dev/wijn/diptyque-2/): Pierre Guillon Peers, rood, pinot noir, merlot, € 21,50
 - [Esprit Vendangeur Ambré 2023](https://lolovins-check.pages.dev/wijn/esprit-vendangeur-ambre/): Domaine Thuronis, oranje, sauvignon blanc, € 24,50
 - [Rabarber champagne 2025](https://lolovins-check.pages.dev/wijn/rabarber-champagne/): Parel van Goeree, bubbels, rhubarb, € 25,00
 - [Bière vivante de la Roche de Mûrs 2025](https://lolovins-check.pages.dev/bier/biere-vivante-de-la-roche-de-murs/): Brasserie des Voirons, bier, bier, € 21,00

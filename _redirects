@@ -5,3 +5,7 @@
 # adressen van de oude landingspagina
 /privacy.html /#privacy 301
 /privacy /#privacy 301
+
+# makerpagina hernoemd (volledige naam, 18 dec 2026)
+/makers/pierre-guillon/ /makers/pierre-guillon-peers/ 301
+/makers/pierre-guillon /makers/pierre-guillon-peers/ 301

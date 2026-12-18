@@ -107,12 +107,12 @@ export const PRODUCTS = {
   "cents": 1950
  },
  "r5": {
-  "name": "Diptyque #1 2024 · Pierre Guillon",
+  "name": "Diptyque #1 2024 · Pierre Guillon Peers",
   "box": false,
   "cents": 2100
  },
  "r8": {
-  "name": "Diptyque #2 2024 · Pierre Guillon",
+  "name": "Diptyque #2 2024 · Pierre Guillon Peers",
   "box": false,
   "cents": 2150
  },
